@@ -1,0 +1,85 @@
+---
+import NoteText from './NoteText.astro';
+import ExternalLink from '@lucide/astro/icons/external-link';
+import BatteryFull from '@lucide/astro/icons/battery-full';
+import Zap from '@lucide/astro/icons/zap';
+import PlugZap from '@lucide/astro/icons/plug-zap';
+import Timer from '@lucide/astro/icons/timer';
+import Gauge from '@lucide/astro/icons/gauge';
+import CircleDot from '@lucide/astro/icons/circle-dot';
+import Armchair from '@lucide/astro/icons/armchair';
+import Tag from '@lucide/astro/icons/tag';
+import Pic from '../Pic.astro';
+import { marketOf } from '../../lib/pics';
+import RangeBar from './RangeBar.astro';
+import { price } from '../../lib/cars';
+import type { HomeVersion, Model } from '../../data/schema';
+import { hostname, monthName, sprintTarget } from './format';
+
+interface Props { model: Model }
+const { model } = Astro.props;
+const erev = model.powertrain === 'erev';
+const versions: (Model | HomeVersion)[] = model.home ? [model, model.home] : [model];
+const BASIS = { usable: 'Usable capacity', gross: 'Total capacity', unstated: 'Usable or total not stated' };
+const DRIVE = { FWD: 'Front wheels', RWD: 'Rear wheels', AWD: 'All wheels' };
+
+interface Line { value: string | null; subs?: string[]; units?: [string, string] }
+const STATS: [typeof Tag, string, (v: Model | HomeVersion) => Line][] = [
+  [BatteryFull, 'Battery', (v) => ({ value: `${v.battery.kwh} kWh`, subs: [v.battery.chemistry ?? 'Chemistry not listed', BASIS[v.battery.basis]] })],
+  [Zap, 'Peak DC charging', (v) => ({ value: v.dcPeakKw === null ? null : `${v.dcPeakKw} kW` })],
+  [PlugZap, 'Fast-charge time', (v) => (v.dcTime === null ? { value: null } : { value: `${v.dcTime.minutes} min`, subs: [`from ${v.dcTime.from}% to ${v.dcTime.to}%`] })],
+  [Timer, 'Acceleration', (v) => (v.accel === null ? { value: null } : { value: `${v.accel.seconds} s`, units: [sprintTarget(v.accel.to, 'km'), sprintTarget(v.accel.to, 'mi')] })],
+  [Gauge, 'Motor power', (v) => ({ value: v.powerKw === null ? null : `${v.powerKw} kW` })],
+  [CircleDot, 'Driven wheels', (v) => ({ value: v.drive, subs: [DRIVE[v.drive]] })],
+  [Armchair, 'Seats', (v) => ({ value: String(v.seats) })],
+  [Tag, 'Price', (v) => (v.price === null ? { value: null } : { value: price(v.price), subs: [`${v.price.market} price`, 'May vary by trim'] })],
+];
+// A figure both markets share is shown once. Where they differ, each line carries its market's mark.
+const stats = STATS.map(([Icon, label, read]) => {
+  const all = versions.map((v) => ({ market: marketOf(v), ...read(v) }));
+  const same = all.every((l) => l.value === all[0].value && String(l.subs) === String(all[0].subs) && String(l.units) === String(all[0].units));
+  const lines = same && label !== 'Price' ? [{ ...all[0], market: null }] : all;
+  return { Icon, label, lines };
+});
+const notes = [...new Set(versions.flatMap((v) => v.note ?? []))];
+const sources = [...new Set(versions.map((v) => v.source))];
+---
+{versions.map((v) => <RangeBar range={v.range} erev={erev} market={marketOf(v)} large />)}
+<dl class="stats">
+  {stats.map(({ Icon, label, lines }) => (
+    <div>
+      <dt><Icon class="icon" aria-hidden="true" />{label}</dt>
+      {lines.map((l) => (
+        <dd>
+          {l.market && <span class="market"><Pic id={l.market.pic} />{l.market.name}</span>}
+          {l.value === null ? <span class="muted">Not listed</span> : <span class="value num">{l.value}</span>}
+          {l.subs?.map((t) => <span class="sub">{t}</span>)}
+          {l.units && <span class="sub"><span class="u-km">{l.units[0]}</span><span class="u-mi">{l.units[1]}</span></span>}
+        </dd>
+      ))}
+    </div>
+  ))}
+</dl>
+{notes.map((note) => <p class="note"><NoteText text={note} /></p>)}
+<p class="small muted checked">
+  <span>Range and battery {sources.length > 1 ? 'sources' : 'source'}: {sources.map((u) => <a href={u} target="_blank" rel="noopener">{hostname(u)}<ExternalLink class="icon" aria-hidden="true" /></a>)}</span>
+  <span>Checked {monthName(model.asOf)}</span>
+</p>
+<style>  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: var(--s-3); margin: 0; }
+  @media (min-width: 48rem) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stats > div { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; padding: var(--s-4); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-control); }
+  dt { display: flex; align-items: center; gap: 0.4rem; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.3; }
+  dt :global(.icon) { width: 1rem; height: 1rem; }
+  /* Balanced lines, broken between words only. */
+  dd { margin: 0; line-height: 1.35; text-wrap: balance; }
+  .value { display: block; margin-bottom: var(--s-1); font-family: var(--display); font-weight: 600; font-size: var(--t-xl); line-height: 1.2; }
+  .sub { display: block; font-size: var(--t-sm); color: var(--ink-2); text-wrap: balance; }
+  .market { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; font-size: var(--t-sm); color: var(--ink-2); }
+  .market :global(.pic) { width: 1.125rem; height: 0.875rem; }
+  .market :global(.pic.map) { width: 1.75rem; height: 1.75rem; margin: -0.3rem -0.2rem; }
+  dd + dd { padding-top: var(--s-2); border-top: 1px solid var(--line); }
+  .note { margin: 0; }
+  .checked > span:first-child { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-3); }
+  .checked { display: flex; flex-wrap: wrap; column-gap: var(--s-5); align-items: center; margin: 0; }
+  .checked a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 2.75rem; overflow-wrap: anywhere; }
+</style>

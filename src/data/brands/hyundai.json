@@ -1,0 +1,315 @@
+{
+  "name": "Hyundai",
+  "region": "South Korea",
+  "country": "South Korea",
+  "founded": 1967,
+  "parent": "Hyundai Motor Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "North America",
+    "Asia-Pacific",
+    "India",
+    "Middle East"
+  ],
+  "summary": "Its larger IONIQ models use an 800-volt platform that fast-charges from 10 to 80% in 18 to 24 minutes, while the smaller INSTER and IONIQ 3 charge more slowly.",
+  "site": "https://www.hyundai.com",
+  "models": [
+    {
+      "name": "INSTER",
+      "trim": "Long Range 49 kWh",
+      "body": "City car",
+      "powertrain": "bev",
+      "range": {
+        "km": 370,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 49.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 85,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 10.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 85,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 26150,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/inster/hyundai-inster-preisliste.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "name": "Casper Electric",
+        "trim": "Inspiration 49 kWh (15-inch)",
+        "range": {
+          "km": 315,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 49.0,
+          "basis": "unstated",
+          "chemistry": "NMC"
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 30
+        },
+        "accel": null,
+        "powerKw": null,
+        "drive": "FWD",
+        "seats": 4,
+        "price": {
+          "amount": 32120000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.news-wa.com/article/automobiles/new-car/2026/09/18/20260918500076",
+        "asOf": "2026-12",
+        "note": "17-inch wheels lower the certified range to 295 km or less."
+      }
+    },
+    {
+      "name": "IONIQ 3",
+      "trim": "61 kWh",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 497,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 61.0,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 110,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 9.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 99,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 32950,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.hyundai.com/de/de/preislisten/ioniq-3.html",
+      "asOf": "2026-12",
+      "note": "Figure is for the Select line. Other lines are rated as low as 434 km WLTP."
+    },
+    {
+      "name": "IONIQ 5",
+      "trim": "84 kWh RWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 570,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 84.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 260,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 18
+      },
+      "accel": {
+        "seconds": 7.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 168,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 54100,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/ioniq-5/hyundai-ioniq-5-preisliste.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Long Range 2WD E-Lite (19-inch)",
+        "range": {
+          "km": 485,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 84.0,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 18
+        },
+        "accel": null,
+        "powerKw": 168,
+        "drive": "RWD",
+        "seats": 5,
+        "price": {
+          "amount": 50640000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.hyundai.com/kr/ko/e/vehicles/ioniq5/intro",
+        "asOf": "2026-12",
+        "note": "Range is without the built-in camera."
+      }
+    },
+    {
+      "name": "IONIQ 6",
+      "trim": "84 kWh RWD",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 680,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 84.0,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 260,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 18
+      },
+      "accel": {
+        "seconds": 7.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 168,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 55600,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/ioniq-6/hyundai-ioniq-6-preisliste.pdf",
+      "asOf": "2026-12",
+      "note": "Figure is for the most efficient version. Wheels and options can lower it to 585 km WLTP.",
+      "home": {
+        "trim": "Long Range 2WD E-Lite (18-inch)",
+        "range": {
+          "km": 562,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 84.0,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 18
+        },
+        "accel": null,
+        "powerKw": 168,
+        "drive": "RWD",
+        "seats": 5,
+        "price": {
+          "amount": 50640000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.hyundai.com/kr/ko/e/vehicles/ioniq6/intro",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "IONIQ 9",
+      "trim": "Long Range RWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 620,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 110,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 233,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 24
+      },
+      "accel": {
+        "seconds": 9.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 160,
+      "drive": "RWD",
+      "seats": 7,
+      "price": {
+        "amount": 70850,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.hyundai.com/content/dam/hyundai/downloads/de/broschueren-preislisten/ioniq-9/hyundai-ioniq-9-preisliste.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Long Range 2WD Exclusive 7-seat (19-inch)",
+        "range": {
+          "km": 532,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 110.3,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 24
+        },
+        "accel": null,
+        "powerKw": 160,
+        "drive": "RWD",
+        "seats": 7,
+        "price": {
+          "amount": 67590000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.hyundai.com/kr/ko/e/vehicles/ioniq9/intro",
+        "asOf": "2026-12"
+      }
+    }
+  ]
+}

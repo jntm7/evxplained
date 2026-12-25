@@ -1,0 +1,201 @@
+{
+  "name": "Lexus",
+  "region": "Japan",
+  "country": "Japan",
+  "founded": 1989,
+  "parent": "Toyota",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "North America",
+    "Asia-Pacific",
+    "China"
+  ],
+  "summary": "Toyota's luxury brand sells the RZ SUV and ES saloon as electric cars, and is adding the three-row TZ SUV, which reached Japan first.",
+  "site": "https://lexus.jp",
+  "models": [
+    {
+      "name": "RZ",
+      "body": "SUV",
+      "powertrain": "bev",
+      "trim": "RZ 350e Executive",
+      "range": {
+        "km": 559,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 72,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 7.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 165,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 57100,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://insideevs.de/features/752536/lexus-rz-elektrosuv-facelift-antriebe/",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "RZ350e version L",
+        "range": {
+          "km": 733,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 74.69,
+          "basis": "gross",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": null,
+        "accel": null,
+        "powerKw": 167,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 8150000,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://lexus.jp/models/rz/pdf/specificationslist.pdf",
+        "asOf": "2026-12"
+      },
+      "note": "Range is the best of the 507 to 559 km WLTP spread; trim and wheels can lower it."
+    },
+    {
+      "name": "ES",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "trim": "ES 350e Comfort",
+      "range": {
+        "km": 581,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 72,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 8.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 165,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 59600,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://insideevs.de/news/757440/lexus-es-elektroauto-daten-vorstellung/",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "ES350e",
+        "range": {
+          "km": 670,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 74.69,
+          "basis": "gross",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": null,
+        "accel": null,
+        "powerKw": 167,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 7900000,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://lexus.jp/models/es/pdf/specificationslist.pdf",
+        "asOf": "2026-12"
+      },
+      "note": "Range is the best of the 525 to 581 km WLTP spread; trim and wheels can lower it."
+    },
+    {
+      "name": "TZ",
+      "body": "SUV",
+      "powertrain": "bev",
+      "trim": "TZ 450e Long Range Executive Line",
+      "range": {
+        "km": 544,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 95.8,
+        "basis": "gross",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 230,
+      "drive": "AWD",
+      "seats": 6,
+      "price": {
+        "amount": 87995,
+        "currency": "EUR",
+        "market": "Netherlands"
+      },
+      "source": "https://www.autozine.nl/lexus/tz/nieuws/lexus-maakt-prijzen-tz-bekend",
+      "asOf": "2026-12",
+      "note": "Range is provisional. First Dutch deliveries are due at the end of March 2027.",
+      "home": {
+        "trim": "TZ550e version L Long Range",
+        "range": {
+          "km": 707,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 95.82,
+          "basis": "gross",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 35
+        },
+        "accel": {
+          "seconds": 5.4,
+          "to": "100 km/h"
+        },
+        "powerKw": 300,
+        "drive": "AWD",
+        "seats": 6,
+        "price": {
+          "amount": 13500000,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://global.toyota/jp/newsroom/lexus/45009602.html",
+        "asOf": "2026-12"
+      }
+    }
+  ]
+}

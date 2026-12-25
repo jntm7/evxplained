@@ -1,0 +1,240 @@
+@font-face { font-family: 'Figtree'; src: url('/fonts/figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+/* Fetched only when a page uses these letters, such as the S in Škoda or the rupee sign. */
+@font-face { font-family: 'Figtree'; src: url('/fonts/figtree-ext.woff2') format('woff2'); font-weight: 300 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+/* Arial resized to the web font's measured width, so the swap does not move the layout. */
+@font-face { font-family: 'Figtree Fallback'; src: local('Arial'); size-adjust: 101.4%; ascent-override: 93.7%; descent-override: 24.7%; line-gap-override: 0%; }
+
+/* Colour carries meaning. Orange (--hv) is only ever energy from the grid or
+   battery, because real high-voltage cable is orange. Blue (--regen) is only ever energy
+   going back in. Everything interactive uses ink and --link. */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffffff, #0f1110);
+  --surface: light-dark(#eef7f1, #191b1a);
+  --raised: light-dark(#ffffff, #232624);
+  --ink: light-dark(#10291b, #eff0ef);
+  --ink-2: light-dark(#41594b, #b5b8b6);
+  --line: light-dark(#cde2d5, #373a38);
+  --line-strong: light-dark(#5f8270, #828784);
+  --link: light-dark(#0a6636, #7fdca6);
+  --hv: light-dark(#e05a00, #ff8a33);
+  --hv-text: light-dark(#963900, #ffa766);
+  --hv-soft: light-dark(#ffd9bd, #4a2a14);
+  --regen: light-dark(#1c6fd0, #5aa9ff);
+  --regen-text: light-dark(#0b4a96, #9cccff);
+  --regen-soft: light-dark(#cfe1f8, #163a63);
+  --loss: light-dark(#72867b, #767a78);
+  --focus: light-dark(#10291b, #ffffff);
+
+  /* One family. Weight does the work: 400 text, 500 labels and controls, 600 headings and key figures. */
+  /* Brand green: buttons, selected options, range bars. */
+  --accent: light-dark(#0f7a43, #4ed28a);
+  --on-accent: light-dark(#ffffff, #0e0f0e);
+
+  --display: 'Figtree', 'Figtree Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --body: var(--display);
+
+  --t-sm: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --t-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --t-2xl: clamp(1.75rem, 1.35rem + 1.9vw, 2.75rem);
+  --t-3xl: clamp(2.25rem, 1.4rem + 4vw, 4.5rem);
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2.25rem;
+  --s-7: 3.5rem;
+  --s-8: 5.5rem;
+
+  /* Height of buttons, fields and options. Fingers get more than a mouse. */
+  --control: 2.25rem;
+  --r-control: 0.5rem;
+  --r-bench: 1.25rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --page: 76rem;
+  --tabbar: 0px;
+  /* Height the sticky header covers. Where text is too large for one row, the header scrolls away instead. */
+  --bar: 3.8rem;
+  --bar-position: sticky;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (pointer: coarse), (max-width: 47.99rem) { :root { --control: 2.625rem; } }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+:root[data-contrast='more'] {
+  --ground: light-dark(#ffffff, #000000);
+  --surface: light-dark(#ffffff, #000000);
+  --raised: light-dark(#ffffff, #0a1418);
+  --ink: light-dark(#000000, #ffffff);
+  --ink-2: light-dark(#14262e, #e4eef1);
+  --line: light-dark(#3a4d55, #9fb4bc);
+  --line-strong: light-dark(#000000, #ffffff);
+  --link: light-dark(#00432a, #a6f0c6);
+  --accent: light-dark(#05542c, #8af0b6);
+  --hv: light-dark(#b84700, #ff9d52);
+  --hv-text: light-dark(#702a00, #ffc194);
+  --regen: light-dark(#00499e, #86c1ff);
+  --regen-text: light-dark(#003270, #b8dcff);
+  --loss: light-dark(#55646b, #a3b4bb);
+}
+:root[data-text='115'] { font-size: 115%; }
+:root[data-text='130'] { font-size: 130%; }
+:root[data-text='150'] { font-size: 150%; }
+:root:is([data-text='130'], [data-text='150']) { --bar: 0px; --bar-position: static; }
+@media (max-width: 79.99rem) {
+  :root:is([data-text='115'], [data-spacing='relaxed']) { --bar: 0px; --bar-position: static; }
+}
+/* Values from WCAG 1.4.12 Text Spacing. */
+:root[data-spacing='relaxed'] body { letter-spacing: 0.06em; word-spacing: 0.16em; line-height: 1.85; }
+:root[data-spacing='relaxed'] p { margin-bottom: 1.6em; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding: calc(var(--bar) + 1rem) 0 calc(var(--tabbar) + 0.75rem); }
+html[data-motion='full'] { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--t-md) / 1.6 var(--body);
+  padding-bottom: var(--tabbar);
+}
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--t-3xl); letter-spacing: -0.02em; line-height: 1.02; }
+h2 { font-size: var(--t-2xl); letter-spacing: -0.01em; }
+h3 { font-size: var(--t-xl); }
+h4 { font-size: var(--t-lg); }
+p { margin: 0 0 1em; max-width: 66ch; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.16em; }
+img, svg { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button, summary, label, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+:root[data-contrast='more'] :focus-visible { outline-width: 5px; }
+[hidden] { display: none !important; }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--page)); margin-inline: auto; }
+.lead { font-size: var(--t-lg); line-height: 1.5; color: var(--ink-2); max-width: 58ch; }
+.muted { color: var(--ink-2); }
+.small { font-size: var(--t-sm); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 1.25em; height: 1.25em; flex: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: calc(var(--control) + 0.25rem); padding: 0.4rem 1rem;
+  border: 1.5px solid var(--accent); border-radius: var(--r-control);
+  background: var(--accent); color: var(--on-accent);
+  font-weight: 500; text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--link); border-color: var(--link); }
+.btn-quiet { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-quiet:hover { background: var(--raised); color: var(--ink); border-color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+
+/* Both units are in the HTML and CSS shows one, so switching needs no script or reflow. */
+.u-mi { display: none; }
+:root[data-units='mi'] .u-mi { display: inline; }
+:root[data-units='mi'] .u-km { display: none; }
+
+@view-transition { navigation: auto; }
+/* Pages cross-fade, and the nav highlight travels in the same time. */
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.3s; animation-timing-function: var(--ease); }
+/* Browsers without cross-page transitions still fade the new page in. */
+html[data-motion='full'].no-vt main { animation: page-in 0.3s var(--ease); }
+@keyframes page-in { from { opacity: 0; } }
+html:not([data-motion='full'])::view-transition-group(*),
+html:not([data-motion='full'])::view-transition-old(*),
+html:not([data-motion='full'])::view-transition-new(*) { animation: none !important; }
+/* Motion is opt-in: components scope every animation and transition to
+   html[data-motion='full']. This catches anything that forgets. */
+html:not([data-motion='full']) *, html:not([data-motion='full']) *::before, html:not([data-motion='full']) *::after {
+  animation: none !important; transition: none !important;
+}
+
+@media (max-width: 47.99rem) { :root { --tabbar: calc(4.25rem + env(safe-area-inset-bottom)); } }
+@media (forced-colors: active) {
+  /* Drawings opt out of forced colours to keep their patterns, so their tokens must follow the system, not the site theme. */
+  :root:root {
+    /* Colour pairs then follow the system palette too. */
+    color-scheme: light dark;
+    --ground: Canvas; --surface: Canvas; --raised: Canvas; --ink: CanvasText; --ink-2: CanvasText;
+    --line: CanvasText; --line-strong: CanvasText; --loss: CanvasText; --link: LinkText; --focus: Highlight; --accent: CanvasText; --on-accent: Canvas;
+  }
+  .btn { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; }
+  .segmented label:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+}
+@media print { :root { color-scheme: light; --tabbar: 0px; } }
+
+/* Shared lab controls (markup: components/Slider.astro, components/Segmented.astro). */
+.slider { display: grid; gap: var(--s-1); }
+.slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
+.slider-head label { font-weight: 500; }
+.slider-head output { font-family: var(--display); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.slider-ends { display: flex; justify-content: space-between; font-size: var(--t-sm); color: var(--ink-2); }
+input[type='range'] {
+  --fill: 0%; --fill-colour: var(--accent);
+  appearance: none; width: 100%; height: 2.75rem; margin: 0; background: transparent; cursor: grab; touch-action: pan-y;
+}
+input[type='range']:active { cursor: grabbing; }
+input[type='range']::-webkit-slider-runnable-track {
+  height: 0.75rem; border-radius: 0.375rem; border: 1.5px solid var(--line-strong);
+  background: linear-gradient(to right, var(--fill-colour) var(--fill), var(--raised) var(--fill));
+}
+input[type='range']::-moz-range-track { height: 0.75rem; border-radius: 0.375rem; border: 1.5px solid var(--line-strong); background: var(--raised); }
+input[type='range']::-moz-range-progress { height: 0.75rem; border-radius: 0.375rem; background: var(--fill-colour); }
+input[type='range']::-webkit-slider-thumb {
+  appearance: none; width: 1.5rem; height: 2rem; margin-top: -0.7rem;
+  border-radius: 0.375rem; border: 3px solid var(--raised); background: var(--accent); box-shadow: 0 0 0 1.5px var(--accent);
+}
+input[type='range']::-moz-range-thumb {
+  width: 1.2rem; height: 1.7rem; border-radius: 0.375rem; border: 3px solid var(--raised); background: var(--accent); box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+.segmented { border: 0; padding: 0; margin: 0; min-width: 0; }
+.segmented legend { display: flex; align-items: center; gap: var(--s-2); font-weight: 500; padding: 0; margin-bottom: var(--s-2); }
+.segmented-row { display: inline-flex; flex-wrap: wrap; gap: 0.125rem; max-width: 100%; padding: 0.1875rem; border: 1px solid var(--line-strong); border-radius: calc(var(--r-control) + 0.1875rem); background: var(--raised); }
+.segmented label { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: calc(var(--control) - 0.375rem); padding: 0.15rem 0.7rem; border-radius: var(--r-control); font-size: var(--t-sm); font-weight: 500; line-height: 1.3; cursor: pointer; }
+.segmented label:hover { background: var(--ground); }
+.segmented input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segmented label:has(:checked) { background: var(--accent); color: var(--on-accent); }
+.segmented label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; z-index: 1; }
+.segmented .icon { width: 1rem; height: 1rem; }
+.chips .segmented-row { gap: 0.375rem; padding: 0; border: 0; background: none; }
+.chips label { min-height: var(--control); border: 1px solid var(--line-strong); border-radius: 2rem; background: var(--raised); }
+.chips label:has(:checked) { border-color: var(--accent); }
+
+/* Drawings from public/sprite.svg (components/Pic.astro). */
+.pic { flex: none; width: 1.125rem; height: 1.125rem; }
+.pic.flag { width: 1.5rem; height: auto; aspect-ratio: 3 / 2; border-radius: 3px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent); }
+.pic.map { width: 1.5rem; height: 1.5rem; }
+.pic.body { width: 4rem; height: 1.5rem; --wheel-gap: var(--ground); }
+
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); gap: var(--s-4) var(--s-5); margin: 0; }
+.readouts dt { font-size: var(--t-sm); color: var(--ink-2); }
+.readouts dd { margin: 0; font-family: var(--display); font-weight: 500; font-size: var(--t-xl); line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+/* Figure tables that scroll sideways with the first column held in place. */
+.spec-table { overflow-x: auto; background: var(--surface); border-radius: var(--r-control); }
+.spec-table table { border-collapse: collapse; width: 100%; font-size: var(--t-sm); line-height: 1.4; }
+.spec-table th, .spec-table td { padding: var(--s-3) var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.spec-table td, .spec-table thead th { min-width: 7.5rem; }
+.spec-table thead th { vertical-align: bottom; border-bottom: 2px solid var(--line-strong); }
+.spec-table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); width: 9rem; min-width: 9rem; max-width: 9rem; overflow-wrap: anywhere; box-shadow: inset -1px 0 0 var(--line-strong); }
+.spec-table th a { color: var(--ink); }
+.spec-table span { display: block; color: var(--ink-2); font-weight: 400; }
+.spec-table i { font-style: normal; white-space: nowrap; }
+@media (max-width: 47.99rem) { .spec-table th, .spec-table td { padding-inline: var(--s-3); } .spec-table td, .spec-table thead th { min-width: 6.5rem; } .spec-table tr > :first-child { width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem; } }
+
+/* Scroll reveal: a block rises and fades in as it enters the screen. Browsers without view timelines just show it. */
+@supports (animation-timeline: view()) {
+  html[data-motion='full'] .reveal { animation: reveal 1s linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@keyframes reveal { from { opacity: 0; translate: 0 3.5rem; } }

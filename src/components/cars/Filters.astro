@@ -1,0 +1,103 @@
+---
+import Search from '@lucide/astro/icons/search';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import SlidersHorizontal from '@lucide/astro/icons/sliders-horizontal';
+import ArrowUpDown from '@lucide/astro/icons/arrow-up-down';
+import CarFront from '@lucide/astro/icons/car-front';
+import Factory from '@lucide/astro/icons/factory';
+import Globe from '@lucide/astro/icons/globe';
+import Segmented from '../Segmented.astro';
+import { REGION_PIC } from '../../lib/pics';
+import type { REGIONS } from '../../data/schema';
+
+interface Props { regions: (typeof REGIONS)[number][]; bodies: string[] }
+const { regions, bodies } = Astro.props;
+---
+<div class="controls" role="search" aria-label="Filter cars">
+  <div class="field search">
+    <label class="sr-only" for="cars-q">Search brand, model or country</label>
+    <Search class="icon lead-icon" aria-hidden="true" />
+    <input type="search" id="cars-q" placeholder="Search brand, model or country" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+  </div>
+  <div class="view">
+    <Segmented name="view" legend="View" value="brands" options={[{ value: 'brands', label: 'Brands', icon: Factory }, { value: 'models', label: 'All models', icon: CarFront }]} />
+  </div>
+  <details id="cars-more" open>
+    <summary><SlidersHorizontal class="icon" aria-hidden="true" /><span>Filters<span id="cars-active"></span></span><ChevronDown class="icon turn" aria-hidden="true" /></summary>
+    <div class="more">
+      <div class="regions" data-scroll-x>
+        <Segmented chips name="region" legend="Brand home region" value="" options={[{ value: '', label: 'All regions', icon: Globe }, ...regions.map((r) => ({ value: r, label: r, pic: REGION_PIC[r] }))]} />
+      </div>
+      <div class="field">
+        <label class="sr-only" for="cars-body">Body type</label>
+        <CarFront class="icon lead-icon" aria-hidden="true" />
+        <select id="cars-body" autocomplete="off">
+          <option value="">All body types</option>
+          {bodies.map((b) => <option value={b}>{b}</option>)}
+        </select>
+        <ChevronDown class="icon arrow" aria-hidden="true" />
+      </div>
+      <div class="field">
+        <label class="sr-only" for="cars-sort">Sort by</label>
+        <ArrowUpDown class="icon lead-icon" aria-hidden="true" />
+        <select id="cars-sort" autocomplete="off">
+          <option value="name">Brand A to Z</option>
+          <option value="range">Longest everyday range</option>
+          <option value="charge">Fastest charging</option>
+          <option value="accel">Quickest acceleration</option>
+        </select>
+        <ChevronDown class="icon arrow" aria-hidden="true" />
+      </div>
+    </div>
+  </details>
+  {/* Folds before first paint on phones, so the list below does not jump. Without JavaScript it stays open. */}
+  <script is:inline>
+    if (matchMedia('(max-width: 47.99rem)').matches) document.getElementById('cars-more').open = false;
+  </script>
+</div>
+<style>
+  .controls { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: start; }
+  /* The boot script in <head> sets data-motion, so its absence means no script: hide what cannot work. */
+  :global(html:not([data-motion])) .controls { display: none; }
+  .field { position: relative; min-width: 0; }
+  .field :global(.icon) { position: absolute; top: 50%; translate: 0 -50%; width: 1.125rem; height: 1.125rem; color: var(--ink-2); pointer-events: none; }
+  .field :global(.lead-icon) { left: 0.7rem; }
+  .field :global(.arrow) { right: 0.6rem; width: 1rem; }
+  input, select, summary { width: 100%; min-width: 0; min-height: calc(var(--control) + 0.125rem); border: 1px solid var(--line-strong); border-radius: calc(var(--r-control) + 0.1875rem); background: var(--raised); font-size: var(--t-sm); }
+  input, select { padding: 0.25rem 0.75rem 0.25rem 2.4rem; }
+  /* iOS zooms the page when a focused field has text under 16px. */
+  @media (pointer: coarse) { input, select { font-size: max(1rem, 16px); } }
+  select { appearance: none; padding-right: 2rem; text-overflow: ellipsis; cursor: pointer; }
+  input::placeholder { color: var(--ink-2); opacity: 1; }
+  :is(input, select, summary):hover { border-color: var(--ink); }
+  .search { flex: 1 0 100%; }
+  .view { min-width: 0; max-width: 100%; }
+  .controls :global(legend) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  details { display: contents; }
+  summary { display: flex; align-items: center; gap: var(--s-2); padding: 0.25rem 0.75rem; font-weight: 500; cursor: pointer; list-style: none; }
+  summary :global(.icon) { width: 1rem; height: 1rem; }
+  summary :global(.turn) { margin-left: auto; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary :global(.turn) { rotate: 180deg; }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: var(--s-3); min-width: 0; }
+  .regions { grid-column: 1 / -1; min-width: 0; }
+  @media (max-width: 47.99rem) {
+    /* Flexible rows, so large text wraps the Filters button instead of pushing it off screen. */
+    details { display: block; flex: 1 1 8rem; min-width: 0; }
+    details[open] { flex-basis: 100%; }
+    .more { padding-top: var(--s-3); }
+    .regions :global(.segmented-row) { flex-wrap: nowrap; overflow-x: auto; padding: 0.375rem; margin: -0.375rem; }
+    .regions :global(label) { flex: none; white-space: nowrap; }
+  }
+  @media (min-width: 48rem) {
+    .controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .search { grid-column: 1; }
+    details { display: block; grid-column: 1 / -1; }
+    summary { display: none; }
+    .more { display: flex; flex-wrap: wrap; justify-content: space-between; }
+    .more .field { flex: 0 1 14rem; }
+    .regions { flex: 1 1 100%; }
+    .more .field { flex: 0 0 14rem; }
+    .more { justify-content: flex-start; }
+  }
+</style>

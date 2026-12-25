@@ -1,0 +1,175 @@
+{
+  "name": "VinFast",
+  "region": "Southeast Asia",
+  "country": "Vietnam",
+  "founded": 2017,
+  "parent": "Vingroup",
+  "soldIn": [
+    "Asia-Pacific",
+    "India",
+    "North America",
+    "Europe",
+    "Middle East"
+  ],
+  "summary": "The Vietnamese carmaker sells a different set of battery models in each market, so the ranges listed here come from three test cycles.",
+  "site": "https://vinfastauto.com",
+  "models": [
+    {
+      "name": "VF 6",
+      "trim": "Eco (Europe)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 410,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 59.6,
+        "basis": "usable",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 100,
+      "dcTime": null,
+      "accel": {
+        "seconds": 10.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 130,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 33990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://evkx.net/models/vinfast/vf6/vf6_eco/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "VF 7",
+      "trim": "Wind (India)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 532,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 70.8,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 110,
+      "dcTime": {
+        "from": 10,
+        "to": 70,
+        "minutes": 28
+      },
+      "accel": null,
+      "powerKw": 150,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 2589000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.carwale.com/vinfast-cars/vf-7/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "VF MPV 7",
+      "trim": "Single trim (India)",
+      "body": "MPV",
+      "powertrain": "bev",
+      "range": {
+        "km": 517,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 60.13,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 80,
+      "dcTime": {
+        "from": 10,
+        "to": 70,
+        "minutes": 30
+      },
+      "accel": null,
+      "powerKw": 150,
+      "drive": "FWD",
+      "seats": 7,
+      "price": {
+        "amount": 2039000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.carwale.com/vinfast-cars/vf-mpv-7/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "VF 8",
+      "trim": "Eco (US, 2027)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 412,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 87.7,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 70,
+        "minutes": 31
+      },
+      "accel": null,
+      "powerKw": 260,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 40400,
+        "currency": "USD",
+        "market": "United States"
+      },
+      "source": "https://evxl.co/2026/12/18/vinfast-2027-vf-8-pricing-adas-warranty/",
+      "asOf": "2026-12",
+      "note": "Price excludes the 1,390 dollar destination charge."
+    },
+    {
+      "name": "VF 9",
+      "trim": "Plus (US, 2027)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 462,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 123.0,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 300,
+      "drive": "AWD",
+      "seats": 7,
+      "price": {
+        "amount": 62900,
+        "currency": "USD",
+        "market": "United States"
+      },
+      "source": "https://thechargeport.com/ev/vinfast-vf-9",
+      "asOf": "2026-12",
+      "note": "Price excludes the 1,390 dollar destination charge."
+    }
+  ]
+}

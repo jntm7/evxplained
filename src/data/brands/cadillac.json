@@ -1,0 +1,106 @@
+{
+  "name": "Cadillac",
+  "region": "North America",
+  "country": "United States",
+  "founded": 1902,
+  "parent": "General Motors",
+  "soldIn": [
+    "North America",
+    "Europe",
+    "China",
+    "Middle East",
+    "Asia-Pacific"
+  ],
+  "summary": "Cadillac is General Motors' luxury brand, with electric SUVs that include the compact Optiq, the midsize Lyriq and the three-row Vistiq.",
+  "site": "https://www.cadillac.com",
+  "models": [
+    {
+      "name": "Optiq",
+      "trim": "Luxury RWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 510,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 85,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 235,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 49995,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://www.energystar.gov/products/ev_chargers/electric-vehicles-and-hybrids/details/50622",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Lyriq",
+      "trim": "Luxury RWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 525,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 102,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 190,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 272,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 60100,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://www.energystar.gov/products/ev_chargers/electric-vehicles-and-hybrids/details/50612",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Vistiq",
+      "trim": "Luxury AWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 491,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 102,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 190,
+      "dcTime": null,
+      "accel": {
+        "seconds": 3.7,
+        "to": "60 mph"
+      },
+      "powerKw": 459,
+      "drive": "AWD",
+      "seats": 7,
+      "price": {
+        "amount": 78400,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://www.energystar.gov/products/ev_chargers/electric-vehicles-and-hybrids/details/50624",
+      "asOf": "2026-12",
+      "note": "Range is with the standard 11.5 kW onboard charger. 0 to 60 uses Velocity Max mode. Six seats are optional."
+    }
+  ]
+}

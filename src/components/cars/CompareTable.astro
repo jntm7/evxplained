@@ -1,0 +1,72 @@
+---
+import Pic from '../Pic.astro';
+import Mark from './Mark.astro';
+import { marketOf } from '../../lib/pics';
+import Distance from '../Distance.astro';
+import { CYCLE_NAME, everydayKm, price } from '../../lib/cars';
+import type { HomeVersion, Model } from '../../data/schema';
+import { anchor, sprintTarget } from './format';
+
+interface Props { models: Model[] }
+const { models } = Astro.props;
+type Sprint = NonNullable<Model['accel']>['to'];
+// One row per model. A cell shows both markets only where they differ.
+const cells = (m: Model, read: (v: Model | HomeVersion) => string[]) => {
+  const all = (m.home ? [m, m.home] : [m]).map((v) => ({ market: marketOf(v), lines: read(v) }));
+  return all.every((c) => String(c.lines) === String(all[0].lines)) ? [{ ...all[0], market: null }] : all;
+};
+const COLUMNS: ((m: Model) => (v: Model | HomeVersion) => string[])[] = [
+  () => (v) => [`${v.battery.kwh} kWh`],
+  () => (v) => [v.dcPeakKw === null ? 'Not listed' : `${v.dcPeakKw} kW`],
+  () => (v) => (v.dcTime === null ? ['Not listed'] : [`${v.dcTime.minutes} min`, `${v.dcTime.from}% to ${v.dcTime.to}%`]),
+];
+---
+<section class="compare">
+  <h2 id="compare-title">Compare models</h2>
+  <p class="small muted">One price per model, for the version named. Prices may vary by trim.</p>
+  <div class="spec-table" data-scroll-x tabindex="0" role="region" aria-labelledby="compare-title">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          <th scope="col">Everyday range, estimated</th>
+          <th scope="col">Official range</th>
+          <th scope="col">Body type</th>
+          <th scope="col">Battery</th>
+          <th scope="col">Peak DC charging</th>
+          <th scope="col">Fast-charge time</th>
+          <th scope="col">Acceleration</th>
+          <th scope="col">Price</th>
+        </tr>
+      </thead>
+      <tbody class="num">
+        {models.map((m) => (
+          <tr>
+            <th scope="row"><a href={`#${anchor(m)}`}>{m.name}</a> <span>{m.trim}</span></th>
+            <td>{(m.home ? [m, m.home] : [m]).map((v) => <p>{m.home && <Mark v={v} />}<Distance km={everydayKm(v.range)} /></p>)}</td>
+            <td>{(m.home ? [m, m.home] : [m]).map((v) => <p>{m.home && <Mark v={v} />}<Distance km={v.range.km} /> {CYCLE_NAME[v.range.cycle]}</p>)}{m.powertrain === 'erev' && <span>electric only</span>}</td>
+            <td>{m.body}{m.powertrain === 'erev' && <span>petrol generator</span>}</td>
+            {COLUMNS.map((column) => (
+              <td>{cells(m, column(m)).map((c) => <p>{c.market && <Pic id={c.market.pic} />}{c.lines[0]}{c.lines[1] && <span>{c.lines[1]}</span>}</p>)}</td>
+            ))}
+            <td>
+              {cells(m, (v) => (v.accel === null ? ['Not listed'] : [`${v.accel.seconds} s`, v.accel.to])).map((c) => (
+                <p>{c.market && <Pic id={c.market.pic} />}{c.lines[0]}{c.lines[1] && <span><i class="u-km">{sprintTarget(c.lines[1] as Sprint, 'km')}</i><i class="u-mi">{sprintTarget(c.lines[1] as Sprint, 'mi')}</i></span>}</p>
+              ))}
+            </td>
+            <td>{(m.home ? [m, m.home] : [m]).map((v) => <p><Mark v={v} />{v.price === null ? 'Not listed' : <Fragment>{price(v.price)}<span>{v.price.market} price</span></Fragment>}</p>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+<style>
+  /* Positioned, so the hidden market names stay inside the scrolling table. */
+  td p { position: relative; margin: 0; white-space: nowrap; }
+  td p + p { margin-top: var(--s-2); }
+  td :global(.pic) { display: inline-block; width: 1.125rem; height: 0.875rem; margin-right: 0.35rem; vertical-align: -0.1em; }
+  td :global(.pic.map) { width: 1.75rem; height: 1.75rem; margin-block: -0.4rem; vertical-align: middle; }
+  .compare { margin-block: var(--s-6); min-width: 0; }
+  h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }
+</style>

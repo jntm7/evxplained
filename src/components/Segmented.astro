@@ -1,0 +1,24 @@
+---
+import type Search from '@lucide/astro/icons/search';
+import Pic from './Pic.astro';
+
+type LucideIcon = typeof Search;
+interface Props {
+  name: string;
+  legend: string;
+  icon?: LucideIcon;
+  options: { value: string; label: string; icon?: LucideIcon; pic?: string }[];
+  value: string;
+  /** Separate chips for long lists that wrap or scroll, instead of one joined control. */
+  chips?: boolean;
+}
+const { name, legend, icon: Icon, options, value, chips = false } = Astro.props;
+---
+<fieldset class:list={['segmented', { chips }]}>
+  <legend>{Icon && <Icon class="icon" aria-hidden="true" />}{legend}</legend>
+  <div class="segmented-row">
+    {options.map((o) => (
+      <label data-value={o.value}><input type="radio" autocomplete="off" name={name} value={o.value} checked={o.value === value} />{o.icon && <o.icon class="icon" aria-hidden="true" />}{o.pic && <Pic id={o.pic} />}<span>{o.label}</span></label>
+    ))}
+  </div>
+</fieldset>

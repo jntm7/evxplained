@@ -1,0 +1,114 @@
+{
+  "name": "Rivian",
+  "region": "North America",
+  "country": "United States",
+  "founded": 2009,
+  "parent": null,
+  "soldIn": [
+    "North America"
+  ],
+  "summary": "Rivian builds electric adventure vehicles: the R1T pickup, the three-row R1S SUV and the smaller R2 SUV.",
+  "site": "https://rivian.com",
+  "models": [
+    {
+      "name": "R2",
+      "trim": "Performance",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 531,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 87.9,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 3.6,
+        "to": "60 mph"
+      },
+      "powerKw": 489,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 57990,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://www.energystar.gov/products/ev_chargers/electric-vehicles-and-hybrids/details/50391",
+      "asOf": "2026-12",
+      "note": "Range is on 21-inch wheels. The 20-inch all-terrain setup is EPA-rated at 307 miles."
+    },
+    {
+      "name": "R1S",
+      "trim": "Premium Long Range",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 660,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 140,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 4.5,
+        "to": "60 mph"
+      },
+      "powerKw": 397,
+      "drive": "AWD",
+      "seats": 7,
+      "price": {
+        "amount": 90990,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://www.energystar.gov/products/ev_chargers/electric-vehicles-and-hybrids/details/50673",
+      "asOf": "2026-12",
+      "note": "Range is on 22-inch wheels; 20-inch wheels are rated 380 miles. Six seats are optional."
+    },
+    {
+      "name": "R1T",
+      "trim": "Premium Long Range",
+      "body": "Pickup",
+      "powertrain": "bev",
+      "range": {
+        "km": 611,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 140,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 4.5,
+        "to": "60 mph"
+      },
+      "powerKw": 397,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 86990,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://www.energystar.gov/products/ev_chargers/electric-vehicles-and-hybrids/details/50684",
+      "asOf": "2026-12",
+      "note": "Range is on 20-inch wheels; 22-inch road wheels are rated 420 miles."
+    }
+  ]
+}

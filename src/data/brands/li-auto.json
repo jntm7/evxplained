@@ -1,0 +1,182 @@
+{
+  "name": "Li Auto",
+  "region": "China",
+  "country": "China",
+  "founded": 2015,
+  "parent": null,
+  "soldIn": [
+    "China",
+    "Asia-Pacific",
+    "Middle East",
+    "Africa"
+  ],
+  "summary": "Li Auto built its name on family SUVs with an on-board petrol generator that recharges the battery, and it now also sells battery-only models.",
+  "site": "https://www.lixiang.com/",
+  "models": [
+    {
+      "name": "i6",
+      "trim": "RWD (2026)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 780,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 96,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 6.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 250,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 249800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/10/28/li-auto-launches-2026-i6/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "i8",
+      "trim": "RWD Long Range",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 780,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 97.8,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 6.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 250,
+      "drive": "RWD",
+      "seats": 6,
+      "price": {
+        "amount": 309800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/08/06/li-auto-launches-cheaper-entry-version-i8/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "i9",
+      "trim": "Home",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 705,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 101,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 4.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 400,
+      "drive": "AWD",
+      "seats": 6,
+      "price": {
+        "amount": 369800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/09/16/li-auto-launches-i9-electric-suv/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "L6",
+      "trim": "Ultra",
+      "body": "SUV",
+      "powertrain": "erev",
+      "range": {
+        "km": 300,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 51,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 12
+      },
+      "accel": {
+        "seconds": 5.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 300,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 249800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/07/16/li-auto-launches-revamped-l6/",
+      "asOf": "2026-12",
+      "note": "Has a petrol generator. Range shown is on battery power only; with a full tank it is rated at 1,250 km."
+    },
+    {
+      "name": "L9",
+      "trim": "Ultra",
+      "body": "SUV",
+      "powertrain": "erev",
+      "range": {
+        "km": 420,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 72.7,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 420,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 10
+      },
+      "accel": {
+        "seconds": 4.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 420,
+      "drive": "AWD",
+      "seats": 6,
+      "price": {
+        "amount": 459800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://carnewschina.com/2026/05/15/li-auto-launches-new-l9-flagship-suv-with-active-suspension-starting-from-67600-usd-in-china/",
+      "asOf": "2026-12",
+      "note": "Has a petrol generator. Range shown is on battery power only; with a full tank it is rated at 1,650 km."
+    }
+  ]
+}

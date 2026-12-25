@@ -1,0 +1,194 @@
+{
+  "name": "Audi",
+  "region": "Europe",
+  "country": "Germany",
+  "founded": 1909,
+  "parent": "Volkswagen Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "China",
+    "North America",
+    "Asia-Pacific",
+    "India"
+  ],
+  "summary": "Audi pairs 400-volt compact EVs such as the A2 and Q4 with 800-volt larger models such as the A6, Q6 and e-tron GT.",
+  "site": "https://www.audi.com",
+  "models": [
+    {
+      "name": "A2 e-tron",
+      "trim": "A2 e-tron 170 kW",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 617,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 79.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 183,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 7.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 170,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 48900,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a2/2generation/352628/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Q4 e-tron",
+      "trim": "Q4 e-tron performance",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 569,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 79.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 165,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 6.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 53500,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q4-e-tron/fz-facelift/350889/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Q6 e-tron",
+      "trim": "Q6 e-tron performance",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 646,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 94.9,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 270,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 21
+      },
+      "accel": {
+        "seconds": 6.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 225,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 68800,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q6-e-tron/gf/335645/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "A6 e-tron",
+      "trim": "A6 Sportback e-tron performance",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 763,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 94.9,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 270,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 21
+      },
+      "accel": {
+        "seconds": 5.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 280,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 75600,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6/gh-c9/336506/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "e-tron GT",
+      "trim": "e-tron GT quattro",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 617,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 97.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 320,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 18
+      },
+      "accel": {
+        "seconds": 4.2,
+        "to": "100 km/h"
+      },
+      "powerKw": 370,
+      "drive": "AWD",
+      "seats": 4,
+      "price": {
+        "amount": 108900,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/e-tron-gt/fw-facelift/340318/",
+      "asOf": "2026-12"
+    }
+  ]
+}

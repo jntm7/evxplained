@@ -1,0 +1,400 @@
+---
+import Term from '../Term.astro';
+import { CAR_BODY, CAR_GLASS, CAR_PILLAR, CAR_TRANSFORM } from '../../lib/car-shape';
+import Play from '@lucide/astro/icons/play';
+import RotateCcw from '@lucide/astro/icons/rotate-ccw';
+import Lab from '../Lab.astro';
+import Segmented from '../Segmented.astro';
+import { CAR, runTrip, share } from '../../lib/sim/regen';
+import { speed } from '../../lib/units';
+
+const WHEELS = [72, 288];
+const limit = CAR.cityLimitKmh;
+const NOTES = [
+  ['normal', 'A battery with room to spare and at a mild temperature can take plenty of charge back.'],
+  ['full', 'A full battery may have little room, so the friction brakes can end up doing most of the slowing.'],
+  ['cold', 'A very cold battery can only charge slowly, so the friction brakes make up the difference.'],
+];
+const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Math.round(share(runTrip(b)) * 100));
+---
+<Lab id="regen" step={4} title="Lifting off sends energy back" lead="When an electric car slows down, the wheels can drive the motor, which then works as a generator and puts charge back into the battery. This is called regenerative braking, or regen.">
+  <div slot="stage" class="r-stage" data-mode="idle">
+    <noscript>
+      <style>.r-chart, .r-controls, .r-state, #regen .panel { display: none !important; } #regen .bench { grid-template-columns: minmax(0, 1fr) !important; }</style>
+      <p>Driving the car needs JavaScript. On a 20 second city trip with two stops, a normal battery gets back {normal}% of the energy used, a very cold one {cold}% and a full one {full}%. These figures come from a simplified model of a typical {CAR.massKg.toLocaleString('en')} kg car.</p>
+    </noscript>
+    <svg class="r-car" viewBox="0 0 360 150" role="img" aria-label="Side view of a car with a battery in its floor. When driving, solid arrows run from the battery to the wheels. When slowing, dashed arrows run from the wheels back to the battery, and wavy lines show any energy lost as heat.">
+      <defs>
+        <pattern id="regen-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="r-hatch-bg" /><rect width="3" height="6" class="r-hatch-fg" /></pattern>
+      </defs>
+      {/* The landing page's car, scaled so its wheels sit on these two. */}
+      <g transform="translate(-25.7 5) scale(0.3429)">
+        <g transform={CAR_TRANSFORM}>
+          <path class="r-body" d={CAR_BODY} />
+          <path class="r-glass" d={CAR_GLASS} />
+          <path class="r-pillar" d={CAR_PILLAR} />
+        </g>
+      </g>
+      <path class="r-road" d="M0 141H360" />
+      <path class="r-dashes" id="regen-road" d="M0 148H360" />
+      {WHEELS.map((x, n) => (
+        <g>
+          <circle class="r-tyre" cx={x} cy="118" r="25" />
+          <g id={`regen-wheel-${n}`}><path class="r-spokes" d={[0, 72, 144, 216, 288].map((a) => `M${x} 118l${(17 * Math.sin((a * Math.PI) / 180)).toFixed(1)} ${(-17 * Math.cos((a * Math.PI) / 180)).toFixed(1)}`).join('')} /></g>
+          <circle class="r-hub" cx={x} cy="118" r="5" />
+        </g>
+      ))}
+      <rect class="r-battery" x="146" y="102" width="68" height="28" rx="4" />
+      <path class="r-cells" d="M163 102v28M180 102v28M197 102v28" />
+      <path class="r-wire" d="M146 116H96M214 116H264" />
+      <g class="r-drive">
+        <path class="r-flow" d="M146 116H108M214 116H252" />
+        <path class="r-pulse" id="regen-drive-pulse" d="M146 116H108M214 116H252" />
+        <path class="r-head" d="M110 107L95 116L110 125ZM250 107L265 116L250 125Z" />
+      </g>
+      <g class="r-regen">
+        <path class="r-flow" id="regen-back" d="M96 116H132M264 116H228" />
+        <path class="r-head" d="M129 107L145 116L129 125ZM231 107L215 116L231 125Z" />
+      </g>
+      <g class="r-heat">
+        <path id="regen-heat" d="M24 130q-8-8 0-16t0-16t0-16M12 126q-8-8 0-16t0-16M336 130q8-8 0-16t0-16t0-16M348 126q8-8 0-16t0-16" />
+      </g>
+    </svg>
+    <ul class="r-legend" aria-label="Key">
+      <li><svg viewBox="0 0 28 12" aria-hidden="true"><path class="k-drive" d="M0 6H20" /><path class="k-drive-head" d="M18 0L28 6L18 12Z" /></svg>Battery to wheels</li>
+      <li><svg viewBox="0 0 28 12" aria-hidden="true"><path class="k-regen" d="M8 6H28" /><path class="k-regen-head" d="M10 0L0 6L10 12Z" /></svg>Back to battery</li>
+      <li><svg viewBox="0 0 28 12" aria-hidden="true"><path class="k-heat" d="M2 9q4-8 8 0t8 0t8 0" /></svg>Lost as heat</li>
+    </ul>
+    <p class="r-state" id="regen-state">Stopped. Press Accelerate to set off.</p>
+
+    <div class="r-controls">
+      <Segmented name="regen-pedal" legend="Pedal" value="hold" options={[{ value: 'accelerate', label: 'Accelerate' }, { value: 'hold', label: 'Hold speed' }, { value: 'lift', label: 'Lift off' }, { value: 'brake', label: 'Brake hard' }]} />
+      <button type="button" class="btn" id="regen-trip"><Play class="icon" aria-hidden="true" />Run a city trip</button>
+    </div>
+
+    <figure class="r-chart">
+      <figcaption>Last 30 seconds of driving</figcaption>
+      <p class="r-axis"><span>Speed</span><span>City limit <span class="u-km">{speed(limit, 'km')}</span><span class="u-mi">{speed(limit, 'mi')}</span></span></p>
+      <svg class="r-speed" viewBox="0 0 300 50" preserveAspectRatio="none" role="img" aria-label="Chart of speed over the last 30 seconds">
+        <path class="r-limit" d="M0 4H300" />
+        <path class="r-zero" d="M0 48H300" />
+        <path class="r-speed-line" id="regen-chart-speed" d="" />
+      </svg>
+      <p class="r-axis"><span>Battery power: out above the line, back in below. Stripes are heat.</span></p>
+      <svg class="r-power" viewBox="0 0 300 110" preserveAspectRatio="none" role="img" aria-label="Chart of battery power over the last 30 seconds. Above the line is power leaving the battery. Below it is power going back in, and power lost as heat.">
+        <path class="r-out" id="regen-chart-out" d="" />
+        <path class="r-in" id="regen-chart-in" d="" />
+        <path class="r-lost" id="regen-chart-heat" d="" />
+        <path class="r-zero" d="M0 42H300" />
+      </svg>
+    </figure>
+  </div>
+
+  <div slot="controls" class="r-side">
+    <Segmented name="regen-battery" legend="Battery condition" value="normal" options={[{ value: 'normal', label: 'Normal' }, { value: 'full', label: 'Full' }, { value: 'cold', label: 'Very cold' }]} />
+    <div>{NOTES.map(([key, note]) => <p class="small muted" id={`regen-note-${key}`} hidden={key !== 'normal'}>{note}</p>)}</div>
+  </div>
+
+  <div slot="readouts" class="r-side">
+    <dl class="readouts">
+      <div><dt>Speed</dt><dd id="regen-speed">{speed(0, 'km')}</dd></div>
+      <div><dt>Energy used</dt><dd><span id="regen-used">0</span> <small>Wh</small></dd></div>
+      <div><dt>Energy recovered</dt><dd><span id="regen-recovered">0</span> <small>Wh</small></dd></div>
+      <div><dt>Share recovered</dt><dd id="regen-share">0%</dd></div>
+      <div><dt>Lost in the brakes</dt><dd><span id="regen-lost">0</span> <small>Wh</small></dd></div>
+    </dl>
+    <button type="button" class="btn btn-quiet" id="regen-reset"><RotateCcw class="icon" aria-hidden="true" />Start again</button>
+    <div class="r-results">
+      <h3>City trip results</h3>
+      <p class="small muted">A 20 second drive with two stops. Run it with each battery condition and compare the share recovered.</p>
+      <dl>
+        <div><dt>Normal</dt><dd id="regen-result-normal">Not run yet</dd></div>
+        <div><dt>Full</dt><dd id="regen-result-full">Not run yet</dd></div>
+        <div><dt>Very cold</dt><dd id="regen-result-cold">Not run yet</dd></div>
+      </dl>
+    </div>
+    <p class="small muted">Simplified: a {CAR.massKg.toLocaleString('en')} kg car with typical air drag and tyre friction. The limits for a full or very cold battery are examples, and they differ from car to car. Wh means watt-hours, a unit of energy. 1,000 Wh make 1 kWh. kW means kilowatts, how fast energy is flowing.</p>
+  </div>
+
+  <div class="r-about">
+    <h3>Where the energy comes from</h3>
+    <p>A moving car stores energy in its motion. Ordinary brakes turn that energy into heat by rubbing pads against discs. With <Term to="Regenerative_braking">regen</Term>, the motor resists the wheels instead, and that resistance makes electricity.</p>
+  </div>
+  <div class="r-about">
+    <h3>Why you never get it all back</h3>
+    <p>Some energy has already gone into pushing air aside and flexing the tyres. A little more is lost each time it passes through the motor and electronics. Regen helps most in stop-and-go town driving.</p>
+  </div>
+  <div class="r-about">
+    <h3>When the brakes take over</h3>
+    <p>The motor can only slow the car so hard, so sudden braking still uses the <Term to="Brake">friction brakes</Term>. A full battery may have little room for more, and a very cold one can only charge slowly. Many cars then blend in the friction brakes so slowing feels the same. Others slow less when you lift off. Regen also fades out at walking pace, where the brakes finish the stop. The model above leaves that last part out.</p>
+  </div>
+</Lab>
+
+<style>
+  .r-stage { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .r-car { width: 100%; max-width: 36rem; justify-self: center; }
+  .r-body { fill: var(--surface); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .r-pillar { fill: var(--line-strong); }
+  .r-glass { fill: var(--raised); stroke: var(--line-strong); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .r-road { stroke: var(--line-strong); stroke-width: 2; }
+  .r-dashes { stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 18 14; }
+  .r-tyre { fill: var(--raised); stroke: var(--ink); stroke-width: 7; }
+  .r-spokes { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .r-hub { fill: var(--ink); }
+  .r-battery { fill: var(--raised); stroke: var(--ink); stroke-width: 2.5; }
+  .r-cells { stroke: var(--line-strong); stroke-width: 2; }
+  .r-wire { stroke: var(--line-strong); stroke-width: 2; }
+  .r-drive, .r-regen, .r-heat { display: none; }
+  [data-mode='drive'] .r-drive, [data-mode='regen'] .r-regen, .r-stage[data-heat] .r-heat { display: inline; }
+  .r-drive .r-flow { stroke: var(--hv); stroke-width: 7; }
+  .r-drive .r-pulse { stroke: var(--raised); stroke-width: 2.5; stroke-dasharray: 3 11; }
+  .r-drive .r-head { fill: var(--hv); }
+  .r-regen .r-flow { stroke: var(--regen); stroke-width: 7; stroke-dasharray: 9 4; }
+  .r-regen .r-head { fill: var(--regen); }
+  .r-heat path { fill: none; stroke: var(--loss); stroke-width: 4; stroke-linecap: round; }
+  .r-stage[data-heat] .r-tyre { stroke: url(#regen-hatch); }
+  .r-hatch-bg { fill: var(--loss); }
+  .r-hatch-fg { fill: var(--ink); }
+
+  .r-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-4); margin: 0; padding: 0; list-style: none; font-size: var(--t-sm); }
+  .r-legend li { display: flex; align-items: center; gap: var(--s-2); }
+  .r-legend svg { width: 1.75rem; height: 0.75rem; fill: none; flex: none; }
+  .k-drive { stroke: var(--hv); stroke-width: 4; }
+  .k-drive-head { fill: var(--hv); }
+  .k-regen { stroke: var(--regen); stroke-width: 4; stroke-dasharray: 6 3; }
+  .k-regen-head { fill: var(--regen); }
+  .k-heat { stroke: var(--loss); stroke-width: 3; }
+
+  .r-state { margin: 0; min-height: 3.2em; text-align: center; font-weight: 500; justify-self: center; }
+  .r-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-4); }
+
+  .r-chart { margin: var(--s-2) 0 0; }
+  figcaption { font-weight: 500; }
+  .r-axis { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-3); margin: var(--s-2) 0 var(--s-1); max-width: none; font-size: var(--t-sm); color: var(--ink-2); }
+  .r-chart svg { width: 100%; overflow: visible; }
+  .r-speed { height: 3.5rem; }
+  .r-power { height: 7rem; }
+  .r-chart path { vector-effect: non-scaling-stroke; }
+  .r-limit { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+  .r-zero { stroke: var(--ink); stroke-width: 1.5; }
+  .r-speed-line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+  .r-out { fill: var(--hv); }
+  .r-in { fill: var(--regen); }
+  .r-lost { fill: url(#regen-hatch); }
+
+  .r-side { display: grid; gap: var(--s-4); justify-items: start; }
+  .r-side > * { margin: 0; }
+  .r-side .readouts { justify-self: stretch; }
+  dd small { font-family: var(--body); font-weight: 400; font-size: var(--t-sm); color: var(--ink-2); }
+  .r-results { justify-self: stretch; border-top: 1px solid var(--line); padding-top: var(--s-4); }
+  .r-results h3 { font-size: var(--t-lg); margin-bottom: var(--s-1); }
+  .r-results dl { margin: var(--s-3) 0 0; }
+  .r-results dl div { display: flex; justify-content: space-between; gap: var(--s-3); padding-block: var(--s-1); }
+  .r-results dd { margin: 0; font-weight: 500; text-align: right; }
+  .r-about { margin-bottom: var(--s-5); }
+  .r-about h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
+</style>
+
+<script>
+  import { $, announcer, bindSegmented, loopWhileVisible } from '../../lib/controls';
+  import { prefs } from '../../lib/prefs';
+  import { play } from '../../lib/sfx';
+  import { STOPPED, TICK, limitMs, share, step, tripPedal, wh, type Battery, type Drive, type Pedal } from '../../lib/sim/regen';
+  import { speed } from '../../lib/units';
+
+  const NAMES: Record<Battery, string> = { normal: 'a normal', full: 'a full', cold: 'a very cold' };
+
+  const lab = $('regen');
+  const stage = lab.querySelector<HTMLElement>('.r-stage')!;
+  const announce = announcer($('regen-status'));
+  const wheels = [$('regen-wheel-0'), $('regen-wheel-1')];
+  const words = ['state', 'speed', 'used', 'recovered', 'share', 'lost'].map((k) => $(`regen-${k}`));
+  const road = $('regen-road');
+  const pulse = $('regen-drive-pulse');
+  const back = $('regen-back');
+  const heatLines = $('regen-heat');
+  const chart = [$('regen-chart-speed'), $('regen-chart-out'), $('regen-chart-in'), $('regen-chart-heat')];
+  const pedals = document.querySelectorAll<HTMLInputElement>('input[name="regen-pedal"]');
+
+  let drive: Drive = STOPPED;
+  let pedal: Pedal = 'hold';
+  let battery: Battery = 'normal';
+  let trip = false;
+  /** Shown in place of the stopped message, so a finished trip reports next to the car. */
+  let outcome = '';
+  let history: Drive[] = [];
+  let ticks = 0;
+  let owed = 0;
+  let flow = 0;
+  let distance = 0;
+  let dirty = true;
+  let sampled = true;
+  let painted = 0;
+
+  const text = (el: Element, value: string) => {
+    if (el.textContent !== value) el.textContent = value;
+  };
+
+  function describe() {
+    const kmh = speed(drive.v * 3.6, prefs.get().units);
+    const out = Math.round(Math.abs(drive.batteryKw)) || 'under 1';
+    const heat = Math.round(drive.heatKw);
+    if (drive.batteryKw > 0.1) {
+      if (pedal === 'accelerate' && drive.v < limitMs) return `Speeding up: ${out} kW from the battery`;
+      return `Holding ${kmh}: ${out} kW from the battery`;
+    }
+    if (heat > 0 && battery !== 'normal') return `Slowing: ${out} kW back into the battery, which can take no more. ${heat} kW lost as heat`;
+    if (heat > 0) return `Slowing: ${out} kW back into the battery, ${heat} kW lost as heat in the brakes`;
+    if (drive.batteryKw < -0.1) return `Slowing: ${out} kW back into the battery`;
+    return drive.v > 0 ? `Rolling at ${kmh}` : outcome || 'Stopped. Press Accelerate to set off.';
+  }
+
+  function paintChart() {
+    const x = (i: number) => 300 - (history.length - 1 - i) * 2;
+    const line = history.map((h, i) => `${i ? 'L' : 'M'}${x(i)} ${(48 - (h.v / limitMs) * 44).toFixed(1)}`).join('');
+    // Each area starts on the zero line at y=42, runs along one edge and comes back along the other.
+    const area = (top: (h: Drive) => number, bottom: (h: Drive) => number) =>
+      history.length < 2
+        ? ''
+        : `M${history.map((h, i) => `${x(i)} ${top(h).toFixed(1)}`).join('L')}L${history.map((h, i) => `${x(i)} ${bottom(h).toFixed(1)}`).reverse().join('L')}Z`;
+    const y = (kw: number) => Math.max(0, Math.min(110, 42 - kw * 0.55));
+    const zero = () => 42;
+    chart[0].setAttribute('d', line);
+    chart[1].setAttribute('d', area((h) => y(Math.max(0, h.batteryKw)), zero));
+    chart[2].setAttribute('d', area(zero, (h) => y(Math.min(0, h.batteryKw))));
+    chart[3].setAttribute('d', area((h) => y(Math.min(0, h.batteryKw)), (h) => y(Math.min(0, h.batteryKw) - h.heatKw)));
+  }
+
+  function paint() {
+    stage.dataset.mode = drive.batteryKw > 0.1 ? 'drive' : drive.batteryKw < -0.1 ? 'regen' : 'idle';
+    stage.toggleAttribute('data-heat', drive.heatKw > 0.5);
+    [
+      describe(),
+      speed(drive.v * 3.6, prefs.get().units),
+      String(Math.round(wh(drive.usedJ))),
+      String(Math.round(wh(drive.recoveredJ))),
+      `${Math.round(share(drive) * 100)}%`,
+      String(Math.round(wh(drive.heatJ))),
+    ].forEach((value, i) => text(words[i], value));
+    if (sampled) paintChart();
+    sampled = false;
+  }
+
+  function animate(dt: number) {
+    distance += drive.v * dt;
+    flow += dt * 36;
+    wheels.forEach((w, n) => w.setAttribute('transform', `rotate(${((distance * 30) % 360).toFixed(1)} ${[72, 288][n]} 118)`));
+    road.style.strokeDashoffset = String((distance * 8) % 32);
+    pulse.style.strokeDashoffset = String(-(flow % 14));
+    back.style.strokeDashoffset = String(-(flow % 13));
+    heatLines.style.transform = `translateY(${(Math.sin(flow / 5) * 2).toFixed(1)}px)`;
+  }
+
+  function reset() {
+    drive = STOPPED;
+    history = [];
+    ticks = 0;
+    owed = 0;
+    outcome = '';
+    dirty = sampled = true;
+  }
+
+  function setPedal(value: Pedal) {
+    pedal = value;
+    pedals.forEach((i) => { i.checked = i.value === value; });
+  }
+
+  function finishTrip() {
+    trip = false;
+    const percent = Math.round(share(drive) * 100);
+    text($(`regen-result-${battery}`), `${percent}% came back`);
+    outcome = `City trip done: ${percent}% of the energy used came back.`;
+    announce(`City trip done. With ${NAMES[battery]} battery, ${percent} percent of the energy used came back.`);
+    play('done');
+  }
+
+  function tick() {
+    if (trip) {
+      const next = tripPedal(drive.t);
+      if (!next) {
+        finishTrip();
+        setPedal('hold');
+      } else if (next !== pedal) setPedal(next);
+    }
+    const active = trip || drive.v > 0 || pedal === 'accelerate';
+    // One more step after stopping clears the power readings.
+    if (!active && !drive.batteryKw && !drive.heatKw) return;
+    drive = step(drive, pedal, battery);
+    dirty = true;
+    if (active && ticks++ % 12 === 0) {
+      history.push(drive);
+      sampled = true;
+      if (history.length > 151) history.shift();
+    }
+  }
+
+  loopWhileVisible(lab, (dt) => {
+    owed += dt;
+    while (owed >= TICK) {
+      owed -= TICK;
+      tick();
+    }
+    const moving = prefs.motionOk();
+    if (moving && (drive.v > 0 || drive.batteryKw || drive.heatKw)) animate(dt);
+    // Words and chart update a few times a second, less often with motion reduced.
+    const now = performance.now();
+    if (dirty && now - painted >= (moving ? 125 : 250)) {
+      paint();
+      painted = now;
+      dirty = false;
+    }
+  });
+
+  let ready = false;
+  const interrupt = () => {
+    if (trip) announce('City trip stopped.');
+    trip = false;
+  };
+  bindSegmented<Pedal>('regen-pedal', (value) => {
+    pedal = value;
+    if (!ready) return;
+    interrupt();
+    outcome = '';
+    dirty = true;
+    announce({ accelerate: 'Accelerating. The battery is supplying power.', hold: 'Holding speed.', lift: 'Lifted off. The motor is slowing the car and recharging the battery.', brake: 'Braking hard.' }[value]);
+  });
+  bindSegmented<Battery>('regen-battery', (value) => {
+    battery = value;
+    for (const key of Object.keys(NAMES)) $(`regen-note-${key}`).hidden = key !== value;
+    if (!ready) return;
+    // A trip that changed battery half way would not be a fair comparison.
+    if (trip) {
+      interrupt();
+      setPedal('hold');
+    }
+    dirty = true;
+    announce($(`regen-note-${value}`).textContent!);
+  });
+  ready = true;
+
+  $('regen-trip').addEventListener('click', () => {
+    play('tap');
+    reset();
+    trip = true;
+    setPedal('accelerate');
+    announce('City trip started. It lasts 20 seconds.');
+    const box = stage.getBoundingClientRect();
+    // On small screens the button sits below the car, so bring the car back under the header.
+    const header = document.querySelector('header')!.getBoundingClientRect().bottom;
+    if (box.top < header || box.top > innerHeight / 2) stage.scrollIntoView({ block: 'start', behavior: prefs.motionOk() ? 'smooth' : 'auto' });
+  });
+  $('regen-reset').addEventListener('click', () => {
+    play('tap');
+    trip = false;
+    reset();
+    setPedal('hold');
+    paint();
+    announce('Started again. The car is stopped and the totals are zero.');
+  });
+  prefs.watch(paint);
+</script>

@@ -1,0 +1,121 @@
+{
+  "name": "Fiat",
+  "region": "Europe",
+  "country": "Italy",
+  "founded": 1899,
+  "parent": "Stellantis",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "North America"
+  ],
+  "summary": "Fiat sells three small front-wheel-drive electric cars: the four-seat 500e, the Grande Panda with an LFP battery, and the 600e crossover.",
+  "site": "https://www.fiat.com",
+  "models": [
+    {
+      "name": "500e",
+      "trim": "42 kWh Icon",
+      "body": "City car",
+      "powertrain": "bev",
+      "range": {
+        "km": 331,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 37.3,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 85,
+      "dcTime": {
+        "from": 0,
+        "to": 80,
+        "minutes": 35
+      },
+      "accel": {
+        "seconds": 9.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 87,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 32990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/500/f1a/341202/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Grande Panda Electric",
+      "trim": "Pop 54 kWh",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 392,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 52.8,
+        "basis": "usable",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 100,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 11.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 83,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 28990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/353842/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "600e",
+      "trim": "Pop",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 409,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 52,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 100,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 24
+      },
+      "accel": {
+        "seconds": 9.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 115,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 31990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/600/365/344789/",
+      "asOf": "2026-12"
+    }
+  ]
+}

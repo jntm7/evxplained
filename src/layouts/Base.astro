@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import boot from '../lib/prefs-boot.js?raw';
+import Header from '../components/Header.astro';
+import Settings from '../components/Settings.astro';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#eef7f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191b1a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline set:html={boot} />
+  </head>
+  <body>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p>EVxplained explains electric cars and lists models from makers around the world. It is not affiliated with any car maker.</p>
+        <p class="muted small">Specifications were checked in December 2026 and change often. Confirm them with the maker before you buy.</p>
+      </div>
+    </footer>
+    <Settings />
+  </body>
+</html>
+<style>
+  main:focus { outline: none; }
+  footer { margin-top: var(--s-8); padding-block: var(--s-6); background: var(--surface); border-top: 1px solid var(--line); }
+</style>

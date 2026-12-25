@@ -1,0 +1,243 @@
+{
+  "name": "Nissan",
+  "region": "Japan",
+  "country": "Japan",
+  "founded": 1933,
+  "parent": null,
+  "soldIn": [
+    "Europe",
+    "UK",
+    "North America",
+    "Asia-Pacific",
+    "China"
+  ],
+  "summary": "Nissan launched the first LEAF in 2010 and now sells a third-generation LEAF alongside smaller city EVs in Europe.",
+  "site": "https://www.nissan-global.com",
+  "models": [
+    {
+      "name": "Pixo",
+      "trim": "27.5 kWh Engage",
+      "body": "City car",
+      "powertrain": "bev",
+      "range": {
+        "km": 259,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 27.5,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 50,
+      "dcTime": {
+        "from": 15,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 11.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 60,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 19990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.goingelectric.de/2026/11/03/news/nissan-pixo-bestellbar-elektro-kleinwagen-ab-19-990-euro/",
+      "asOf": "2026-12",
+      "note": "Orders are open, with deliveries due from early 2027."
+    },
+    {
+      "name": "Micra",
+      "trim": "Extended Range 52 kWh",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 427,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 52.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 100,
+      "dcTime": {
+        "from": 15,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 8.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 110,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 31290,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.auto-motor-und-sport.de/neuheiten/nissan-micra-modellpflege-mehr-reichweite-und-guenstigere-preise/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "LEAF",
+      "trim": "Extended Range 75 kWh",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 624,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 75.1,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 7.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 160,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 41200,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://insideevs.de/features/775435/nissan-leaf-daten-preise/",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "B7 X",
+        "range": {
+          "km": 702,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 78,
+          "basis": "gross",
+          "chemistry": null
+        },
+        "dcPeakKw": 150,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 35
+        },
+        "accel": null,
+        "powerKw": 160,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 5188700,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://www-asia.nissan-cdn.net/content/dam/Nissan/jp/vehicles/leaf/2609/pdf/leaf_2609_specsheet_01.pdf",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "Ariya",
+      "trim": "87 kWh FWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 529,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 87.0,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 130,
+      "dcTime": {
+        "from": 0,
+        "to": 80,
+        "minutes": 40
+      },
+      "accel": {
+        "seconds": 7.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 178,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 43425,
+        "currency": "GBP",
+        "market": "United Kingdom"
+      },
+      "source": "https://www.evcompared.co.uk/cars/nissan/ariya/",
+      "asOf": "2026-12",
+      "note": "Price and availability are for the United Kingdom.",
+      "home": {
+        "trim": "B9 2WD",
+        "range": {
+          "km": 640,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 91,
+          "basis": "gross",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": null,
+        "accel": null,
+        "powerKw": 178,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 7467900,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://www-asia.nissan-cdn.net/content/dam/Nissan/jp/vehicles/ariya/2612/pdf/ariya_specsheet.pdf",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "Sakura",
+      "body": "City car",
+      "powertrain": "bev",
+      "trim": "X",
+      "range": {
+        "km": 180,
+        "cycle": "WLTC"
+      },
+      "battery": {
+        "kwh": 20,
+        "basis": "gross",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 47,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 2599300,
+        "currency": "JPY",
+        "market": "Japan"
+      },
+      "source": "https://www-asia.nissan-cdn.net/content/dam/Nissan/jp/vehicles/sakura/2606/pdf/sakura_2606_specsheet.pdf",
+      "asOf": "2026-12",
+      "note": "Kei-class city car sold only in Japan."
+    }
+  ]
+}

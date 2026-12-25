@@ -1,0 +1,153 @@
+{
+  "name": "Aito",
+  "region": "China",
+  "country": "China",
+  "founded": 2021,
+  "parent": "Seres Group",
+  "soldIn": [
+    "China",
+    "Middle East"
+  ],
+  "summary": "Aito is a Seres brand developed with Huawei that offers each of its current SUVs as a battery-electric car or with a petrol range extender.",
+  "site": "https://aito.auto",
+  "models": [
+    {
+      "name": "M6",
+      "trim": "BEV Max+ RWD (81 kWh)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 630,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 81,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 227,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 249800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://autonews.gasgoo.com/articles/news/aito-m6-new-version-launch-50000-yuan-price-cut-what-was-cut-and-what-is-the-strategy-2067248789172396033",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "M7",
+      "trim": "BEV Max RWD, 5-seat",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 715,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 100,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 227,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 309800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/12/15/aito-launches-new-m7/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "M7 EREV",
+      "trim": "EREV Max RWD, 5-seat",
+      "body": "SUV",
+      "powertrain": "erev",
+      "range": {
+        "km": 350,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 56,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": null,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 289800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/12/15/aito-launches-new-m7/",
+      "asOf": "2026-12",
+      "note": "Range is battery only. With the petrol generator the combined CLTC range is up to 1,475 km."
+    },
+    {
+      "name": "M8",
+      "trim": "BEV 120 kWh RWD, 5-seat",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 830,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 120,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 227,
+      "drive": "RWD",
+      "seats": 5,
+      "price": null,
+      "source": "https://cnevpost.com/2026/11/13/aito-launches-updated-m8/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "M9",
+      "trim": "BEV Max+, 5-seat",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 715,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 120,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 497,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 499800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://www.autohome.com.cn/news/202605/1314515.html",
+      "asOf": "2026-12",
+      "note": "The extended-length Ultimate BEV is rated at 750 km CLTC."
+    }
+  ]
+}

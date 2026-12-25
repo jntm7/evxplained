@@ -1,0 +1,87 @@
+{
+  "name": "Mazda",
+  "region": "Japan",
+  "country": "Japan",
+  "founded": 1920,
+  "parent": null,
+  "soldIn": [
+    "Europe",
+    "UK",
+    "China",
+    "Asia-Pacific"
+  ],
+  "summary": "Mazda's current EVs, the 6e sedan and CX-6e SUV, are developed with Changan in China; neither is sold in Japan.",
+  "site": "https://www.mazda.com",
+  "models": [
+    {
+      "name": "6e",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "trim": "258 Takumi",
+      "range": {
+        "km": 560,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 78,
+        "basis": "gross",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 200,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 24
+      },
+      "accel": {
+        "seconds": 7.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 190,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 47490,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/352623/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "CX-6e",
+      "body": "SUV",
+      "powertrain": "bev",
+      "trim": "Takumi",
+      "range": {
+        "km": 484,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 78,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 200,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 24
+      },
+      "accel": {
+        "seconds": 7.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 190,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 49990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://ecomento.de/2026/09/04/mazda-cx-6e-startet-in-deutschland-ab-49990-euro/",
+      "asOf": "2026-12"
+    }
+  ]
+}

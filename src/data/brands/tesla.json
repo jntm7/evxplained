@@ -1,0 +1,118 @@
+{
+  "name": "Tesla",
+  "region": "North America",
+  "country": "United States",
+  "founded": 2003,
+  "parent": null,
+  "soldIn": [
+    "North America",
+    "Europe",
+    "UK",
+    "China",
+    "Asia-Pacific",
+    "Middle East",
+    "Latin America",
+    "India",
+    "Africa"
+  ],
+  "summary": "Tesla sells only battery-electric vehicles and runs its own Supercharger fast-charging network.",
+  "site": "https://www.tesla.com",
+  "models": [
+    {
+      "name": "Model 3",
+      "trim": "Premium RWD",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 584,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 77.8,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 250,
+      "dcTime": null,
+      "accel": {
+        "seconds": 4.9,
+        "to": "60 mph"
+      },
+      "powerKw": null,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 42490,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://web.archive.org/web/20261211030109/https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&path=3&year1=2026&year2=2027&vtype=Electric&srchtyp=newAfv&pageno=1&rowLimit=50",
+      "asOf": "2026-12",
+      "note": "Range is with 18-inch wheels. Battery size is a third-party figure; Tesla does not publish it."
+    },
+    {
+      "name": "Model Y",
+      "trim": "Premium RWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 571,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 79,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 250,
+      "dcTime": null,
+      "accel": {
+        "seconds": 5.4,
+        "to": "60 mph"
+      },
+      "powerKw": null,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 45990,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://web.archive.org/web/20261211030109/https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&path=3&year1=2026&year2=2027&vtype=Electric&srchtyp=newAfv&pageno=1&rowLimit=50",
+      "asOf": "2026-12",
+      "note": "Battery size is a third-party figure; Tesla does not publish it."
+    },
+    {
+      "name": "Cybertruck",
+      "trim": "Cyberbeast",
+      "body": "Pickup",
+      "powertrain": "bev",
+      "range": {
+        "km": 515,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 123,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 2.6,
+        "to": "60 mph"
+      },
+      "powerKw": 630,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 114990,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://cars.com/articles/how-much-is-the-2026-tesla-cybertruck-526071/",
+      "asOf": "2026-12",
+      "note": "Only trim open to new orders. Tesla plans to end Cybertruck production in summer 2027."
+    }
+  ]
+}

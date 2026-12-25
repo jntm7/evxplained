@@ -1,0 +1,67 @@
+---
+import Slider from './Slider.astro';
+import { evCost, petrolCost } from '../lib/sim/cost';
+import { distance } from '../lib/units';
+
+const km = 15000, kwh = 0.25, litre = 1.6;
+const money = (n: number) => Math.round(n).toLocaleString('en');
+---
+<section class="cost" aria-labelledby="cost-title">
+  <h2 id="cost-title">What would it cost you a year?</h2>
+  <p class="lead">Put in your own driving and local prices, in your own currency.</p>
+  <div class="bench">
+    <div class="inputs">
+      <Slider id="cost-km" label="Driving per year" min={5000} max={40000} step={1000} value={km} text={distance(km, 'km')} />
+      <Slider id="cost-kwh" label="Electricity price per kWh" min={0.05} max={0.8} step={0.01} value={kwh} text={kwh.toFixed(2)} />
+      <Slider id="cost-litre" label="Petrol price per litre" min={0.5} max={3} step={0.05} value={litre} text={litre.toFixed(2)} />
+    </div>
+    <div class="out">
+      <dl>
+        <div><dt>Electric</dt><dd class="num" id="cost-ev">{money(evCost(km, kwh))}</dd></div>
+        <div><dt>Petrol</dt><dd class="num" id="cost-petrol">{money(petrolCost(km, litre))}</dd></div>
+      </dl>
+      <p class="verdict" id="cost-verdict">The electric car saves about {money(petrolCost(km, litre) - evCost(km, kwh))} a year.</p>
+      <p class="small muted">Assumes 18 kWh per 100 km plus 10% charging losses, and 7 litres of petrol per 100 km. Fuel and electricity only. Public fast charging often costs more than home electricity.</p>
+    </div>
+  </div>
+  <p class="sr-only" id="cost-status" role="status"></p>
+</section>
+<style>
+  .cost h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }
+  .bench { display: grid; gap: var(--s-5); padding: var(--s-5); background: var(--surface); border-radius: var(--r-bench); }
+  @media (min-width: 52rem) { .bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .inputs { display: grid; gap: var(--s-4); min-width: 0; }
+  .out { align-content: center; display: grid; gap: var(--s-3); min-width: 0; }
+  dl { display: flex; flex-wrap: wrap; gap: var(--s-4); margin: 0; }
+  dl div { flex: 1 1 8rem; padding: var(--s-4); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-control); }
+  dd { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--t-2xl); line-height: 1.2; }
+  .verdict { font-weight: 600; margin: 0; }
+  .out p { margin: 0; }
+</style>
+<script>
+  import { $, announcer, bindSlider } from '../lib/controls';
+  import { prefs } from '../lib/prefs';
+  import { evCost, petrolCost } from '../lib/sim/cost';
+  import { distance } from '../lib/units';
+
+  const money = (n: number) => Math.round(n).toLocaleString('en');
+  const v = { km: 15000, kwh: 0.25, litre: 1.6 };
+  const say = announcer($('cost-status'));
+  let ready = false;
+
+  function render() {
+    const ev = evCost(v.km, v.kwh);
+    const petrol = petrolCost(v.km, v.litre);
+    $('cost-ev').textContent = money(ev);
+    $('cost-petrol').textContent = money(petrol);
+    const text = Math.round(petrol - ev) >= 0 ? `The electric car saves about ${money(petrol - ev)} a year.` : `The petrol car is cheaper by about ${money(ev - petrol)} a year.`;
+    $('cost-verdict').textContent = text;
+    if (ready) say(text);
+  }
+
+  const km = bindSlider('cost-km', (x) => { v.km = x; render(); return distance(x, prefs.get().units); });
+  bindSlider('cost-kwh', (x) => { v.kwh = x; render(); return x.toFixed(2); });
+  bindSlider('cost-litre', (x) => { v.litre = x; render(); return x.toFixed(2); });
+  prefs.watch(() => km.refresh());
+  ready = true;
+</script>

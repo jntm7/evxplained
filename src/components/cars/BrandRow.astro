@@ -1,0 +1,50 @@
+---
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import Pic from '../Pic.astro';
+import type { BrandEntry } from '../../lib/cars';
+import { everydayKm } from '../../lib/cars';
+import { flagOf } from '../../lib/pics';
+import { anchor, axisPct, plural, spanText } from './format';
+
+interface Props { brand: BrandEntry }
+const { brand } = Astro.props;
+const values = brand.models.map((m) => everydayKm(m.range));
+---
+<li data-brand-row={brand.slug} data-total={brand.models.length}>
+  <a href={`/cars/${brand.slug}/`}>
+    <Pic id={flagOf(brand.country)} />
+    <span class="who">
+      <h3>{brand.name}</h3>
+      <span class="small muted">{brand.country}, <span data-count>{plural(brand.models.length, 'model')}</span></span>
+      <span class="small matches" data-matches hidden></span>
+    </span>
+    <span class="strip" aria-hidden="true">
+      {brand.models.map((m, i) => (
+        <i data-tick={`${brand.slug}/${anchor(m)}`} class:list={{ erev: m.powertrain === 'erev' }} style={`left:${axisPct(values[i])}`}></i>
+      ))}
+    </span>
+    <span class="span"><span class="sr-only">Everyday range about </span><span data-span><span class="u-km num">{spanText(values, 'km')}</span><span class="u-mi num">{spanText(values, 'mi')}</span></span></span>
+    <ChevronRight class="icon go" aria-hidden="true" />
+  </a>
+</li>
+<style>
+  li { border-bottom: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: var(--s-1) var(--s-3); align-items: center; padding: var(--s-3) var(--s-2); color: var(--ink); text-decoration: none; }
+  a:hover { background: var(--surface); }
+  a:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 0.08em; }
+  a:focus-visible { outline-offset: -3px; }
+  .who { display: grid; min-width: 0; line-height: 1.35; }
+  h3 { font-size: var(--t-lg); }
+  h3, .matches { overflow-wrap: anywhere; }
+  .matches { font-weight: 500; }
+  .strip { position: relative; display: block; grid-column: 1 / -1; grid-row: 2; height: 1.25rem; margin-inline: 0.4rem; background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat; }
+  i { position: absolute; top: 50%; width: 0.75rem; height: 0.75rem; margin: -0.375rem 0 0 -0.375rem; border-radius: 50%; background: var(--accent); border: 1.5px solid var(--ground); }
+  i.erev { background: var(--ground); border: 2.5px solid var(--accent); }
+  .span { font-size: var(--t-sm); text-align: right; }
+  a :global(.go) { color: var(--ink-2); }
+  @media (min-width: 48rem) {
+    a { grid-template-columns: auto minmax(0, 13rem) minmax(0, 1fr) 8.5rem auto; column-gap: var(--s-4); }
+    .strip { grid-column: 3; grid-row: 1; margin-inline: 0; }
+  }
+  @media (forced-colors: active) { .strip, i { forced-color-adjust: none; } }
+</style>

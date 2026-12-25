@@ -1,0 +1,190 @@
+{
+  "name": "Peugeot",
+  "region": "Europe",
+  "country": "France",
+  "founded": 1810,
+  "parent": "Stellantis",
+  "soldIn": [
+    "Europe",
+    "UK"
+  ],
+  "summary": "Peugeot offers most of its model lines with a choice of electric or combustion power, so its electric cars share bodies with petrol and hybrid versions.",
+  "site": "https://www.peugeot.com",
+  "models": [
+    {
+      "name": "E-208",
+      "trim": "156 Allure Plus",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 433,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 51,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 100,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 35
+      },
+      "accel": {
+        "seconds": 8.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 115,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 39475,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/353647/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "E-2008",
+      "trim": "156 Allure Plus",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 405,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 51,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 100,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 35
+      },
+      "accel": {
+        "seconds": 9.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 115,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 43380,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/2008/2generation-facelift/353656/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "E-308",
+      "trim": "156 Style",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 450,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 55,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 100,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 32
+      },
+      "accel": {
+        "seconds": 9.8,
+        "to": "100 km/h"
+      },
+      "powerKw": 115,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 42635,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/308/3generation-facelift/345012/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "E-3008",
+      "trim": "230 Long Range Allure Plus",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 698,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 97,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 160,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 27
+      },
+      "accel": {
+        "seconds": 8.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 170,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 54190,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/3008/3generation/353219/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "E-5008",
+      "trim": "230 Long Range Allure Plus",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 669,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 97,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 160,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 27
+      },
+      "accel": {
+        "seconds": 9.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 170,
+      "drive": "FWD",
+      "seats": 7,
+      "price": {
+        "amount": 56740,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/5008/3generation/353243/",
+      "asOf": "2026-12"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+---
+import House from '@lucide/astro/icons/house';
+import PlugZap from '@lucide/astro/icons/plug-zap';
+import Scale from '@lucide/astro/icons/scale';
+import CircuitBoard from '@lucide/astro/icons/circuit-board';
+import CarFront from '@lucide/astro/icons/car-front';
+import Settings from '@lucide/astro/icons/settings';
+import CarPlug from '@lucide/astro/icons/car-plug';
+import Sun from '@lucide/astro/icons/sun';
+import Moon from '@lucide/astro/icons/moon';
+import Volume2 from '@lucide/astro/icons/volume-2';
+import VolumeX from '@lucide/astro/icons/volume-x';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const links = [
+  { href: '/', label: 'Home', Icon: House },
+  { href: '/how-it-works/', label: 'Learn', Icon: CircuitBoard },
+  { href: '/cars/', label: 'Cars', Icon: CarFront },
+  { href: '/charging/', label: 'Charging', Icon: PlugZap },
+  { href: '/pros-cons/', label: 'Why EVs?', Icon: Scale },
+];
+const current = (href: string) => (path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'true' : undefined);
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="/">
+    <CarPlug class="logo" aria-hidden="true" />
+    <span class="name">EVxplained</span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {links.map(({ href, label, Icon }, i) => (
+        <li><a href={href} aria-current={current(href)}><span class="face" style={`view-transition-name: nav-face-${i}`}><Icon class="icon" aria-hidden="true" /><span>{label}</span></span></a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="quick">
+    <button type="button" id="quick-sound" aria-pressed="false" aria-label="Sound effects">
+      <Volume2 class="icon when-on" aria-hidden="true" /><VolumeX class="icon when-off" aria-hidden="true" />
+    </button>
+    <button type="button" id="quick-theme" aria-pressed="false" aria-label="Dark theme">
+      <Sun class="icon when-dark" aria-hidden="true" /><Moon class="icon when-light" aria-hidden="true" />
+    </button>
+    <button type="button" data-open-settings aria-haspopup="dialog" aria-label="Settings" title="Settings">
+      <Settings class="icon" aria-hidden="true" />
+    </button>
+  </div>
+</header>
+<style>
+  .skip { position: fixed; z-index: 60; top: var(--s-2); left: var(--s-2); padding: var(--s-3) var(--s-4); background: var(--ink); color: var(--ground); border-radius: var(--r-control); transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .bar { position: var(--bar-position); top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-4); padding: var(--s-2) var(--gutter); background: var(--surface); border-bottom: 1px solid var(--line); view-transition-name: bar; }
+  .mark { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 2.75rem; font-family: var(--display); font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .mark :global(.logo) { flex: none; width: 1.75rem; height: 1.75rem; color: var(--accent); }
+  nav { margin-left: auto; }
+  ul { display: flex; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+  nav a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 2.75rem; padding: 0.3rem 0.85rem; border: 0; border-radius: var(--r-control); background: transparent; color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  nav a:hover, .quick button:hover { background: var(--raised); }
+  nav a { position: relative; }
+  .face { position: relative; display: inline-flex; align-items: center; gap: inherit; }
+  nav a[aria-current] { border-radius: var(--r-control) var(--r-control) 0 0; }
+  /* The highlight is its own box with its own transition name, so it glides to the next page's tab. */
+  nav a[aria-current]::before { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); view-transition-name: nav-mark; }
+  .quick { display: flex; }
+  .quick button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--r-control); background: transparent; cursor: pointer; }
+  .when-on, .quick [aria-pressed='true'] .when-off, .quick [aria-pressed='true'] .when-light, .when-dark { display: none; }
+  .quick [aria-pressed='true'] .when-on, .quick [aria-pressed='true'] .when-dark { display: block; }
+  /* Tablets and sideways phones: the name stays for screen readers only, so the bar holds one row, as --bar assumes. */
+  @media (min-width: 48rem) and (max-width: 66rem) {
+    .bar { column-gap: var(--s-2); }
+    .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    nav { font-size: 0.8125rem; }
+    nav ul { gap: 0; }
+    nav a { padding-inline: 0.4rem; }
+    .face { flex-direction: column; gap: 0; line-height: 1.2; }
+  }
+  @media (forced-colors: active) { .skip { background: Canvas; color: LinkText; border: 2px solid LinkText; } nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; } }
+  /* Phones: the same nav becomes a segmented toggle at the bottom, inside thumb reach. */
+  @media (max-width: 47.99rem) {
+    nav { position: fixed; z-index: 50; inset: auto 0 0; margin: 0; padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+    nav ul { gap: 0.125rem; padding: 0.1875rem; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 1.25rem; }
+    nav li { display: grid; flex: 1; min-width: 0; }
+    nav a { flex-direction: column; justify-content: center; gap: 0.1rem; min-height: 3.1rem; padding: 0.2rem; border-radius: 1.0625rem; font-size: min(0.8125rem, 15px); line-height: 1.1; letter-spacing: normal; word-spacing: normal; white-space: normal; text-align: center; }
+    .face { flex-direction: column; }
+    nav a[aria-current] { color: var(--on-accent); border-radius: 1.0625rem; }
+    nav a[aria-current]::before { inset: 0; height: auto; border-radius: 1.0625rem; }
+    .quick { margin-left: auto; }
+    /* position: sticky with a transform or filter would trap the fixed nav, so .bar uses neither. */
+    .bar { view-transition-name: none; }
+  }
+</style>
+<script>
+  import { prefs } from '../lib/prefs';
+  import { play } from '../lib/sfx';
+
+  const sound = document.getElementById('quick-sound')!;
+  const theme = document.getElementById('quick-theme')!;
+  const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => { const t = prefs.get().theme; return t === 'system' ? deviceDark.matches : t === 'dark'; };
+  const paint = () => {
+    sound.setAttribute('aria-pressed', String(prefs.get().sound === 'on'));
+    theme.setAttribute('aria-pressed', String(isDark()));
+  };
+  sound.addEventListener('click', () => {
+    const on = prefs.get().sound !== 'on';
+    prefs.set({ sound: on ? 'on' : 'off' });
+    play('on');
+  });
+  theme.addEventListener('click', () => { prefs.set({ theme: isDark() ? 'light' : 'dark' }); play('tap'); });
+  deviceDark.addEventListener('change', paint);
+  prefs.watch(paint);
+</script>

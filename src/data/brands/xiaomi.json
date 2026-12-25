@@ -1,0 +1,109 @@
+{
+  "name": "Xiaomi",
+  "region": "China",
+  "country": "China",
+  "founded": 2021,
+  "parent": "Xiaomi Corporation",
+  "soldIn": [
+    "China"
+  ],
+  "summary": "Xiaomi is a phone and electronics maker that began selling electric cars in 2024 and links them to its phones and smart home devices.",
+  "site": "https://www.xiaomiev.com/",
+  "models": [
+    {
+      "name": "SU7",
+      "trim": "Pro (2026)",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 902,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 96.3,
+        "basis": "gross",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 5.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 235,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 249900,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://evkx.net/models/xiaomi/su7/su7_pro/specifications/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "YU7",
+      "trim": "Long Range",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 835,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 96.3,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 5.88,
+        "to": "100 km/h"
+      },
+      "powerKw": 235,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 253500,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://carnewschina.com/2025/06/26/xiaomi-yu7-suv-launched-starts-at-35000-usd/",
+      "asOf": "2026-12",
+      "note": "This trim was called Standard until May 2026."
+    },
+    {
+      "name": "YU7 GT",
+      "trim": "GT",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 705,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 101.7,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 2.92,
+        "to": "100 km/h"
+      },
+      "powerKw": 738,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 389900,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://www.fonearena.com/blog/483495/xiaomi-yu7-standard-yu7-gt-price-features.html",
+      "asOf": "2026-12",
+      "note": "The starting price rises to 409,900 yuan on 1 January 2027."
+    }
+  ]
+}

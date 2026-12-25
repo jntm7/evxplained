@@ -1,0 +1,147 @@
+{
+  "name": "KG Mobility",
+  "region": "South Korea",
+  "country": "South Korea",
+  "founded": 1954,
+  "parent": "KG Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "Asia-Pacific"
+  ],
+  "summary": "The former SsangYong, sold abroad as KGM, offers the Torres EVX SUV and Musso EV pickup, both with an 80.6 kWh LFP battery.",
+  "site": "https://www.kg-mobility.com",
+  "models": [
+    {
+      "name": "Torres EVX",
+      "body": "SUV",
+      "powertrain": "bev",
+      "trim": "Core 2WD 80.6 kWh",
+      "range": {
+        "km": 503,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 80.6,
+        "basis": "gross",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 120,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 36
+      },
+      "accel": {
+        "seconds": 8.2,
+        "to": "100 km/h"
+      },
+      "powerKw": 152,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 41990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kgm/torres-evx/1generation/351125/",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "E5 2WD (18-inch)",
+        "range": {
+          "km": 448,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 80.6,
+          "basis": "unstated",
+          "chemistry": "LFP"
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 20,
+          "to": 80,
+          "minutes": 37
+        },
+        "accel": {
+          "seconds": 8.1,
+          "to": "100 km/h"
+        },
+        "powerKw": 152,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 46020000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.kg-mobility.com/pr/model/show-room/200000100010009",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "Musso EV",
+      "body": "Pickup",
+      "powertrain": "bev",
+      "trim": "Core 2WD 80.6 kWh",
+      "range": {
+        "km": 420,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 80.6,
+        "basis": "gross",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 120,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 36
+      },
+      "accel": {
+        "seconds": 9.2,
+        "to": "100 km/h"
+      },
+      "powerKw": 152,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 41990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kgm/musso-ev/1generation/344458/",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "MX 2WD",
+        "range": {
+          "km": 400,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 80.6,
+          "basis": "unstated",
+          "chemistry": "LFP"
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 35
+        },
+        "accel": null,
+        "powerKw": 152,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 48500000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.kg-mobility.com/pr/model/show-room/200000100030003",
+        "asOf": "2026-12"
+      }
+    }
+  ]
+}

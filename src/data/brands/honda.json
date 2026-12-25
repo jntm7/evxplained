@@ -1,0 +1,134 @@
+{
+  "name": "Honda",
+  "region": "Japan",
+  "country": "Japan",
+  "founded": 1948,
+  "parent": null,
+  "soldIn": [
+    "Europe",
+    "UK",
+    "China",
+    "Asia-Pacific"
+  ],
+  "summary": "Honda's newest EVs are small ones: a city car sold in Britain as the Super-N, with a kei car and a limited-run Insight SUV kept for Japan.",
+  "site": "https://global.honda",
+  "models": [
+    {
+      "name": "Super-N",
+      "body": "City car",
+      "powertrain": "bev",
+      "trim": "Advance",
+      "range": {
+        "km": 206,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 29.6,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 50,
+      "dcTime": {
+        "from": 15,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": null,
+      "powerKw": 70,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 18995,
+        "currency": "GBP",
+        "market": "UK"
+      },
+      "source": "https://www.honda.co.uk/cars/new/super-n/overview.html",
+      "asOf": "2026-12",
+      "note": "WLTP range is 128 miles. Power is the Boost mode figure.",
+      "home": {
+        "name": "Super-ONE",
+        "trim": "Single grade",
+        "range": {
+          "km": 274,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 29.6,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": null,
+        "accel": null,
+        "powerKw": 70,
+        "drive": "FWD",
+        "seats": 4,
+        "price": {
+          "amount": 3390200,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://car-moby.jp/article/news/info_honda-super-one-2_20260521/",
+        "asOf": "2026-12",
+        "note": "Power is the Boost mode figure; 47 kW in normal modes."
+      }
+    },
+    {
+      "name": "N-ONE e:",
+      "body": "City car",
+      "powertrain": "bev",
+      "trim": "e: L",
+      "range": {
+        "km": 295,
+        "cycle": "WLTC"
+      },
+      "battery": {
+        "kwh": 29.6,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 47,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 3198800,
+        "currency": "JPY",
+        "market": "Japan"
+      },
+      "source": "https://www.webcg.net/articles/-/52597",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Insight",
+      "body": "SUV",
+      "powertrain": "bev",
+      "trim": "Single grade",
+      "range": {
+        "km": 535,
+        "cycle": "WLTC"
+      },
+      "battery": {
+        "kwh": 68.8,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 150,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 5500000,
+        "currency": "JPY",
+        "market": "Japan"
+      },
+      "source": "https://motor-fan.jp/article/1499637/",
+      "asOf": "2026-12",
+      "note": "Japan only. Limited to 3,000 cars, sold online."
+    }
+  ]
+}

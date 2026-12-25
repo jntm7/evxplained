@@ -1,0 +1,154 @@
+{
+  "name": "Zeekr",
+  "region": "China",
+  "country": "China",
+  "founded": 2021,
+  "parent": "Geely Auto",
+  "soldIn": [
+    "China",
+    "Europe",
+    "Asia-Pacific",
+    "Middle East",
+    "Latin America"
+  ],
+  "summary": "Zeekr is the premium electric brand of Geely, and most of its current models use 900-volt systems that charge from 10 to 80% in about ten minutes.",
+  "site": "https://www.zeekrlife.com/global/",
+  "models": [
+    {
+      "name": "007",
+      "trim": "103 kWh RWD Max",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 905,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 103,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 10
+      },
+      "accel": null,
+      "powerKw": 370,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 223900,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://chejiahao.m.autohome.com.cn/info/25135577?isfrom=pc",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "007 GT",
+      "trim": "103 kWh RWD Max",
+      "body": "Wagon",
+      "powertrain": "bev",
+      "range": {
+        "km": 880,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 103,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 10
+      },
+      "accel": null,
+      "powerKw": 370,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 223900,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://chejiahao.m.autohome.com.cn/info/25135577?isfrom=pc",
+      "asOf": "2026-12",
+      "note": "Sold as the Zeekr 7 GT outside China."
+    },
+    {
+      "name": "7X",
+      "trim": "AWD Ultra (2027)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 715,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 103,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 10
+      },
+      "accel": {
+        "seconds": 2.98,
+        "to": "100 km/h"
+      },
+      "powerKw": 585,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 269800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/11/27/zeekr-launches-2027-7x",
+      "asOf": "2026-12",
+      "note": "The rear-drive Max+ with the optional 103 kWh battery is rated at 802 km."
+    },
+    {
+      "name": "009",
+      "trim": "Ultra (seven-seat)",
+      "body": "MPV",
+      "powertrain": "bev",
+      "range": {
+        "km": 740,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 108,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 11.5
+      },
+      "accel": {
+        "seconds": 6.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 310,
+      "drive": "FWD",
+      "seats": 7,
+      "price": {
+        "amount": 439800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/05/19/zeekr-upgrades-flagship-009-mpv/",
+      "asOf": "2026-12"
+    }
+  ]
+}

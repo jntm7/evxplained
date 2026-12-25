@@ -1,0 +1,200 @@
+{
+  "name": "Mercedes-Benz",
+  "region": "Europe",
+  "country": "Germany",
+  "founded": 1926,
+  "parent": "Mercedes-Benz Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "China",
+    "North America",
+    "Asia-Pacific",
+    "India",
+    "Middle East",
+    "Latin America",
+    "Africa"
+  ],
+  "summary": "Mercedes-Benz sells 800-volt EVs from the CLA sedan to the EQS, and most use a two-speed gearbox on the rear motor.",
+  "site": "https://www.mercedes-benz.com",
+  "models": [
+    {
+      "name": "CLA",
+      "trim": "CLA 250+ Progressive",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 792,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 85.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 320,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 22
+      },
+      "accel": {
+        "seconds": 6.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 200,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 55728,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cla/174-178/340163/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "GLC",
+      "trim": "GLC 400 4MATIC Long Range Edition",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 715,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 94.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 330,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 22
+      },
+      "accel": {
+        "seconds": 4.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 360,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 75315,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/540/345732/",
+      "asOf": "2026-12",
+      "note": "The standard GLC 400 4MATIC Avantgarde has the same battery, a 673 km WLTP range and a lower price."
+    },
+    {
+      "name": "GLB",
+      "trim": "GLB 250+ Progressive",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 631,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 85.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 320,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 22
+      },
+      "accel": {
+        "seconds": 7.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 200,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 59048,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glb/244-248/347750/",
+      "asOf": "2026-12",
+      "note": "Five seats are standard. Seven seats are optional."
+    },
+    {
+      "name": "C-Class",
+      "trim": "C 400 4MATIC Avantgarde",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 753,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 94.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 330,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 22
+      },
+      "accel": {
+        "seconds": 4.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 360,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 67711,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/c-klasse/520/350796/",
+      "asOf": "2026-12",
+      "note": "The C-Class name is also used on combustion and plug-in hybrid cars. These figures are for the electric car."
+    },
+    {
+      "name": "EQS",
+      "trim": "EQS 450+ Electric Art",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 920,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 122.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 350,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 27
+      },
+      "accel": {
+        "seconds": 5.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 300,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 108635,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/eqs/297-facelift-2/350715/",
+      "asOf": "2026-12"
+    }
+  ]
+}

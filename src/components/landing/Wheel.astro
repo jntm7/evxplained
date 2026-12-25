@@ -1,0 +1,27 @@
+---
+const { x } = Astro.props as { x: number };
+/* Five pairs of thin swept spokes. */
+const spokes = [0, 72, 144, 216, 288];
+---
+<g transform={`translate(${x} 329.4)`}>
+  <circle r="73.6" class="tyre" /><circle r="55" class="rim" />
+  <circle r="36" class="disc" />
+  <path class="caliper" d="M26-22A34 34 0 0 1 33 10" />
+  <g class="spokes">
+    {/* Keeps the turning centre on the hub. */}
+    <circle r="52" fill="none" />
+    {spokes.map((a) => (
+      <g transform={`rotate(${a})`}><path d="M-8-10C-14-26-19-40-20-49L-13-51C-9-38-4-26-1-13ZM3-13C8-28 14-41 22-48L28-43C19-35 12-24 10-8Z" /></g>
+    ))}
+  </g>
+  <circle r="14" class="hub" /><circle r="4" class="cap" />
+</g>
+<style>
+  .tyre { fill: light-dark(#111614, #080808); stroke: var(--line-strong); stroke-width: 2; }
+  .rim { fill: #080b0a; stroke: #59635e; stroke-width: 3; }
+  .disc { fill: #3a423e; }
+  .caliper { fill: none; stroke: #d0202f; stroke-width: 11; stroke-linecap: round; }
+  .spokes path { fill: #2b332f; stroke: #6e7b74; stroke-width: 1.2; }
+  .hub { fill: #1c2320; stroke: #59635e; stroke-width: 2.5; }
+  .cap { fill: #8d9891; }
+</style>

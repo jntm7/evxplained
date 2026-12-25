@@ -1,0 +1,41 @@
+---
+// Frame shared by every lab on /how-it-works. Slots: stage (the picture), controls, readouts, default (explanation).
+interface Props {
+  id: string;
+  /** Position along the energy path; the order is real, so the number carries meaning. */
+  step: number;
+  title: string;
+  lead: string;
+}
+const { id, step, title, lead } = Astro.props;
+---
+<section class="lab" id={id} aria-labelledby={`${id}-title`}>
+  <header>
+    <h2 id={`${id}-title`}><span class="step" aria-hidden="true">{step}</span>{title}</h2>
+    <p class="lead">{lead}</p>
+  </header>
+  <div class="bench">
+    <div class="stage"><slot name="stage" /></div>
+    <div class="panel">
+      <slot name="controls" />
+      <slot name="readouts" />
+      <p class="sr-only" role="status" id={`${id}-status`}></p>
+    </div>
+  </div>
+  <div class="notes"><slot /></div>
+</section>
+<style>
+  .lab { padding-block: var(--s-7); }
+  header { margin-bottom: var(--s-5); }
+  h2 { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3); }
+  .step { display: inline-grid; place-items: center; flex: none; width: 1.7em; height: 1.7em; border: 3px solid var(--ink); border-radius: 50%; font-size: 0.6em; line-height: 1; }
+  .bench { display: grid; background: var(--surface); border-radius: var(--r-bench); overflow: clip; }
+  .stage { min-width: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--raised); display: grid; align-items: center; }
+  .panel { min-width: 0; padding: clamp(1rem, 3vw, 2rem); display: grid; gap: var(--s-5); align-content: start; }
+  .notes { margin-top: var(--s-5); columns: 2 22rem; column-gap: var(--s-6); }
+  .notes > :global(*) { break-inside: avoid; }
+  .notes > :global(h3) { font-size: var(--t-lg); margin-bottom: var(--s-2); }
+  @media (min-width: 60rem) { .bench { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
+  /* Phones held sideways: keep the picture beside the controls that change it. */
+  @media (min-width: 40rem) and (max-width: 59.99rem) and (max-height: 32rem) { .bench { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stage { align-items: start; } }
+</style>

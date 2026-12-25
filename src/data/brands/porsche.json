@@ -1,0 +1,129 @@
+{
+  "name": "Porsche",
+  "region": "Europe",
+  "country": "Germany",
+  "founded": 1931,
+  "parent": "Volkswagen Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "China",
+    "North America",
+    "Asia-Pacific",
+    "India",
+    "Middle East",
+    "Latin America",
+    "Africa"
+  ],
+  "summary": "All Porsche EVs run on 800-volt systems, a layout the brand introduced with the Taycan sedan.",
+  "site": "https://www.porsche.com",
+  "models": [
+    {
+      "name": "Macan Electric",
+      "trim": "Macan",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 641,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 95.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 270,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 21
+      },
+      "accel": {
+        "seconds": 5.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 265,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 82200,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/macan/xab/336163/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Cayenne Electric",
+      "trim": "Cayenne Electric",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 643,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 107.9,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 390,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 16
+      },
+      "accel": {
+        "seconds": 4.8,
+        "to": "100 km/h"
+      },
+      "powerKw": 325,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 105200,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/cayenne/k1/346921/",
+      "asOf": "2026-12",
+      "note": "325 kW and the acceleration time apply with Launch Control. Normal output is 300 kW."
+    },
+    {
+      "name": "Taycan",
+      "trim": "Taycan with Performance Battery Plus",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 680,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 97.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 320,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 18
+      },
+      "accel": {
+        "seconds": 4.8,
+        "to": "100 km/h"
+      },
+      "powerKw": 320,
+      "drive": "RWD",
+      "seats": 4,
+      "price": {
+        "amount": 108324,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/porsche/taycan/y1a-facelift/332597/",
+      "asOf": "2026-12",
+      "note": "The price includes the optional larger battery."
+    }
+  ]
+}

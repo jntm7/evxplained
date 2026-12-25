@@ -1,0 +1,206 @@
+---
+import CarShell from './CarShell.astro';
+import Wheel from './Wheel.astro';
+
+const steps = [
+  { title: 'Lift the body and there is not much underneath', text: 'A battery, some electronics, one motor. No engine, no exhaust, no fuel tank and usually no gears to change.', lab: null },
+  { title: 'Electricity comes in through the charge port', text: 'A home socket or wall charger supplies alternating current (AC), but a battery only stores direct current (DC). A small on-board charger converts it. A fast charger does that job itself and feeds the battery directly.', lab: ['charging', 'Try the charging lab'] },
+  { title: 'The battery stores it under the floor', text: 'The pack is a flat tray of cells, and it is the heaviest single part of the car. Keeping it low between the wheels helps the car sit flat through corners.', lab: ['battery', 'Try the battery lab'] },
+  { title: 'The inverter turns steady current into waves', text: 'A battery supplies steady direct current. The motor needs three alternating currents that rise and fall in turn. The inverter makes them by switching on and off thousands of times a second.', lab: ['motor', 'Try the motor lab'] },
+  { title: 'The motor pulls the wheels round', text: 'Those three currents make a magnetic field that spins, and the rotor, the part that turns, chases it. It pulls hard from a standstill, so one fixed gear is enough.', lab: ['motor', 'Try the motor lab'] },
+  { title: 'Slow down and the energy flows back', text: 'Lift your foot and the wheels drive the motor instead. It becomes a generator, slows the car and tops up the battery. Blue always marks this returning energy.', lab: ['regen', 'Try the braking lab'] },
+];
+const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
+---
+<section class="story" aria-label="Inside an electric car">
+  <div class="wrap grid">
+    <div class="stage" id="story-stage" data-step="all">
+      <svg viewBox="40 -220 1120 650" role="img" aria-label="Side view of an electric car taken apart. From rear to front: a charge port, an on-board charger, a flat battery between the wheels, an inverter above the front axle, and a motor that drives the front wheels.">
+        <path class="ground" d="M40 403H1160" />
+        <g class="guides"><path d="M350 318V100M790 318V100M915 252V190" /></g>
+        <g class="lift-pack"><g class="part pack" data-part="battery">
+          <rect class="case" x="385" y="318" width="430" height="54" rx="9" />
+          {modules.map((x) => <rect class="cell" x={x} y="327" width="28" height="36" rx="3" />)}
+        </g></g>
+        {/* The charging run stays out of sight until the body has lifted clear of it. */}
+        <g class="riser">
+        <path class="line" d="M170 232C196 300 250 300 330 294H410" data-part="charge" />
+        <path class="pulse" d="M170 232C196 300 250 300 330 294H410" data-part="charge" />
+        <path class="line" d="M486 294H520V318" data-part="charge" />
+        <g class="part" data-part="charge"><rect class="box" x="410" y="272" width="76" height="40" rx="7" /><path class="glyph" d="M422 292q7-14 14 0t14 0M456 288h18M456 296h18" /></g>
+        <g class="part port" data-part="charge"><circle class="box" cx="168" cy="230" r="17" /><path class="glyph" d="M162 224v7M174 224v7M160 232h16v3a8 8 0 0 1-16 0z" /></g>
+        </g>
+        <g class="riser"><path class="line" d="M815 345H836V150H868" data-part="supply" />
+        <path class="pulse" d="M815 345H836V150H868" data-part="supply" />
+        <path class="back" d="M868 150H836V345H815" data-part="regen" /></g>
+        <g class="lift-drive"><g transform="translate(0 -16)">
+          <g class="part" data-part="inverter"><rect class="box" x="868" y="144" width="94" height="42" rx="7" /><path class="glyph" d="M880 165h20M908 165q6-16 12 0t12 0t12 0" /></g>
+          <path class="phases" d="M900 186V206M915 186V206M930 186V206" data-part="inverter" />
+          <g class="part" data-part="motor"><circle class="box" cx="915" cy="248" r="43" /><circle class="coil" cx="915" cy="248" r="32" /><g class="rotor"><circle cx="915" cy="248" r="19" /><path d="M915 229V267M896 248H934" /></g></g>
+        </g></g>
+        <path class="shaft" d="M915 275V329" data-part="motor" />
+        <g class="wheels"><Wheel x={285} /><Wheel x={915} /></g>
+        <g class="lift"><CarShell /></g>
+        <g class="labels">
+          <text x="600" y="358" text-anchor="middle" class="on-pack for-battery">Battery</text>
+          <text x="404" y="256" class="for-charge">On-board charger</text>
+          <text x="150" y="204" class="for-charge">Charge port</text>
+          <text x="976" y="159" class="for-inverter">Inverter</text>
+          <text x="972" y="242" class="for-motor">Motor</text>
+        </g>
+      </svg>
+    </div>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li data-story-step={i}>
+          <div>
+            <h2>{s.title}</h2>
+            <p>{s.text}</p>
+            {s.lab && <a href={`/how-it-works/#${s.lab[0]}`}>{s.lab[1]}<span class="sr-only">: {s.title}</span></a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .story { view-timeline: --story block; padding-top: var(--s-7); }
+  .grid { display: grid; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; align-items: center; min-height: 70svh; }
+  h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }
+  li a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; /* Clears the sticky picture above. */ scroll-margin-top: calc(52vw + 1rem); }
+  .stage { position: sticky; z-index: 2; top: var(--bar); align-self: start; background: var(--ground); padding-block: var(--s-3); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--s-3); border-bottom: 1px solid var(--line); }
+  /* Two columns on wide screens, and on phones held sideways, where a picture on top would hide the text. */
+  @media (min-width: 60rem), (min-width: 36rem) and (max-height: 32rem) {
+    .grid { grid-template-columns: minmax(0, 2.3fr) minmax(17rem, 1fr); gap: var(--s-6); }
+    .stage { top: var(--bar); height: calc(100svh - var(--bar) - var(--tabbar)); max-height: 46rem; display: grid; align-items: center; border: 0; margin: 0; padding: 0; }
+    li { min-height: 86svh; }
+    li a { scroll-margin-top: 0; }
+  }
+  /* Holds the first step long enough for the body to finish lifting while its text is on screen. */
+  li:first-child { min-height: 110svh; }
+  /* Phones and small tablets: each step follows closely under the picture, without a screenful of blank space. */
+  @media (max-width: 59.99rem) and (min-height: 32.01rem) {
+    li { align-items: start; min-height: 40svh; padding-top: var(--s-5); }
+    li:first-child { min-height: 50svh; }
+  }
+  /* The picture rises in as the landing scene fades out, so the two cars are never on screen together. */
+  @supports (animation-timeline: view()) {
+    html[data-motion='full'] .stage { animation: stage-in 1s linear both; animation-timeline: --story; animation-range: entry 55% entry 100%; }
+  }
+  @keyframes stage-in { from { opacity: 0; translate: 0 3rem; } }
+
+  /* Very small windows, such as 400% zoom: nothing sticks, so the text is never covered. */
+  @media (max-width: 35.99rem) and (max-height: 32rem) { .stage { position: static; } li a { scroll-margin-top: 0; } }
+
+  .ground { stroke: var(--line-strong); stroke-width: 4; }
+  .guides { stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 4 9; fill: none; }
+  .case { fill: var(--raised); stroke: var(--ink); stroke-width: 4; }
+  .cell { fill: var(--hv); }
+  .box { fill: var(--raised); stroke: var(--ink); stroke-width: 4; }
+  .glyph, .phases { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; }
+  .coil { fill: none; stroke: light-dark(#a35a2b, #d0905f); stroke-width: 12; stroke-dasharray: 11 5.7; }
+  .rotor { fill: light-dark(#cfdadf, #55707c); stroke: var(--ink); stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+  .shaft { stroke: var(--ink); stroke-width: 9; }
+  .line { fill: none; stroke: var(--hv); stroke-width: 10; stroke-linejoin: round; }
+  .phases { stroke: var(--hv); stroke-width: 5; }
+  .pulse, .back { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 12 24; }
+  .pulse { stroke: light-dark(#fff1e4, #fff6ee); }
+  .back { stroke: var(--regen); stroke-width: 10; stroke-dasharray: 14 18; opacity: 0; }
+  .labels { font: 500 24px var(--body); fill: var(--ink); }
+  .labels .on-pack { paint-order: stroke; stroke: var(--raised); stroke-width: 9; stroke-linejoin: round; }
+  @media (max-width: 79.99rem) { .labels { font-size: 30px; } }
+  /* Small pictures need larger type, so only the current part keeps its name. */
+  @media (max-width: 59.99rem) {
+    .labels { font-size: 40px; }
+    .stage[data-step='1'] text:not(.for-charge), .stage[data-step='2'] text:not(.for-battery), .stage[data-step='3'] text:not(.for-inverter),
+    .stage[data-step='4'] text:not(.for-motor), .stage[data-step='5'] text:not(.for-battery, .for-motor) { display: none; }
+  }
+  @media (max-width: 23rem), (max-width: 44rem) and (max-height: 32rem) { .labels { font-size: 46px; } }
+
+  /* Resting state is the exploded view, so it also serves reduced motion and no JavaScript. */
+  .lift { transform: translateY(-258px); }
+  .lift :global(.paint) { fill-opacity: 0.16; }
+  .lift :global(.glass) { fill-opacity: 0.3; }
+
+  /* One step at a time: everything the current step is not about fades back. */
+  .stage:not([data-step='all'], [data-step='0']) [data-part] { opacity: 0.22; }
+  .stage[data-step='1'] [data-part='charge'], .stage[data-step='2'] [data-part='battery'],
+  .stage[data-step='3'] :is([data-part='supply'], [data-part='inverter']), .stage[data-step='4'] :is([data-part='motor'], [data-part='inverter'].phases),
+  .stage[data-step='5'] :is([data-part='regen'], [data-part='motor'], [data-part='battery']) { opacity: 1; }
+  .stage:not([data-step='5']) .back { opacity: 0 !important; }
+  .stage[data-step='5'] .cell { fill: var(--regen); }
+
+  html[data-motion='full'] [data-part] { transition: opacity 0.35s var(--ease); }
+  html[data-motion='full'] .cell { transition: fill 0.35s; }
+  html[data-motion='full'] .stage:is([data-step='1'], [data-step='3']) .pulse { animation: flow 0.9s linear infinite; }
+  html[data-motion='full'] .stage[data-step='5'] .back { animation: flow-back 0.9s linear infinite; }
+  html[data-motion='full'] .stage:is([data-step='4'], [data-step='5']) .rotor,
+  html[data-motion='full'] .stage:is([data-step='4'], [data-step='5']) :global(.spokes) { animation: turn var(--turn, 1.6s) linear infinite; }
+  /* Must follow the rules it switches off. */
+  html[data-motion='full'] .stage[data-offscreen] :is(.pulse, .back, .rotor), html[data-motion='full'] .stage[data-offscreen] :global(.spokes) { animation: none; }
+  .stage[data-step='5'] { --turn: 3.2s; }
+  .wheels :global(.spokes) { transform-box: fill-box; transform-origin: center; }
+  /* Each distance equals one dash plus one gap, so the loop has no visible seam. */
+  @keyframes flow { to { stroke-dashoffset: -36; } }
+  @keyframes flow-back { to { stroke-dashoffset: -32; } }
+  @keyframes turn { to { transform: rotate(1turn); } }
+
+  /* The take-apart is tied to scroll position, so it runs backwards too. */
+  html[data-motion='full'] .lift { animation: lift 1s linear both; }
+  html[data-motion='full'] .lift :global(.paint) { animation: thin-paint 1s linear both; }
+  html[data-motion='full'] .lift :global(.glass) { animation: thin-glass 1s linear both; }
+  html[data-motion='full'] .lift-drive { animation: lift-drive 1s linear both; }
+  html[data-motion='full'] .lift-pack { animation: lift-pack 1s linear both; }
+  html[data-motion='full'] .guides, html[data-motion='full'] .labels, html[data-motion='full'] .riser { animation: appear 1s linear both; }
+  html[data-motion='full'] .guides, html[data-motion='full'] .labels, html[data-motion='full'] .riser, html[data-motion='full'] .lift-drive, html[data-motion='full'] .lift-pack, html[data-motion='full'] .lift,
+  html[data-motion='full'] .lift :global(.paint), html[data-motion='full'] .lift :global(.glass) { animation-timeline: --story; animation-range: entry 70% contain 6%; }
+  html[data-motion='full'].scroll-shim .guides, html[data-motion='full'].scroll-shim .labels, html[data-motion='full'].scroll-shim .riser, html[data-motion='full'].scroll-shim .lift-drive, html[data-motion='full'].scroll-shim .lift-pack, html[data-motion='full'].scroll-shim .lift,
+  html[data-motion='full'].scroll-shim .lift :global(.paint), html[data-motion='full'].scroll-shim .lift :global(.glass) { animation-play-state: paused; animation-delay: calc(var(--story-p, 0) * -1s); }
+  @keyframes lift { from { transform: none; } }
+  @keyframes lift-drive { from { transform: translateY(78px); opacity: 0; } 45% { opacity: 0; } }
+  @keyframes lift-pack { from { transform: translateY(-38px); } }
+  @keyframes thin-paint { from, 45% { fill-opacity: 1; } }
+  @keyframes thin-glass { from, 45% { fill-opacity: 1; } }
+  @keyframes appear { from, 60% { opacity: 0; } }
+</style>
+<script>
+  const root = document.documentElement;
+  const story = document.querySelector<HTMLElement>('.story')!;
+  const stage = document.getElementById('story-stage')!;
+
+  // A step is current while it crosses the reading line, a little below the middle of the screen.
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) stage.dataset.step = (e.target as HTMLElement).dataset.storyStep;
+    },
+    { rootMargin: '-62% 0px -37% 0px' },
+  );
+  story.querySelectorAll('[data-story-step]').forEach((s) => io.observe(s));
+  stage.dataset.step = '0';
+
+  // Endless animations stop while their picture is off screen.
+  const awake = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.toggleAttribute('data-offscreen', !e.isIntersecting);
+  });
+  document.querySelectorAll('#story-stage').forEach((el) => awake.observe(el));
+
+  // Browsers without scroll timelines get the same keyframes, driven by two custom properties.
+  if (root.classList.contains('scroll-shim')) {
+    let queued = false;
+    const clamp = (n: number) => Math.min(1, Math.max(0, n));
+    const update = () => {
+      queued = false;
+      const box = story.getBoundingClientRect();
+      root.style.setProperty('--hero-p', String(clamp(scrollY / innerHeight)));
+      // Same span as animation-range: entry 70% to contain 6%.
+      const from = 0.3 * innerHeight;
+      root.style.setProperty('--story-p', String(clamp((from - box.top) / (from + 0.06 * (box.height - innerHeight)))));
+    };
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+  }
+</script>

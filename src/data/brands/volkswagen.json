@@ -1,0 +1,195 @@
+{
+  "name": "Volkswagen",
+  "region": "Europe",
+  "country": "Germany",
+  "founded": 1937,
+  "parent": "Volkswagen Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "China",
+    "North America",
+    "Asia-Pacific"
+  ],
+  "summary": "Volkswagen sells its EVs under the ID. name, from the front-wheel-drive ID. Polo to the ID.7 sedan and ID. Buzz van.",
+  "site": "https://www.volkswagen.de",
+  "models": [
+    {
+      "name": "ID. Polo",
+      "trim": "Life 52 kWh (155 kW)",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 454,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 52.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 105,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 24
+      },
+      "accel": {
+        "seconds": 7.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 155,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 33795,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350933/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "ID.3 Neo",
+      "trim": "Life 79 kWh (170 kW)",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 629,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 79.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 183,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 7.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 170,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 44995,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift-2/350741/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "ID. Tiguan",
+      "trim": "Life 77 kWh (210 kW)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 604,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 77.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 165,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 6.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 51350,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-tiguan/1generation/353114/",
+      "asOf": "2026-12",
+      "note": "Successor to the ID.4. Orders opened in October 2026 and market launch is planned for early 2027."
+    },
+    {
+      "name": "ID.7",
+      "trim": "Pro S 86 kWh",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 711,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 86.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 200,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 26
+      },
+      "accel": {
+        "seconds": 6.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 59495,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id7/1generation/328848/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "ID. Buzz",
+      "trim": "Pro, long wheelbase (86 kWh)",
+      "body": "MPV",
+      "powertrain": "bev",
+      "range": {
+        "km": 496,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 86.0,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 199,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 7.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 57888,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/id-buzz/1generation/350816/",
+      "asOf": "2026-12",
+      "note": "Five seats are standard. Up to seven seats are optional."
+    }
+  ]
+}

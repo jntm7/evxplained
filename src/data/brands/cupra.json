@@ -1,0 +1,121 @@
+{
+  "name": "Cupra",
+  "region": "Europe",
+  "country": "Spain",
+  "founded": 2018,
+  "parent": "Volkswagen Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "Asia-Pacific"
+  ],
+  "summary": "Cupra was split off from SEAT as its own brand, and its three electric cars use Volkswagen Group platforms with sportier VZ versions at the top.",
+  "site": "https://www.cupra.com",
+  "models": [
+    {
+      "name": "Raval",
+      "trim": "Endurance 155 kW",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 445,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 52,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 105,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 24
+      },
+      "accel": {
+        "seconds": 7.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 155,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 34790,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.cupra.com/de-de/fahrzeuge/raval/raval-endurance-spezifikationen",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Born",
+      "trim": "Endurance 170 kW",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 627,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 79,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 183,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 7.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 170,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 45990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/born/1generation-facelift/350015/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Tavascan",
+      "trim": "Endurance 210 kW",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 557,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 77,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 135,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 6.8,
+        "to": "100 km/h"
+      },
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 54400,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/tavascan/1generation/350986/",
+      "asOf": "2026-12"
+    }
+  ]
+}

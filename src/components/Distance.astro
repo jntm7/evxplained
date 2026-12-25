@@ -1,0 +1,5 @@
+---
+import { distance } from '../lib/units';
+const { km } = Astro.props as { km: number };
+---
+<span class="u-km num">{distance(km, 'km')}</span><span class="u-mi num">{distance(km, 'mi')}</span>

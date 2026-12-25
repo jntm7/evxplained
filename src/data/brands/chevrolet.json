@@ -1,0 +1,131 @@
+{
+  "name": "Chevrolet",
+  "region": "North America",
+  "country": "United States",
+  "founded": 1911,
+  "parent": "General Motors",
+  "soldIn": [
+    "North America",
+    "Middle East",
+    "Latin America",
+    "Asia-Pacific"
+  ],
+  "summary": "Chevrolet's electric range runs from the small Bolt hatchback-style crossover to the Silverado EV full-size pickup.",
+  "site": "https://www.chevrolet.com",
+  "models": [
+    {
+      "name": "Bolt",
+      "trim": "LT",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 422,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 65,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 26
+      },
+      "accel": null,
+      "powerKw": 157,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 27600,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://www.carscoops.com/2026/01/2027-chevy-bolt-arriving-at-dealers-with-262-miles-of-range/",
+      "asOf": "2026-12",
+      "note": "Price excludes destination. Production is reportedly ending in January 2027, so check availability."
+    },
+    {
+      "name": "Equinox EV",
+      "trim": "LT 1 FWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 513,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 85,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 164,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 35395,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://www.energystar.gov/products/ev_chargers/electric-vehicles-and-hybrids/details/50841",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Blazer EV",
+      "trim": "LT FWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 502,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 85,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 164,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 45600,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://electrek.co/2026/10/13/chevy-hikes-blazer-ev-prices-over-45000/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Silverado EV",
+      "trim": "LT Extended Range",
+      "body": "Pickup",
+      "powertrain": "bev",
+      "range": {
+        "km": 637,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 170,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 481,
+      "drive": "AWD",
+      "seats": 5,
+      "price": null,
+      "source": "https://mpgbuddy.com/cars/chevrolet/silverado-ev-ext-range-11kw-chgr/2027",
+      "asOf": "2026-12",
+      "note": "Battery size is approximate: our source does not state it."
+    }
+  ]
+}

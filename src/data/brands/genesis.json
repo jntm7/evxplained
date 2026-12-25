@@ -1,0 +1,280 @@
+{
+  "name": "Genesis",
+  "region": "South Korea",
+  "country": "South Korea",
+  "founded": 2015,
+  "parent": "Hyundai Motor Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "North America",
+    "Asia-Pacific",
+    "Middle East"
+  ],
+  "summary": "Hyundai Motor Group's luxury brand sells one dedicated electric model, the GV60, alongside battery versions of its GV70 SUV and G80 sedan.",
+  "site": "https://www.genesis.com",
+  "models": [
+    {
+      "name": "GV60",
+      "trim": "Pure (RWD)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 561,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 84.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 18
+      },
+      "accel": {
+        "seconds": 7.8,
+        "to": "100 km/h"
+      },
+      "powerKw": 168,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 53500,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.genesis.com/content/dam/genesis-web-eu/site/document/de/pricelist/Genesis_GV60_Pricelist_DE_German_2025_new.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Standard 2WD (19-inch)",
+        "range": {
+          "km": 481,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 84.0,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 18
+        },
+        "accel": null,
+        "powerKw": 168,
+        "drive": "RWD",
+        "seats": 5,
+        "price": {
+          "amount": 64900000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.genesis.com/kr/ko/models/luxury-suv-genesis/gv60/specs.html",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "GV60 Magma",
+      "trim": "Magma (AWD)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 425,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 84.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 18
+      },
+      "accel": {
+        "seconds": 3.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 448,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 85990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.genesis.com/de/de/models/gv60-magma",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Magma AWD (21-inch)",
+        "range": {
+          "km": 346,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 84.0,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": null,
+        "accel": {
+          "seconds": 3.4,
+          "to": "100 km/h"
+        },
+        "powerKw": 448,
+        "drive": "AWD",
+        "seats": 5,
+        "price": {
+          "amount": 97880000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.genesis.com/kr/ko/models/luxury-suv-genesis/gv60-magma/specs.html",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "Electrified GV70",
+      "trim": "AWD 84 kWh",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 479,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 84.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 240,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 19
+      },
+      "accel": {
+        "seconds": 4.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 360,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 66100,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.genesis.com/content/dam/genesis-web-eu/site/document/de/pricelist/Genesis_Electrified_GV70_Pricelist_DE_German_2025_new.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "AWD (19-inch)",
+        "range": {
+          "km": 423,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 84.0,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 19
+        },
+        "accel": {
+          "seconds": 4.4,
+          "to": "100 km/h"
+        },
+        "powerKw": 360,
+        "drive": "AWD",
+        "seats": 5,
+        "price": {
+          "amount": 75800000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.genesis.com/kr/ko/models/luxury-suv-genesis/electrified-gv70/specs.html",
+        "asOf": "2026-12",
+        "note": "Power and acceleration are in boost mode."
+      }
+    },
+    {
+      "name": "Electrified G80",
+      "trim": "AWD 94.5 kWh",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 570,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 94.5,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 187,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 25
+      },
+      "accel": {
+        "seconds": 5.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 272,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 80100,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.genesis.com/content/dam/genesis-web-eu/site/document/de/pricelist/Genesis_Electrified_G80_Pricelist_DE_German_2025_new.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "AWD (19-inch)",
+        "range": {
+          "km": 475,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 94.5,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 25
+        },
+        "accel": {
+          "seconds": 5.1,
+          "to": "100 km/h"
+        },
+        "powerKw": 272,
+        "drive": "AWD",
+        "seats": 5,
+        "price": {
+          "amount": 84790000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.genesis.com/kr/ko/models/luxury-sedan-genesis/electrified-g80/specs.html",
+        "asOf": "2026-12"
+      }
+    }
+  ]
+}

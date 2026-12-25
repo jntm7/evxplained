@@ -1,0 +1,218 @@
+{
+  "name": "Toyota",
+  "region": "Japan",
+  "country": "Japan",
+  "founded": 1937,
+  "parent": null,
+  "soldIn": [
+    "Europe",
+    "UK",
+    "North America",
+    "Asia-Pacific",
+    "China",
+    "India"
+  ],
+  "summary": "Toyota's electric line-up in Europe centres on SUVs and crossovers, from the LFP-powered Urban Cruiser to the longer bZ4X Touring.",
+  "site": "https://global.toyota",
+  "models": [
+    {
+      "name": "Urban Cruiser",
+      "trim": "61 kWh FWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 426,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 60,
+        "basis": "usable",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 67,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 45
+      },
+      "accel": {
+        "seconds": 8.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 128,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 39990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_urban-cruiser.pdf",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "C-HR+",
+      "trim": "77 kWh FWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 607,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 72.0,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 7.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 165,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 45990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_c-hr-plus.pdf",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "bZ4X",
+      "trim": "73 kWh FWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 569,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 69.0,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 7.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 165,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 47990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_bz4x.pdf",
+      "asOf": "2026-12",
+      "note": "Figure is for the most efficient version. Wheels and options can lower it to 515 km WLTP.",
+      "home": {
+        "trim": "Z FWD",
+        "range": {
+          "km": 746,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 74.69,
+          "basis": "gross",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 28
+        },
+        "accel": null,
+        "powerKw": 167,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 5500000,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://toyota.jp/pages/contents/bz4x/001_p_003/pdf/bz4x_spec_202610.pdf",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "bZ4X Touring",
+      "trim": "74.7 kWh FWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 591,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 71.0,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 7.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 165,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 51990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_bz4x-touring.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Z FWD",
+        "range": {
+          "km": 734,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 74.69,
+          "basis": "gross",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 28
+        },
+        "accel": null,
+        "powerKw": 167,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 5750000,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://toyota.jp/pages/contents/bz4xtouring/001_p_001/pdf/bz4xtouring_spec_202611.pdf",
+        "asOf": "2026-12"
+      }
+    }
+  ]
+}

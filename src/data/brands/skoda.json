@@ -1,0 +1,157 @@
+{
+  "name": "Škoda",
+  "region": "Europe",
+  "country": "Czech Republic",
+  "founded": 1895,
+  "parent": "Volkswagen Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "Asia-Pacific"
+  ],
+  "summary": "Škoda builds electric SUVs in four sizes on Volkswagen Group platforms, from the front-wheel-drive Epiq to the Peaq with optional third-row seats.",
+  "site": "https://www.skoda-auto.com",
+  "models": [
+    {
+      "name": "Epiq",
+      "trim": "55 Essence",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 441,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 52,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 105,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 24
+      },
+      "accel": {
+        "seconds": 7.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 155,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 32100,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/epiq/1generation/351145/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Elroq",
+      "trim": "85 Selection",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 574,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 77,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 165,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 6.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 46890,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/350846/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Enyaq",
+      "trim": "85 Selection",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 580,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 77,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 165,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 6.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 50450,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/350856/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Peaq",
+      "trim": "90 Selection (5-seat)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 635,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 86,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 199,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 7.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 57900,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/peaq/1generation/351670/",
+      "asOf": "2026-12",
+      "note": "Five seats are standard. A third row for seven costs 990 euros extra in Germany."
+    }
+  ]
+}

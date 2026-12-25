@@ -1,0 +1,139 @@
+{
+  "name": "Geely",
+  "region": "China",
+  "country": "China",
+  "founded": 1986,
+  "parent": "Geely Holding Group",
+  "soldIn": [
+    "China",
+    "Europe",
+    "UK",
+    "Asia-Pacific",
+    "Latin America",
+    "Africa"
+  ],
+  "summary": "Geely sells its mainstream electric cars in China under the Galaxy and Xingyuan names and exports several of them with EX badges.",
+  "site": "https://global.geely.com",
+  "models": [
+    {
+      "name": "EX2 (Xingyuan)",
+      "trim": "480 km Explore (Tansuo)",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 480,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 47.14,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 19
+      },
+      "accel": null,
+      "powerKw": 85,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 86800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://en.wikipedia.org/wiki/Geely_Xingyuan",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "EX5 (Galaxy E5)",
+      "trim": "635 km",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 635,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 70.01,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 460,
+      "dcTime": {
+        "from": 10,
+        "to": 70,
+        "minutes": 8.4
+      },
+      "accel": null,
+      "powerKw": 245,
+      "drive": "RWD",
+      "seats": 5,
+      "price": null,
+      "source": "https://cnevpost.com/2026/09/24/geely-launches-updated-galaxy-e5/",
+      "asOf": "2026-12",
+      "note": "China version from September 2026. Export EX5 cars can have a different battery, motor and driven axle."
+    },
+    {
+      "name": "Galaxy A7 EV",
+      "trim": "550 Premium",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 550,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 58.05,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 7.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 160,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 112800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://carnewschina.com/2026/04/22/geely-galaxy-a7-sedan-launched-in-china-with-bev-and-phev-variants-for-14330-usd/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Galaxy Starship 7 EV",
+      "trim": "605 km",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 605,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 68.39,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 20
+      },
+      "accel": null,
+      "powerKw": 160,
+      "drive": "FWD",
+      "seats": 5,
+      "price": null,
+      "source": "https://m.arenaev.com/geely_introduces_the_sub15000_starship_7_ev_in_china-news-5966.php",
+      "asOf": "2026-12"
+    }
+  ]
+}

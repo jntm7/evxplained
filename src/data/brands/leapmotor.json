@@ -1,0 +1,188 @@
+{
+  "name": "Leapmotor",
+  "region": "China",
+  "country": "China",
+  "founded": 2015,
+  "parent": null,
+  "soldIn": [
+    "China",
+    "Europe",
+    "UK",
+    "Asia-Pacific",
+    "Latin America",
+    "Middle East",
+    "Africa"
+  ],
+  "summary": "Leapmotor is a Hangzhou carmaker that sells battery and range-extender models, with Stellantis running its sales outside Greater China.",
+  "site": "https://www.leapmotor.com",
+  "models": [
+    {
+      "name": "A10",
+      "trim": "505 Enjoy Edition",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 505,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 53,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 16
+      },
+      "accel": {
+        "seconds": 10.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 90,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 76800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/03/26/leapmotor-launches-a10/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "B01",
+      "trim": "670 Zunxiang",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 670,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 69.7,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 16
+      },
+      "accel": {
+        "seconds": 6.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 185,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 109800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/07/16/leapmotor-launches-refreshed-b01-b10/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "B10",
+      "trim": "610 Zunxiang",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 610,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 69.7,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 16
+      },
+      "accel": {
+        "seconds": 6.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 185,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 111800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/07/16/leapmotor-launches-refreshed-b01-b10/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "C10",
+      "trim": "660 Zhixiang",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 660,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 81.9,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 16
+      },
+      "accel": {
+        "seconds": 6.02,
+        "to": "100 km/h"
+      },
+      "powerKw": 230,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 132800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://autonews.gasgoo.com/articles/news/starting-from-125800-yuan-leapmotor-all-new-c10-officially-launches-2067233146725339137",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "D19",
+      "trim": "BEV 720 Zhizun, 6-seat",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 720,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 115,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 410,
+      "drive": "AWD",
+      "seats": 6,
+      "price": {
+        "amount": 249800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/04/16/leapmotor-launches-d19/",
+      "asOf": "2026-12"
+    }
+  ]
+}

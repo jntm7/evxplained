@@ -1,0 +1,77 @@
+---
+import Pic from '../Pic.astro';
+import RangeBar from './RangeBar.astro';
+import ErevTag from './ErevTag.astro';
+import { everydayKm, price, type BrandEntry } from '../../lib/cars';
+import { bodyPic, flagOf } from '../../lib/pics';
+import { accelKey, chargeKey, searchText } from '../../lib/sim/filter';
+import type { Model } from '../../data/schema';
+import { anchor, fullName } from './format';
+
+interface Props { brand: BrandEntry; model: Model }
+const { brand, model: m } = Astro.props;
+const figures = [
+  ['battery', 'Battery', `${m.battery.kwh} kWh`],
+  ['charging', 'Peak charging', m.dcPeakKw === null ? null : `${m.dcPeakKw} kW`],
+  ['accel', 'Acceleration', m.accel === null ? null : `${m.accel.seconds} s`],
+  ['price', 'Price', m.price === null ? null : price(m.price)],
+];
+---
+<li
+  data-model-row={`${brand.slug}/${anchor(m)}`}
+  data-brand-slug={brand.slug}
+  data-brand={brand.name}
+  data-model={m.name}
+  data-text={searchText(brand.name, m.name, brand.country)}
+  data-region={brand.region}
+  data-body={m.body}
+  data-everyday={everydayKm(m.range)}
+  data-charge={chargeKey(m.dcTime, m.dcPeakKw)}
+  data-accel={accelKey(m.accel)}
+>
+  <div class="who">
+    <Pic id={bodyPic(m.body)} />
+    <div>
+      <h3><a href={`/cars/${brand.slug}/#${anchor(m)}`}>{fullName(brand.name, m.name)}</a></h3>
+      <p class="small muted"><Pic id={flagOf(brand.country)} />{brand.country}, {m.body}</p>
+      <p class="small muted trim">{m.trim}</p>
+      {m.powertrain === 'erev' && <ErevTag />}
+    </div>
+  </div>
+  <RangeBar range={m.range} erev={m.powertrain === 'erev'} />
+  <dl>
+    {figures.map(([icon, label, value]) => (
+      <div class:list={{ none: !value }}><dt class={icon}><span>{label}</span></dt><dd class="num">{value ?? <Fragment><span aria-hidden="true">–</span><span class="sr-only">Not listed</span></Fragment>}</dd></div>
+    ))}
+  </dl>
+</li>
+<style>
+  li { display: grid; gap: var(--s-3) var(--s-5); padding: var(--s-4) var(--s-2); border-bottom: 1px solid var(--line); }
+  .who { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: center; overflow-wrap: anywhere; }
+  h3 { font-size: var(--t-md); }
+  h3 a { display: inline-block; padding-block: 0.4rem; margin-block: -0.4rem; color: var(--ink); text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  p { display: flex; align-items: center; gap: var(--s-2); margin: 0.15rem 0 0; }
+  .trim { display: block; margin: 0; line-height: 1.35; }
+  p :global(.flag) { width: 1.125rem; }
+  dl { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; }
+  dl > div { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+  /* The icon stands for the label here. Screen readers still get the words. */
+  /* Lucide icons as masks: hundreds of rows draw much faster than with an SVG in each cell. */
+  dt::before { content: ''; display: block; width: 1.125rem; height: 1.125rem; background: var(--ink-2); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+  .battery { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 10v4'/%3E %3Cpath d='M14 10v4'/%3E %3Cpath d='M22 14v-4'/%3E %3Cpath d='M6 10v4'/%3E %3Crect x='2' y='6' width='16' height='12' rx='2'/%3E%3C/svg%3E"); }
+  .charging { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z'/%3E%3C/svg%3E"); }
+  .accel { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='10' x2='14' y1='2' y2='2'/%3E %3Cline x1='12' x2='15' y1='14' y2='11'/%3E %3Ccircle cx='12' cy='14' r='8'/%3E%3C/svg%3E"); }
+  .price { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/%3E %3Ccircle cx='7.5' cy='7.5' r='.5' fill='currentColor'/%3E%3C/svg%3E"); }
+  dt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .none { color: var(--ink-2); }
+  /* Without column headings a missing figure is only noise. */
+  @container (max-width: 56.99rem) { dl > .none { display: none; } }
+  @container (min-width: 57rem) {
+    li { grid-template-columns: var(--model-cols); align-items: center; padding-block: var(--s-3); }
+    dl { display: grid; grid-template-columns: var(--figure-cols); gap: var(--s-4); }
+    dt::before { display: none; }
+  }
+  @media (forced-colors: active) { dt::before { forced-color-adjust: none; } }
+</style>

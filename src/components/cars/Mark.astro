@@ -1,0 +1,10 @@
+---
+// The mark of the market a figure comes from, with its name for screen readers.
+import Pic from '../Pic.astro';
+import { marketOf } from '../../lib/pics';
+import type { HomeVersion, Model } from '../../data/schema';
+
+interface Props { v: Model | HomeVersion }
+const market = marketOf(Astro.props.v);
+---
+{market && <Fragment><Pic id={market.pic} /><span class="sr-only">{market.name}: </span></Fragment>}

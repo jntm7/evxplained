@@ -1,0 +1,132 @@
+---
+import Plug from '@lucide/astro/icons/plug';
+import Cable from '@lucide/astro/icons/cable';
+import Zap from '@lucide/astro/icons/zap';
+import Clock from '@lucide/astro/icons/clock';
+import Sun from '@lucide/astro/icons/sun';
+import Building2 from '@lucide/astro/icons/factory';
+import Base from '../layouts/Base.astro';
+import Levels from '../components/charging/Levels.astro';
+import Face from '../components/charging/Plug.astro';
+import Pic from '../components/Pic.astro';
+import Distance from '../components/Distance.astro';
+
+const home = [
+  { Icon: Plug, title: 'Household socket', power: 'About 2 kW', text: 'Needs no new equipment. Very slow, so it suits short daily trips and overnight top-ups. Have an electrician check the circuit first.' },
+  { Icon: Cable, title: 'Home wallbox', power: '7 kW', text: 'A fixed charging point on a single-phase supply. The usual choice for a house: a mid-size car fills overnight.' },
+  { Icon: Zap, title: 'Three-phase wallbox', power: '11 to 22 kW', text: 'For homes with a three-phase supply, common in parts of Europe. Many cars accept no more than 11 kW.' },
+  { Icon: Clock, title: 'Smart charging', power: 'Any wallbox', text: 'The charger waits for cheaper off-peak hours, or shares power with the rest of the house so the fuse does not trip.' },
+  { Icon: Sun, title: 'Solar charging', power: 'With solar panels', text: 'Some wallboxes send spare solar power to the car. Output depends on the roof, the season and the weather.' },
+  { Icon: Building2, title: 'Flats and shared parking', power: 'Varies', text: 'May need permission from the building or landlord. Shared chargers, kerbside posts and workplace charging are common substitutes.' },
+];
+
+const round = (list: number[][]) => list as [number, number, number][];
+const connectors = [
+  { name: 'Type 1', where: 'North America and Japan, AC. Older and fading in North America.', shape: 'round', pins: round([[22, 30, 5], [42, 30, 5], [18, 45, 3], [46, 45, 3], [32, 54, 5]]) },
+  { name: 'Type 2', where: 'Europe and many other markets, AC.', shape: 'flat', pins: round([[24, 28, 3], [40, 28, 3], [18, 42, 5], [32, 42, 5], [46, 42, 5], [25, 56, 5], [39, 56, 5]]) },
+  { name: 'CCS1', where: 'North America and South Korea, DC fast charging.', shape: 'ccs1', pins: round([[23, 19, 4], [41, 19, 4], [32, 38, 4], [22, 64, 7], [42, 64, 7]]) },
+  { name: 'CCS2', where: 'Europe and many other markets, DC fast charging.', shape: 'ccs2', pins: round([[26, 20, 3], [38, 20, 3], [32, 34, 5], [21, 64, 7], [43, 64, 7]]) },
+  { name: 'NACS (J3400)', where: 'Tesla’s design, now being adopted by most makers in North America. AC and DC.', shape: 'oval', pins: round([[24, 34, 7], [40, 34, 7], [32, 52, 4], [21, 50, 2], [43, 50, 2]]) },
+  { name: 'CHAdeMO', where: 'Japan, DC. Rare on new cars elsewhere.', shape: 'round', pins: round([[32, 24, 3], [20, 40, 7], [44, 40, 7], [32, 56, 3], [32, 40, 3]]) },
+  { name: 'GB/T', where: 'China. Separate plugs for AC and DC.', shape: 'round', pins: round([[24, 28, 3], [40, 28, 3], [19, 42, 4], [32, 42, 4], [45, 42, 4], [25, 55, 5], [39, 55, 5]]) },
+] as const;
+
+/* Public charging points at the end of 2025. Source: IEA Global EV Outlook 2026. */
+const places = [
+  { flag: 'cn', name: 'China', points: 4_700_000, shown: 'Over 4.7 million', per: '10', text: 'About three quarters of the world’s growth in 2025. 2.2 million are fast or ultra-fast.' },
+  { flag: 'us', name: 'United States', points: 235_000, shown: 'About 235,000', per: '33', text: 'Fast and ultra-fast points grew 30% to nearly 70,000.' },
+  { flag: 'nl', name: 'Netherlands', points: 210_000, shown: '210,000', per: null, text: 'The most points of any European country.' },
+  { flag: 'de', name: 'Germany', points: 196_000, shown: '196,000', per: null, text: 'Second in Europe.' },
+  { flag: 'fr', name: 'France', points: 185_000, shown: '185,000', per: null, text: 'Third in Europe.' },
+  { flag: 'gb', name: 'United Kingdom', points: 116_000, shown: 'About 116,000', per: null, text: 'Up more than 30% in a year.' },
+  { flag: 'in', name: 'India', points: 88_000, shown: 'About 88,000', per: '5', text: 'Up 15%. Estimated from station counts.' },
+  { flag: 'kr', name: 'South Korea', points: 51_000, shown: '51,000 fast points', per: 'about 2', text: 'One of the densest networks for the number of electric cars.' },
+  { flag: 'th', name: 'Thailand', points: 12_000, shown: 'Nearly 12,000', per: '30', text: 'Leads the reported figures in Southeast Asia; fast chargers are 60% of them.' },
+];
+const most = Math.max(...places.map((p) => p.points));
+---
+<Base title="Charging an electric car | EVxplained" description="Charger levels, home charging options, plug types and how public charging networks are growing around the world.">
+  <div class="wrap page">
+    <h1>Charging</h1>
+    <p class="lead">Where the electricity comes from, how fast it goes in, and how easy it is to find a charger.</p>
+    <p class="sr-only" id="lv-status" role="status"></p>
+    <Levels />
+
+    <section aria-labelledby="home-title">
+      <h2 id="home-title">Charging at home</h2>
+      <ul class="cards">
+        {home.map((h) => (
+          <li class="reveal">
+            <span class="badge"><h.Icon class="icon" aria-hidden="true" /></span>
+            <h3>{h.title}</h3>
+            <p class="power">{h.power}</p>
+            <p class="muted">{h.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="plug-title">
+      <h2 id="plug-title">Plug types</h2>
+      <p class="lead">Which plug a car has depends on where it was sold. The drawings are simplified.</p>
+      <ul class="cards plugs">
+        {connectors.map((c) => (
+          <li class="reveal">
+            <Face shape={c.shape} pins={[...c.pins]} />
+            <div><h3>{c.name}</h3><p class="muted">{c.where}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="net-title">
+      <h2 id="net-title">How public networks are growing</h2>
+      <p class="lead">The world had more than 7 million public charging points at the end of 2025, after nearly 1.8 million were added that year.</p>
+      <ul class="places">
+        {places.map((p) => (
+          <li class="reveal">
+            <h3><Pic id={`flag-${p.flag}`} />{p.name}</h3>
+            <p class="count num">{p.shown}</p>
+            <span class="track" aria-hidden="true"><span style={`width:${Math.sqrt(p.points / most) * 100}%`}></span></span>
+            <p class="muted small">{p.text}{p.per && ` Electric cars and vans per point: ${p.per}.`}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted">Bar lengths are compressed so smaller networks stay visible. Countries differ in how they count. The report gave no comparable public figures for the Middle East or Africa.</p>
+      <div class="rule reveal">
+        <h3><Pic id="map-europe" />Fast chargers along Europe’s main roads</h3>
+        <p>EU law asks for fast-charging sites at most <strong><Distance km={60} /></strong> apart, in each direction, on its core main roads from the end of 2025, with wider coverage due by 2030.</p>
+      </div>
+    </section>
+
+    <h2 class="from">Sources</h2>
+    <ul class="sources small">
+      <li><a href="https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-charging-chap-6-and-10" target="_blank" rel="noopener">IEA Global EV Outlook 2026: charging</a></li>
+      <li><a href="https://eur-lex.europa.eu/legal-content/EN/AUTO/?uri=CELEX:32023R1804" target="_blank" rel="noopener">EU Regulation 2023/1804 on alternative fuels infrastructure</a></li>
+      <li><a href="https://afdc.energy.gov/fuels/electricity-stations" target="_blank" rel="noopener">US Alternative Fuels Data Center: charger levels</a></li>
+    </ul>
+  </div>
+</Base>
+<style>
+  .page { padding-block: var(--s-6) 0; }
+  h1 { font-size: var(--t-2xl); margin-bottom: var(--s-2); }
+  .page > .lead { margin-bottom: var(--s-6); }
+  section { margin-top: var(--s-7); min-width: 0; }
+  section > h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { min-width: 0; }
+  .cards, .places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: var(--s-4); }
+  .cards li, .places li, .rule { padding: var(--s-5); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-bench); }
+  .badge { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: var(--s-3); border-radius: var(--r-control); background: var(--surface); }
+  h3 { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-lg); margin-bottom: var(--s-2); }
+  .power { font-weight: 600; color: var(--link); margin-bottom: var(--s-2); }
+  .cards p, .places p, .rule p { margin-bottom: 0; }
+  .plugs li { display: flex; gap: var(--s-4); align-items: center; }
+  .count { font-family: var(--display); font-weight: 600; font-size: var(--t-xl); }
+  .track { display: block; height: 0.6rem; margin-block: var(--s-2) var(--s-3); background: var(--surface); border-radius: 1rem; overflow: hidden; }
+  .track span { display: block; height: 100%; background: var(--accent); border-radius: 1rem; }
+  .places + p { margin-top: var(--s-3); }
+  .rule { margin-top: var(--s-4); }
+  .from { font-size: var(--t-lg); margin: var(--s-7) 0 var(--s-2); }
+  .sources a { display: inline-block; padding-block: 0.35rem; }
+</style>

@@ -1,0 +1,174 @@
+{
+  "name": "Deepal",
+  "region": "China",
+  "country": "China",
+  "founded": 2018,
+  "parent": "Changan Automobile",
+  "soldIn": [
+    "China",
+    "Asia-Pacific",
+    "Europe",
+    "UK",
+    "Latin America",
+    "Middle East",
+    "Africa"
+  ],
+  "summary": "Deepal is Changan's mid-priced electrified brand, selling sedans and SUVs as battery-electric cars or with a petrol range extender.",
+  "site": "https://www.deepal.com.cn",
+  "models": [
+    {
+      "name": "S05",
+      "trim": "620 Premium",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 620,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 68.82,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 15
+      },
+      "accel": {
+        "seconds": 6.48,
+        "to": "100 km/h"
+      },
+      "powerKw": 200,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 139900,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/08/07/deepal-launches-updated-s05-suv/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "S07",
+      "trim": "630Max+ LiDAR Edition",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 630,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 77.94,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 190,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 164900,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://english.news18a.com/news/english_249531.html",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "L06",
+      "trim": "670 km",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 670,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 68.82,
+        "basis": "gross",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 6.2,
+        "to": "100 km/h"
+      },
+      "powerKw": 200,
+      "drive": "RWD",
+      "seats": 5,
+      "price": null,
+      "source": "https://www.auto-data.net/en/deepal-l06-68.82-kwh-272hp-electric-55810",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "L07",
+      "trim": "660 Max (2026)",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 660,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 68.82,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 200,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 155900,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://carnewschina.com/2025/08/13/most-affordable-model-with-huawei-qiankun-ads-2026-deepal-l07-launched-starting-at-20300-usd",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "S09",
+      "trim": "RWD Ultra Long Range (2026)",
+      "body": "SUV",
+      "powertrain": "erev",
+      "range": {
+        "km": 310,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 53.49,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 10
+      },
+      "accel": {
+        "seconds": 7.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 231,
+      "drive": "RWD",
+      "seats": 6,
+      "price": {
+        "amount": 259900,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://www.bitauto.com/article/1003108557829/",
+      "asOf": "2026-12",
+      "note": "Range is battery only. A petrol generator extends the total distance."
+    }
+  ]
+}

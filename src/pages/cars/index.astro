@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { REGION_PIC } from '../../lib/pics';
+import Filters from '../../components/cars/Filters.astro';
+import RangeKey from '../../components/cars/RangeKey.astro';
+import Axis from '../../components/cars/Axis.astro';
+import BrandRow from '../../components/cars/BrandRow.astro';
+import ModelRow from '../../components/cars/ModelRow.astro';
+import { getBrands } from '../../lib/cars';
+import { BODIES, REGIONS } from '../../data/schema';
+import { plural } from '../../components/cars/format';
+
+const brands = await getBrands();
+const models = brands.flatMap((brand) => brand.models.map((model) => ({ brand, model })))
+  .sort((a, b) => a.brand.name.localeCompare(b.brand.name, 'en') || a.model.name.localeCompare(b.model.name, 'en', { numeric: true }));
+const regions = REGIONS.filter((r) => brands.some((b) => b.region === r));
+const bodies = BODIES.filter((body) => models.some(({ model }) => model.body === body));
+---
+<Base title="Electric cars | EVxplained" description="Electric car brands from around the world, including China, with range, charging, battery and price for each model.">
+  <div class="wrap page" data-cars data-view="brands">
+    {/* Picks the view before the lists paint and holds back a filtered list until it is ready, so a shared link does not flash the wrong cars. */}
+    <script is:inline>
+      {
+        const page = document.currentScript.parentElement;
+        const query = new URLSearchParams(location.search);
+        if (query.get('view') === 'models') page.dataset.view = 'models';
+        if (['q', 'region', 'body', 'sort'].some((key) => query.get(key))) {
+          page.dataset.pending = '';
+          setTimeout(() => { delete page.dataset.pending; }, 4000);
+        }
+      }
+    </script>
+    <h1>Cars</h1>
+    <p class="lead">See who makes electric cars around the world, how far they go and how fast they charge.</p>
+    <Filters regions={regions} bodies={bodies} />
+
+    <div class="summary">
+      <p class="sr-only" role="status" id="cars-status"></p>
+      <p id="cars-count">{plural(models.length, 'model')} from {plural(brands.length, 'brand')}</p>
+      <p class="small muted" id="cars-note"></p>
+      <RangeKey />
+      <p class="small muted prices">Prices may vary by trim.</p>
+    </div>
+    <div class="empty">
+      <p id="cars-empty-text"></p>
+      <button class="btn" type="button" id="cars-clear">Clear filters</button>
+    </div>
+
+    <div class="brands-view">
+      <Axis />
+      {regions.map((region) => (
+        <section data-group>
+          <h2><Pic id={REGION_PIC[region]} />{region} <span class="small muted">{plural(brands.filter((b) => b.region === region).length, 'brand')}</span></h2>
+          <ul>{brands.filter((b) => b.region === region).map((brand) => <BrandRow brand={brand} />)}</ul>
+        </section>
+      ))}
+      <section id="cars-flat-block" hidden>
+        <h2 class="sr-only">Brands</h2>
+        <ul id="cars-flat"></ul>
+      </section>
+    </div>
+
+    <div class="models-view">
+      <h2 class="sr-only">All models</h2>
+      <div class="columns small muted" aria-hidden="true">
+        <span>Model</span>
+        <span><Pic id="spec-range" />Range</span>
+        <span class="figures"><span><Pic id="spec-battery" />Battery</span><span><Pic id="spec-charging" />Charging</span><span><Pic id="spec-accel" />Acceleration</span><span><Pic id="spec-price" />Price</span></span>
+      </div>
+      <ul id="cars-models">{models.map(({ brand, model }) => <ModelRow brand={brand} model={model} />)}</ul>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../components/cars/browse';
+</script>
+
+<style>
+  .page { padding-block: var(--s-6) 0; --model-cols: minmax(0, 17rem) minmax(0, 1fr) minmax(0, 28rem); --figure-cols: 0.9fr 0.9fr 1.1fr 1.2fr; }
+  h1 { margin-bottom: var(--s-2); font-size: var(--t-2xl); }
+  .lead { margin-bottom: var(--s-5); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  [data-pending] :is(.summary, .brands-view, .models-view) { visibility: hidden; }
+  .summary { margin-block: var(--s-4); }
+  .summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-4); }
+  .summary p { margin: 0; }
+  .summary :global(.key) { margin: 0; }
+  .summary :global(.key[open]) { flex-basis: 100%; }
+  .summary .prices { flex-basis: 100%; }
+  #cars-note:not(:empty) { order: 1; flex-basis: 100%; max-width: none; }
+  [role='status'] { font-weight: 500; }
+  .empty { display: none; justify-items: start; gap: var(--s-4); padding-block: var(--s-6); }
+  .empty p { margin: 0; overflow-wrap: anywhere; }
+  .page[data-empty='true'] .empty { display: grid; }
+  .page[data-empty='true'] :is(.brands-view, .models-view) { display: none; }
+  .page[data-view='brands'] .models-view, .page[data-view='models'] .brands-view { display: none; }
+  .columns span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .brands-view h2 { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-6) 0 var(--s-2); font-size: var(--t-xl); }
+  /* Columns depend on room measured in the visitor's text size, so larger text falls back to stacked rows. */
+  .models-view { container-type: inline-size; }
+  .columns { display: none; }
+  @container (min-width: 57rem) {
+    .columns { display: grid; grid-template-columns: var(--model-cols); gap: var(--s-5); padding: var(--s-2); border-bottom: 1px solid var(--line-strong); }
+    .columns .figures { display: grid; grid-template-columns: var(--figure-cols); gap: var(--s-4); }
+  }
+</style>

@@ -1,0 +1,196 @@
+{
+  "name": "Volvo",
+  "region": "Europe",
+  "country": "Sweden",
+  "founded": 1927,
+  "parent": "Geely Holding",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "North America",
+    "China",
+    "Asia-Pacific",
+    "India",
+    "Middle East"
+  ],
+  "summary": "Volvo sells battery-electric SUVs from the small EX30 to the seven-seat EX90, plus the ES90 sedan, and its larger models charge on 800-volt systems.",
+  "site": "https://www.volvocars.com",
+  "models": [
+    {
+      "name": "EX30",
+      "trim": "P5 Long Range Electric Core",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 475,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 65,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 153,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 27
+      },
+      "accel": {
+        "seconds": 5.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 200,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 43490,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex30/1generation/350376/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "EX40",
+      "trim": "P5 Long Range Electric Core",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 576,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 79,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 205,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 7.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 185,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 53090,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex40/1generation-facelift/352678/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "EX60",
+      "trim": "P12 AWD Electric Plus",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 810,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 112,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 370,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 19
+      },
+      "accel": {
+        "seconds": 3.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 500,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 74290,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex60/1generation/348640/",
+      "asOf": "2026-12",
+      "note": "Can be ordered now; the German catalogue dates this version from March 2027."
+    },
+    {
+      "name": "EX90",
+      "trim": "Twin Motor AWD Core",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 625,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 102,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 350,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 22
+      },
+      "accel": {
+        "seconds": 5.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 335,
+      "drive": "AWD",
+      "seats": 7,
+      "price": {
+        "amount": 89990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/ex90/1generation/350393/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "ES90",
+      "trim": "Twin Motor AWD Ultra",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 706,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 103,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 350,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 22
+      },
+      "accel": {
+        "seconds": 5.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 335,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 88290,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339496/",
+      "asOf": "2026-12"
+    }
+  ]
+}

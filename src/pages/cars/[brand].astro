@@ -1,0 +1,103 @@
+---
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import ExternalLink from '@lucide/astro/icons/external-link';
+import LayoutList from '@lucide/astro/icons/layout-list';
+import MapPin from '@lucide/astro/icons/map-pin';
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import Factory from '@lucide/astro/icons/factory';
+import Globe from '@lucide/astro/icons/globe';
+import Link from '@lucide/astro/icons/link';
+import Pic from '../../components/Pic.astro';
+import { flagOf } from '../../lib/pics';
+import Base from '../../layouts/Base.astro';
+import RangeKey from '../../components/cars/RangeKey.astro';
+import ModelSection from '../../components/cars/ModelSection.astro';
+import CompareTable from '../../components/cars/CompareTable.astro';
+import { getBrands, type BrandEntry } from '../../lib/cars';
+import { hostname } from '../../components/cars/format';
+
+export async function getStaticPaths() {
+  const brands = await getBrands();
+  return brands.map((brand, i) => ({
+    params: { brand: brand.slug },
+    // The ends wrap round, so both links are there on every page.
+    props: {
+      brand,
+      prev: brands.length > 1 ? brands[(i - 1 + brands.length) % brands.length] : null,
+      next: brands.length > 1 ? brands[(i + 1) % brands.length] : null,
+    },
+  }));
+}
+
+interface Props { brand: BrandEntry; prev: BrandEntry | null; next: BrandEntry | null }
+const { brand, prev, next } = Astro.props;
+// Set for brands with separate home-market figures.
+const home = brand.models.some((m) => m.home) ? brand.country : null;
+---
+<Base title={`${brand.name} electric cars`} description={brand.summary}>
+  <div class="wrap page">
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <ol>
+        <li><a href="/cars/" data-all-cars>Cars</a><ChevronRight class="icon" aria-hidden="true" /></li>
+        <li aria-current="page">{brand.name}</li>
+      </ol>
+    </nav>
+
+    <h1>{brand.name}</h1>
+    <p class="lead">{brand.summary}</p>
+    <dl class="facts">
+      <div><dt><MapPin class="icon" aria-hidden="true" />Country</dt><dd class="country"><Pic id={flagOf(brand.country)} />{brand.country}</dd></div>
+      <div><dt><CalendarDays class="icon" aria-hidden="true" />Founded</dt><dd class="num">{brand.founded}</dd></div>
+      <div><dt><Factory class="icon" aria-hidden="true" />Parent company</dt><dd>{brand.parent ?? 'Independent'}</dd></div>
+      <div><dt><Globe class="icon" aria-hidden="true" />Sells electric cars in</dt><dd>{brand.soldIn.join(', ')}</dd></div>
+      <div><dt><Link class="icon" aria-hidden="true" />Official website</dt><dd><a href={brand.site} target="_blank" rel="noopener">{hostname(brand.site)}<ExternalLink class="icon" aria-hidden="true" /></a></dd></div>
+    </dl>
+
+    <RangeKey />
+
+    {brand.models.length > 1 && <CompareTable models={brand.models} />}
+    {brand.models.map((model) => <ModelSection model={model} home={home} />)}
+
+    <nav aria-label="More brands" class="pager">
+      {prev && (
+        <a href={`/cars/${prev.slug}/`} rel="prev"><ChevronLeft class="icon" aria-hidden="true" /><span><span class="small muted">Previous brand</span> <strong>{prev.name}</strong></span></a>
+      )}
+      {next && (
+        <a class="next" href={`/cars/${next.slug}/`} rel="next"><span><span class="small muted">Next brand</span> <strong>{next.name}</strong></span><ChevronRight class="icon" aria-hidden="true" /></a>
+      )}
+    </nav>
+    <p class="back"><a class="btn btn-quiet" href="/cars/" data-all-cars><LayoutList class="icon" aria-hidden="true" />Back to all cars</a></p>
+  </div>
+</Base>
+
+<script>
+  // Return to the list as the visitor left it: /cars saves its query string for this tab.
+  let query = '';
+  try { query = sessionStorage.getItem('cars-query') ?? ''; } catch { /* storage blocked */ }
+  if (query.startsWith('?')) {
+    document.querySelectorAll<HTMLAnchorElement>('a[data-all-cars]').forEach((a) => { a.href = `/cars/${query}`; });
+  }
+</script>
+
+<style>
+
+  .page { padding-block: var(--s-4) 0; }
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); list-style: none; margin: 0 0 var(--s-5); padding: 0; }
+  .crumbs li { display: inline-flex; align-items: center; gap: var(--s-2); min-width: 0; overflow-wrap: anywhere; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  h1 { margin-bottom: var(--s-4); overflow-wrap: anywhere; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: var(--s-4) var(--s-5); margin: var(--s-5) 0; padding-block: var(--s-4); border-block: 1px solid var(--line); }
+  .country { display: flex; align-items: center; gap: var(--s-2); }
+  .facts div { min-width: 0; }
+  dt { display: flex; align-items: center; gap: 0.4rem; font-size: var(--t-sm); color: var(--ink-2); }
+  dt :global(.icon) { width: 1rem; height: 1rem; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  dd a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 1.75rem; }
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-5); border-top: 2px solid var(--line-strong); }
+  .pager a { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 3.5rem; min-width: 0; color: var(--ink); text-decoration: none; }
+  .pager a:hover strong { text-decoration: underline; }
+  .pager strong { display: block; font-family: var(--display); font-size: var(--t-lg); overflow-wrap: anywhere; }
+  .next { margin-left: auto; text-align: right; }
+  .back { margin-top: var(--s-4); }
+</style>

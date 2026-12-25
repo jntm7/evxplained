@@ -1,0 +1,188 @@
+{
+  "name": "MG",
+  "region": "China",
+  "country": "China",
+  "founded": 1924,
+  "parent": "SAIC Motor",
+  "soldIn": [
+    "China",
+    "Europe",
+    "UK",
+    "Asia-Pacific",
+    "India",
+    "Middle East",
+    "Latin America"
+  ],
+  "summary": "MG began as a British sports car maker in 1924 and now belongs to SAIC Motor, selling electric hatchbacks, SUVs and a two-seat roadster.",
+  "site": "https://www.mg.co.uk",
+  "models": [
+    {
+      "name": "MG4 EV",
+      "trim": "Premium Extended Range",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 544,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 77,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 6.2,
+        "to": "100 km/h"
+      },
+      "powerKw": 180,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 33495,
+        "currency": "GBP",
+        "market": "UK"
+      },
+      "source": "https://www.mg.co.uk/new-cars/mg4-ev",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "MG4 EV Urban",
+      "trim": "Comfort Long Range",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 415,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 53.9,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 9.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 118,
+      "drive": "FWD",
+      "seats": 5,
+      "price": null,
+      "source": "https://www.mg.co.uk/new-cars/mg4-ev-urban",
+      "asOf": "2026-12",
+      "note": "A separate front-wheel-drive car, not a trim of the rear-wheel-drive MG4 EV."
+    },
+    {
+      "name": "MGS5 EV",
+      "trim": "SE Long Range",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 479,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 64,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 6.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 170,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 31495,
+        "currency": "GBP",
+        "market": "UK"
+      },
+      "source": "https://www.mg.co.uk/new-cars/mgs5-ev",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "MGS6 EV",
+      "trim": "SE Long Range",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 529,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 77,
+        "basis": "gross",
+        "chemistry": null
+      },
+      "dcPeakKw": 144,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 38
+      },
+      "accel": {
+        "seconds": 7.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 180,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 37995,
+        "currency": "GBP",
+        "market": "UK"
+      },
+      "source": "https://www.mg.co.uk/new-cars/mgs6-ev",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Cyberster",
+      "trim": "Trophy",
+      "body": "Sports car",
+      "powertrain": "bev",
+      "range": {
+        "km": 508,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 74.4,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 38
+      },
+      "accel": {
+        "seconds": 5.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 250,
+      "drive": "RWD",
+      "seats": 2,
+      "price": {
+        "amount": 55245,
+        "currency": "GBP",
+        "market": "UK"
+      },
+      "source": "https://www.mg.co.uk/new-cars/mg-cyberster",
+      "asOf": "2026-12"
+    }
+  ]
+}

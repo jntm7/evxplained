@@ -1,0 +1,16 @@
+---
+// A schematic view of a connector face. Pin positions are simplified.
+const { shape, pins } = Astro.props as { shape: 'round' | 'flat' | 'ccs1' | 'ccs2' | 'oval'; pins: [number, number, number][] };
+---
+<svg viewBox="0 0 64 80" width="64" height="80" aria-hidden="true">
+  {shape === 'round' && <circle cx="32" cy="40" r="28" />}
+  {shape === 'flat' && <path d="M15 17H49A28 28 0 1 1 15 17Z" />}
+  {shape === 'ccs1' && <Fragment><circle cx="32" cy="28" r="24" /><rect x="11" y="52" width="42" height="24" rx="12" /></Fragment>}
+  {shape === 'ccs2' && <Fragment><path d="M17 8H47A24 24 0 1 1 17 8Z" /><rect x="9" y="52" width="46" height="24" rx="12" /></Fragment>}
+  {shape === 'oval' && <rect x="10" y="16" width="44" height="50" rx="20" />}
+  {pins.map(([x, y, r]) => <circle class="pin" cx={x} cy={y} r={r} />)}
+</svg>
+<style>
+  svg { flex: none; fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
+  .pin { fill: var(--ink); stroke: none; }
+</style>

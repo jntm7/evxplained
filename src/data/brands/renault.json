@@ -1,0 +1,195 @@
+{
+  "name": "Renault",
+  "region": "Europe",
+  "country": "France",
+  "founded": 1899,
+  "parent": "Renault Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "Asia-Pacific",
+    "Latin America",
+    "Middle East",
+    "Africa"
+  ],
+  "summary": "Renault covers small to mid-size electric cars, including the 4, 5 and Twingo, which reuse names and shapes from its older petrol models.",
+  "site": "https://www.renault.fr",
+  "models": [
+    {
+      "name": "Twingo E-Tech",
+      "trim": "Evolution",
+      "body": "City car",
+      "powertrain": "bev",
+      "range": {
+        "km": 261,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 27.5,
+        "basis": "usable",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 50,
+      "dcTime": {
+        "from": 15,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 12.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 60,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 19990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/twingo/iv/346600/",
+      "asOf": "2026-12",
+      "note": "50 kW fast charging is standard in Germany but part of an optional pack in some markets, such as Italy."
+    },
+    {
+      "name": "Renault 5 E-Tech",
+      "trim": "Evolution 150 Comfort Range",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 417,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 52,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 100,
+      "dcTime": {
+        "from": 15,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 8.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 110,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 29490,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://insideevs.de/news/743144/renault5-etech-electric-daten-preise/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Renault 4 E-Tech",
+      "trim": "Advance 150 Comfort Range",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 414,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 52,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 100,
+      "dcTime": {
+        "from": 15,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 8.2,
+        "to": "100 km/h"
+      },
+      "powerKw": 110,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 31880,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/348051/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Megane E-Tech",
+      "trim": "Techno 220 Comfort Range",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 494,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 67,
+        "basis": "gross",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": 165,
+      "dcTime": {
+        "from": 15,
+        "to": 80,
+        "minutes": 24
+      },
+      "accel": {
+        "seconds": 7.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 160,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 35250,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/megane/v-facelift/352886/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Scenic E-Tech",
+      "trim": "Techno 220 Long Range",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 632,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 89,
+        "basis": "gross",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 15,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 7.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 160,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 42590,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/scenic/v/352844/",
+      "asOf": "2026-12"
+    }
+  ]
+}

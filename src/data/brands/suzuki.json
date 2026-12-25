@@ -1,0 +1,74 @@
+{
+  "name": "Suzuki",
+  "region": "Japan",
+  "country": "Japan",
+  "founded": 1909,
+  "parent": null,
+  "soldIn": [
+    "Europe",
+    "UK",
+    "India",
+    "Asia-Pacific"
+  ],
+  "summary": "Suzuki's first mass-market EV, the e VITARA, is a compact SUV built in India with LFP batteries and optional all-wheel drive.",
+  "site": "https://www.globalsuzuki.com",
+  "models": [
+    {
+      "name": "e VITARA",
+      "body": "SUV",
+      "powertrain": "bev",
+      "trim": "61 kWh Comfort FWD",
+      "range": {
+        "km": 426,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 61,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 45
+      },
+      "accel": null,
+      "powerKw": 128,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 36490,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://auto.suzuki.de/modelle/e-vitara",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Z 2WD",
+        "range": {
+          "km": 520,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 61,
+          "basis": "unstated",
+          "chemistry": "LFP"
+        },
+        "dcPeakKw": null,
+        "dcTime": null,
+        "accel": null,
+        "powerKw": 128,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 4488000,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://www.suzuki.co.jp/car/evitara/performance_ev/",
+        "asOf": "2026-12"
+      }
+    }
+  ]
+}

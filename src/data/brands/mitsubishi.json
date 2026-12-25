@@ -1,0 +1,72 @@
+{
+  "name": "Mitsubishi",
+  "region": "Japan",
+  "country": "Japan",
+  "founded": 1970,
+  "parent": null,
+  "soldIn": [
+    "Europe",
+    "Asia-Pacific"
+  ],
+  "summary": "Mitsubishi sells the Renault-built Eclipse Cross electric SUV in Europe and the small eK X EV kei car in Japan.",
+  "site": "https://www.mitsubishi-motors.com",
+  "models": [
+    {
+      "name": "Eclipse Cross",
+      "body": "SUV",
+      "powertrain": "bev",
+      "trim": "Diamant Plus 87 kWh",
+      "range": {
+        "km": 627,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 87,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 160,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 47990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.mitsubishi-motors.de/eclipse-cross",
+      "asOf": "2026-12",
+      "note": "List price before discounts. An 89 kWh update has been announced."
+    },
+    {
+      "name": "eK X EV",
+      "body": "City car",
+      "powertrain": "bev",
+      "trim": "G",
+      "range": {
+        "km": 180,
+        "cycle": "WLTC"
+      },
+      "battery": {
+        "kwh": 20,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 47,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 2662000,
+        "currency": "JPY",
+        "market": "Japan"
+      },
+      "source": "https://www.mitsubishi-motors.co.jp/lineup/ek_x_ev/spec/spe_02.html",
+      "asOf": "2026-12"
+    }
+  ]
+}

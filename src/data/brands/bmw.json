@@ -1,0 +1,199 @@
+{
+  "name": "BMW",
+  "region": "Europe",
+  "country": "Germany",
+  "founded": 1916,
+  "parent": "BMW Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "China",
+    "North America",
+    "Asia-Pacific",
+    "India",
+    "Middle East",
+    "Latin America",
+    "Africa"
+  ],
+  "summary": "BMW's newest EVs, the iX3 and i3, use an 800-volt system with cylindrical cells and charge at up to 400 kW.",
+  "site": "https://www.bmw.com",
+  "models": [
+    {
+      "name": "iX3",
+      "trim": "iX3 50 xDrive",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 806,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 108.7,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 400,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 21
+      },
+      "accel": {
+        "seconds": 4.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 345,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 70900,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/343921/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "i3",
+      "trim": "i3 50 xDrive",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 908,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 108.7,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 400,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 21
+      },
+      "accel": {
+        "seconds": 4.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 345,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 65900,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i3/na0-za0/352888/",
+      "asOf": "2026-12",
+      "note": "This is the 2026 3 Series-sized sedan, not the small i3 hatchback sold until 2022."
+    },
+    {
+      "name": "iX1",
+      "trim": "iX1 eDrive20",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 514,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 65.2,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 130,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 8.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 150,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 49400,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix1/u11/348796/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "iX5",
+      "trim": "iX5 60 xDrive",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 824,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 141.2,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 460,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 23
+      },
+      "accel": {
+        "seconds": 4.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 425,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 102800,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix5/g65/351775/",
+      "asOf": "2026-12",
+      "note": "Orders opened in October 2026. The model start is listed as January 2027."
+    },
+    {
+      "name": "i7",
+      "trim": "i7 60 xDrive Design Pure Excellence",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 727,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 112.5,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 250,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 4.8,
+        "to": "100 km/h"
+      },
+      "powerKw": 400,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 140100,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/350832/",
+      "asOf": "2026-12"
+    }
+  ]
+}

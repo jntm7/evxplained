@@ -1,0 +1,62 @@
+---
+import Slider from '../Slider.astro';
+import { LEVELS, energyFor, minutesFor, timeText } from '../../lib/sim/levels';
+import { distance } from '../../lib/units';
+
+const km = 100;
+---
+<section class="lv" aria-labelledby="lv-title">
+  <h2 id="lv-title">How long does it take?</h2>
+  <p class="lead">Slide to choose how much driving to put back, and compare the chargers.</p>
+  <div class="bench">
+    <Slider id="lv-km" label="Driving to add" min={20} max={400} step={10} value={km} text={distance(km, 'km')} />
+    <p class="small muted energy" id="lv-energy">{Math.round(energyFor(km))} kWh of energy</p>
+    <ul class="all">
+      {LEVELS.map((l) => (
+        <li data-level={l.id}>
+          <span>{l.name} <span class="small muted">{l.label}</span></span>
+          <span class="track" aria-hidden="true"><span style={`width:${Math.sqrt(minutesFor(km, l.id) / minutesFor(km, 'socket')) * 100}%`}></span></span>
+          <strong class="num" data-time>{timeText(minutesFor(km, l.id))}</strong>
+        </li>
+      ))}
+    </ul>
+    <p class="small muted note">Simplified: a mid-size car using 18 kWh per 100 km, with average charging power and no losses. Bar lengths are compressed so short times stay visible.</p>
+  </div>
+</section>
+<style>
+  h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }
+  .bench { display: grid; gap: var(--s-4); padding: var(--s-5); background: var(--surface); border-radius: var(--r-bench); }
+  .energy { margin: 0; }
+  .all { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  .all li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-4); padding: var(--s-2) var(--s-3); border-radius: var(--r-control); }
+  .track { grid-column: 1 / -1; grid-row: 2; height: 0.6rem; background: var(--ground); border-radius: 1rem; overflow: hidden; }
+  .track span { display: block; height: 100%; min-width: 0.6rem; background: var(--hv); border-radius: 1rem; }
+  :global(html[data-motion='full']) .track span { transition: width 0.3s var(--ease); }
+  @media (min-width: 52rem) { .all li { grid-template-columns: 17rem minmax(0, 1fr) 7rem; align-items: center; } .track { grid-column: 2; grid-row: 1; } .all strong { text-align: right; } }
+  @media (forced-colors: active) { .track, .track span { forced-color-adjust: none; } .track { background: Canvas; } .track span { background: CanvasText; } }
+</style>
+<script>
+  import { $, announcer, bindSlider } from '../../lib/controls';
+  import { prefs } from '../../lib/prefs';
+  import { energyFor, minutesFor, timeText, type LevelId } from '../../lib/sim/levels';
+  import { distance } from '../../lib/units';
+
+  let ready = false;
+  const say = announcer($('lv-status'));
+  const rows = [...document.querySelectorAll<HTMLElement>('.lv [data-level]')];
+
+  function render(km: number) {
+    $('lv-energy').textContent = `${Math.round(energyFor(km))} kWh of energy`;
+    const slowest = minutesFor(km, 'socket');
+    rows.forEach((row) => {
+      const id = row.dataset.level as LevelId;
+      row.querySelector('[data-time]')!.textContent = timeText(minutesFor(km, id));
+      row.querySelector<HTMLElement>('.track span')!.style.width = `${Math.sqrt(minutesFor(km, id) / slowest) * 100}%`;
+    });
+    if (ready) say(`To add ${distance(km, prefs.get().units)}: home wallbox ${timeText(minutesFor(km, 'wallbox'))}, ultra-fast charger ${timeText(minutesFor(km, 'ultra'))}.`);
+  }
+
+  const slider = bindSlider('lv-km', (v) => { render(v); return distance(v, prefs.get().units); });
+  prefs.watch(() => slider.refresh());
+  ready = true;
+</script>

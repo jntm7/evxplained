@@ -1,0 +1,190 @@
+{
+  "name": "XPeng",
+  "region": "China",
+  "country": "China",
+  "founded": 2014,
+  "parent": null,
+  "soldIn": [
+    "China",
+    "Europe",
+    "UK",
+    "Asia-Pacific",
+    "Middle East",
+    "Africa"
+  ],
+  "summary": "XPeng develops its own driver-assistance chips and software, and its larger models use 800-volt systems for fast charging.",
+  "site": "https://www.xpeng.com/",
+  "models": [
+    {
+      "name": "Mona M03",
+      "trim": "640 Plus",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 640,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 62.2,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 26
+      },
+      "accel": {
+        "seconds": 7.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 160,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 129800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/tag/xpeng-mona-m03/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Mona L03",
+      "trim": "625 Max",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 625,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 69,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 183,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 144800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://chejiahao.m.autohome.com.cn/info/25992477?isfrom=pc",
+      "asOf": "2026-12",
+      "note": "A version with a petrol generator is also sold. These figures are for the battery-only car."
+    },
+    {
+      "name": "P7",
+      "trim": "820 Max",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 820,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 92.2,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 12
+      },
+      "accel": {
+        "seconds": 5.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 270,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 223800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/tag/xpeng-p7/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "X9",
+      "trim": "750 Ultra",
+      "body": "MPV",
+      "powertrain": "bev",
+      "range": {
+        "km": 750,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 110,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 11.7
+      },
+      "accel": {
+        "seconds": 7.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 235,
+      "drive": "FWD",
+      "seats": 7,
+      "price": {
+        "amount": 349800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/tag/xpeng-x9/",
+      "asOf": "2026-12",
+      "note": "A version with a petrol generator is also sold. These figures are for the battery-only car."
+    },
+    {
+      "name": "GX",
+      "trim": "750 Ultra Flagship",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 750,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 110,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 11.7
+      },
+      "accel": {
+        "seconds": 4.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 430,
+      "drive": "AWD",
+      "seats": 6,
+      "price": {
+        "amount": 359800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/tag/xpeng-gx/",
+      "asOf": "2026-12",
+      "note": "A version with a petrol generator is also sold. These figures are for the battery-only car."
+    }
+  ]
+}

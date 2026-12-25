@@ -1,0 +1,6 @@
+---
+// One drawing from public/sprite.svg: flags, region maps, car shapes and spec icons. Decorative, so pair it with text.
+interface Props { id: string; class?: string }
+const { id, class: className } = Astro.props;
+---
+<svg class:list={['pic', id.split('-')[0], className]} aria-hidden="true"><use href={`/sprite.svg#${id}`}></use></svg>

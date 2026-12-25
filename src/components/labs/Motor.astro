@@ -1,0 +1,401 @@
+---
+import Term from '../Term.astro';
+import Volume2 from '@lucide/astro/icons/volume-2';
+import VolumeX from '@lucide/astro/icons/volume-x';
+import StepForward from '@lucide/astro/icons/step-forward';
+import Lab from '../Lab.astro';
+import Slider from '../Slider.astro';
+import Segmented from '../Segmented.astro';
+import { MOTOR, TEETH, acHz, frame, roadKmh, rpm, settled } from '../../lib/sim/motor';
+import { speed } from '../../lib/units';
+
+const start = settled(0.25, 0.6);
+const view = frame(start);
+const PHASES = ['A', 'B', 'C'];
+/** Screen position at a radius, angle in degrees clockwise from the top. */
+const at = (deg: number, r: number) => ({
+  x: +(r * Math.sin((deg * Math.PI) / 180)).toFixed(1),
+  y: +(-r * Math.cos((deg * Math.PI) / 180)).toFixed(1),
+});
+---
+<Lab id="motor" step={3} title="The inverter and motor turn current into motion" lead="A battery only pushes current one way. An electric motor needs a magnetic field that goes round and round. The inverter, a very fast electronic switch, makes one from the other. Move the pedal and watch it respond.">
+  <div slot="stage" class="m-stage" data-flow="drive">
+    <div class="m-flow" role="img" aria-label="Energy path. The battery sends direct current to the inverter. The inverter makes three alternating currents, A, B and C, each a third of a cycle apart. They power coils around a motor, making a magnetic field that turns and pulls a magnet rotor round with it.">
+      <div class="m-dc">
+        <span class="m-name">Battery</span>
+        <span class="m-sub">Direct current</span>
+        <svg class="m-flat" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="m-axis" d="M0 20H100" /><path class="m-line" d="M0 10H100" /></svg>
+        <svg class="m-arrow" viewBox="0 0 48 16" aria-hidden="true"><path d="M2 8H34" /><path d="M31 1L46 8L31 15Z" class="m-head" /></svg>
+      </div>
+      <div class="m-inverter">
+        <span class="m-name">Inverter</span>
+        <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 9H14L30 2M32 9H46M2 24H16M32 24H46M16 24L30 17" /></svg>
+      </div>
+      <div class="m-waves">
+        <span class="m-name">Three-phase current</span>
+        {PHASES.map((p, k) => (
+          <div class={`m-wave m-p${k}`}>
+            <b>{p}</b>
+            <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+              <path class="m-axis" d="M0 20H100" />
+              <path class="m-line" id={`motor-wave-${k}`} d={view.waves[k].path} />
+              <path class="m-now" id={`motor-now-${k}`} d={`M99 ${view.waves[k].now}h0.01`} />
+            </svg>
+          </div>
+        ))}
+      </div>
+      <div class="m-machine">
+        <span class="m-name">Motor, seen end on</span>
+        <svg viewBox="-134 -134 268 268" aria-hidden="true">
+          <circle class="m-iron" r="104" />
+          {TEETH.map((t, n) => (
+            <g class={`m-p${t.phase}`} transform={`rotate(${t.deg})`}>
+              <rect class="m-coil-back" x="-25" y="-92" width="50" height="26" rx="5" />
+              <rect class="m-coil" id={`motor-coil-${n}`} x="-25" y="-92" width="50" height="26" rx="5" style={`fill-opacity:${view.teeth[n].strength.toFixed(2)}`} />
+              <rect class="m-tooth" x="-11" y="-96" width="22" height="38" rx="3" />
+            </g>
+          ))}
+          {TEETH.map((t, n) => (
+            <>
+              <text class="m-pole" id={`motor-pole-${n}`} {...at(t.deg, 73)}>{view.teeth[n].pole}</text>
+              <text class="m-phase" {...at(t.deg, 124)}>{PHASES[t.phase]}</text>
+            </>
+          ))}
+          <g id="motor-rotor" transform={`rotate(${view.rotorDeg})`}>
+            <circle class="m-south" r="48" />
+            <path class="m-north" d="M-48 0A48 48 0 0 1 48 0Z" />
+            <circle class="m-rim" r="48" />
+          </g>
+          <text class="m-mag m-mag-n" id="motor-n" {...at(view.rotorDeg, 30)}>N</text>
+          <text class="m-mag" id="motor-s" {...at(view.rotorDeg + 180, 30)}>S</text>
+          <g id="motor-field" transform={`rotate(${view.fieldDeg})`}>
+            <path class="m-field-halo" id="motor-halo" d={`M0 0V${-view.arrow}M-9 ${-view.arrow + 12}L0 ${-view.arrow}L9 ${-view.arrow + 12}`} />
+            <path class="m-field" id="motor-needle" d={`M0 0V${-view.arrow}M-9 ${-view.arrow + 12}L0 ${-view.arrow}L9 ${-view.arrow + 12}`} />
+          </g>
+          <circle class="m-hub" r="6" />
+        </svg>
+        <p class="m-key"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 19V3M4 9L10 3L16 9" /></svg>Arrow: the magnetic field made by the coils</p>
+      </div>
+    </div>
+    {/* Sits with the picture so both fit on a phone screen. */}
+    <div class="m-pedal">
+      <Slider id="motor-pedal" label="Accelerator pedal" min={0} max={100} value={25} text="25%" ends={['Released', 'Floored']} fill="var(--hv)" />
+      <Segmented name="motor-dir" legend="Direction" value="forward" options={[{ value: 'forward', label: 'Forward' }, { value: 'reverse', label: 'Reverse' }]} />
+      <button type="button" class="btn btn-quiet" id="motor-step" hidden><StepForward class="icon" aria-hidden="true" />Step forward</button>
+    </div>
+    <p class="m-state"><span class="m-swatch" aria-hidden="true"></span><span id="motor-state">Driving: the battery is supplying current</span></p>
+    <p class="small muted m-note">Slowed down so you can see it: the current here alternates {MOTOR.slowdown} times slower than in a real car. The drawing has one pair of <Term to="Rotor_(electric)">rotor</Term> magnets. The rear motor of a Tesla Model 3 has {MOTOR.polePairs} pairs, so its current alternates {MOTOR.polePairs} times for each turn of the rotor.</p>
+  </div>
+
+  <div slot="controls" class="m-controls">
+    <div class="m-buttons">
+      <button type="button" class="btn btn-quiet" id="motor-hum" aria-pressed="false"><VolumeX class="icon m-off" aria-hidden="true" /><Volume2 class="icon m-on" aria-hidden="true" />Hear the motor</button>
+    </div>
+  </div>
+
+  <div slot="readouts">
+    <dl class="readouts">
+      <div><dt>Motor speed</dt><dd><span id="motor-rpm">{(Math.round(rpm(start.speed) / 10) * 10).toLocaleString('en')}</span> <small>rpm</small></dd></div>
+      <div><dt>Road speed</dt><dd id="motor-road">{speed(roadKmh(start.speed), 'km')}</dd></div>
+      <div><dt>Current alternates</dt><dd><span id="motor-hz">{Math.round(acHz(start.speed))}</span> <small>times a second</small></dd></div>
+      <div><dt>Turning force</dt><dd><span id="motor-torque">{Math.round(Math.abs(start.torque) * 100)}%</span> <small id="motor-torque-kind">driving</small></dd></div>
+    </dl>
+    <p class="small muted m-typical">Typical values: a {MOTOR.reduction} to 1 <Term to="Gear_train">reduction gear</Term> and wheels <span class="u-km">{Math.round(MOTOR.wheelDiameterM * 100)} cm</span><span class="u-mi">{Math.round(MOTOR.wheelDiameterM * 39.37)} inches</span> across. The {MOTOR.polePairs} pole pairs (pairs of north and south magnets) match a Tesla Model 3 rear motor. rpm means turns per minute. Turning force is a simplified figure, shown as a share of the motor's maximum.</p>
+  </div>
+
+  <div class="m-about">
+    <h3>What the inverter does</h3>
+    <p>The <Term to="Power_inverter">inverter</Term> is a set of switches that open and close thousands of times a second. By timing them, it turns the battery's <Term to="Direct_current">direct current</Term> into three <Term to="Alternating_current">alternating currents</Term> (current that keeps changing direction), one for each set of coils. Their timing is staggered by a third of a cycle.</p>
+  </div>
+  <div class="m-about">
+    <h3>Why the rotor follows</h3>
+    <p>Each coil becomes a magnet while current flows through it. Add the three together and you get one magnetic field that rotates. In the most common type of motor, shown here, the rotor carries permanent magnets, so it is dragged round after that field. The inverter senses where the rotor is and keeps the field about a quarter turn ahead, where the pull is strongest.</p>
+  </div>
+  <div class="m-about">
+    <h3>Why it pulls hard from a standstill</h3>
+    <p>A petrol engine has to be spinning before it can pull, and pulls best in a narrow range of speeds. An electric motor can have nearly all of its turning force, called <Term to="Torque">torque</Term>, at zero speed, because the inverter can send a large current straight away.</p>
+  </div>
+  <div class="m-about">
+    <h3>Why one gear is enough</h3>
+    <p>This motor works well from zero to more than 10,000 turns a minute, so most electric cars need no gearbox to change. A single fixed reduction gear lets the motor spin several times for each turn of the wheels.</p>
+  </div>
+  <div class="m-about">
+    <h3>How reverse works</h3>
+    <p>There is no reverse gear. The inverter swaps the order of two of the three currents, the field turns the other way, and the motor runs backwards. In a real car you select reverse while stopped. Here you can switch while moving and watch it slow, stop and turn around.</p>
+  </div>
+</Lab>
+
+<style>
+  .m-stage { --c: var(--hv); --ct: var(--hv-text); min-width: 0; container-type: inline-size; }
+  .m-stage[data-flow='regen'] { --c: var(--regen); --ct: var(--regen-text); }
+  .m-flow { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--s-4); }
+  .m-name { display: block; font-weight: 500; font-size: var(--t-sm); text-align: center; line-height: 1.25; }
+  .m-sub { display: block; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.25; }
+  .m-dc { display: grid; justify-items: center; }
+  .m-flat { width: 6rem; height: 2.5rem; }
+  .m-flat path { fill: none; vector-effect: non-scaling-stroke; }
+  .m-flat .m-line { stroke: var(--c); }
+  [data-flow='off'] .m-flat .m-line { opacity: 0.35; }
+  .m-arrow { width: 3rem; height: 1rem; margin-block: var(--s-2) 0; transform: rotate(90deg); }
+  [data-flow='regen'] .m-arrow { transform: rotate(-90deg); }
+  .m-arrow path { stroke: var(--c); stroke-width: 4; fill: none; }
+  .m-arrow .m-head { fill: var(--c); stroke: none; }
+  [data-flow='off'] .m-arrow { opacity: 0.35; }
+  .m-inverter { border: 2px solid var(--ink); border-radius: var(--r-control); padding: var(--s-2) var(--s-3); display: grid; justify-items: center; gap: var(--s-1); background: var(--surface); }
+  .m-inverter svg { width: 3rem; fill: none; stroke: var(--ink); stroke-width: 2.5; }
+  .m-waves { width: min(100%, 22rem); }
+  .m-wave { display: flex; align-items: center; gap: var(--s-2); }
+  .m-wave b { width: 1em; font-family: var(--display); }
+  .m-wave svg { flex: 1; min-width: 0; height: 3.25rem; overflow: visible; }
+  .m-wave path { fill: none; vector-effect: non-scaling-stroke; }
+  .m-axis { stroke: var(--line); stroke-width: 1; }
+  .m-line { stroke: var(--pc); stroke-width: 3; stroke-linejoin: round; }
+  .m-now { stroke: var(--pc); stroke-width: 9; stroke-linecap: round; }
+  .m-p0 { --pc: var(--c); --dash: none; }
+  .m-p1 { --pc: var(--ct); --dash: 10 5; }
+  .m-p2 { --pc: color-mix(in oklab, var(--ct) 50%, var(--ink)); --dash: 3 4; }
+  .m-wave .m-line { stroke-dasharray: var(--dash); }
+
+  .m-machine { display: grid; justify-items: center; width: min(100%, 22rem); }
+  .m-machine > svg { width: 100%; }
+  .m-iron { fill: none; stroke: var(--line); stroke-width: 18; }
+  .m-coil-back { fill: var(--surface); }
+  .m-coil { fill: var(--c); stroke: var(--pc); stroke-width: 2.5; stroke-dasharray: var(--dash); }
+  .m-tooth { fill: var(--raised); stroke: var(--line-strong); stroke-width: 2; }
+  .m-machine text { text-anchor: middle; dominant-baseline: central; fill: var(--ink); font-weight: 600; }
+  .m-pole { font-size: 17px; }
+  .m-phase { font-size: 18px; font-family: var(--display); }
+  .m-south { fill: var(--surface); }
+  .m-north { fill: var(--ink); }
+  .m-rim { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .m-machine .m-mag { font-size: 18px; font-family: var(--display); }
+  .m-machine .m-mag-n { fill: var(--raised); }
+  .m-field, .m-field-halo { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .m-field-halo { stroke: var(--raised); stroke-width: 12; }
+  .m-field { stroke: var(--link); stroke-width: 6; }
+  .m-hub { fill: var(--link); stroke: var(--raised); stroke-width: 2.5; }
+  .m-key { display: flex; align-items: center; gap: var(--s-2); margin: var(--s-2) 0 0; font-size: var(--t-sm); color: var(--ink-2); }
+  .m-key svg { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: var(--link); stroke-width: 3; }
+
+  .m-pedal { display: grid; justify-items: start; gap: var(--s-4); max-width: 36rem; margin: var(--s-4) auto 0; }
+  .m-pedal > :global(.slider) { width: 100%; }
+  .m-state { display: flex; align-items: center; gap: var(--s-2); margin: var(--s-4) 0 var(--s-2); font-weight: 500; }
+  .m-swatch { flex: none; width: 1.5rem; border-top: 4px solid var(--c); }
+  [data-flow='regen'] .m-swatch { border-top-style: dashed; }
+  [data-flow='off'] .m-swatch { border-color: var(--line-strong); }
+  .m-note { margin: 0; max-width: none; }
+  .m-about { margin-bottom: var(--s-5); }
+  .m-about h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
+
+  /* The centrepiece gets the full width, with its controls underneath. */
+  @media (min-width: 60rem) {
+    :global(#motor .bench) { grid-template-columns: minmax(0, 1fr); }
+    :global(#motor .panel) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: var(--s-7); }
+  }
+  @media (min-width: 40rem) and (max-height: 32rem) { :global(#motor .bench) { grid-template-columns: minmax(0, 1fr); } }
+
+  @container (min-width: 40rem) {
+    .m-flow { grid-template-columns: auto auto minmax(8rem, 1fr) clamp(15rem, 42cqi, 24rem); align-items: center; gap: clamp(0.75rem, 2.5cqi, 2rem); }
+    .m-waves { width: 100%; }
+    .m-arrow { transform: none; margin-block: 0; }
+    [data-flow='regen'] .m-arrow { transform: rotate(180deg); }
+    .m-wave svg { height: 5rem; }
+    .m-flat { width: 5rem; }
+  }
+
+  .m-controls { display: grid; gap: var(--s-5); }
+  .m-buttons { display: flex; flex-wrap: wrap; align-items: start; gap: var(--s-3); }
+  #motor-hum[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  @media (forced-colors: active) { #motor-hum[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+  .m-on, #motor-hum[aria-pressed='true'] .m-off { display: none; }
+  #motor-hum[aria-pressed='true'] .m-on { display: block; }
+  dd small { font-family: var(--body); font-weight: 400; font-size: var(--t-sm); color: var(--ink-2); }
+  .m-typical { margin: var(--s-4) 0 0; }
+</style>
+
+<script>
+  import { $, announcer, bindSegmented, bindSlider, loopWhileVisible } from '../../lib/controls';
+  import { prefs } from '../../lib/prefs';
+  import { motorHum, play } from '../../lib/sfx';
+  import { TEETH, acHz, frame, isSlowing, roadKmh, rpm, settled, step, type MotorState } from '../../lib/sim/motor';
+  import { speed } from '../../lib/units';
+
+  const lab = $('motor');
+  const stage = lab.querySelector<HTMLElement>('.m-stage')!;
+  const humButton = $<HTMLButtonElement>('motor-hum');
+  const stepButton = $<HTMLButtonElement>('motor-step');
+  const announce = announcer($('motor-status'));
+  const hum = motorHum();
+  const rotor = $<SVGGElement>('motor-rotor');
+  const field = $<SVGGElement>('motor-field');
+  const arrows = [$('motor-halo'), $('motor-needle')];
+  const north = $('motor-n');
+  const south = $('motor-s');
+  const teeth = TEETH.map((_, n) => ({ coil: $<SVGElement>(`motor-coil-${n}`), pole: $(`motor-pole-${n}`) }));
+  const waves = [0, 1, 2].map((k) => ({ line: $(`motor-wave-${k}`), now: $(`motor-now-${k}`) }));
+  const texts = ['motor-rpm', 'motor-road', 'motor-hz', 'motor-torque', 'motor-torque-kind', 'motor-state'].map((id) => $(id));
+
+  let pedal = 0.25;
+  let direction = 1;
+  const FLOW_LABELS = {
+    drive: stage.querySelector('.m-flow')!.getAttribute('aria-label')!,
+    regen: 'Energy path, reversed. The turning rotor pushes three alternating currents back through the inverter, which sends direct current to the battery.',
+    off: 'Energy path, idle. No current flows between the battery, the inverter and the motor.',
+  };
+  let state: MotorState = settled(pedal, 0.6);
+  let hearing = false;
+  /** True when the button turned site sound on, so stopping the hum turns it off again. */
+  let borrowedSound = false;
+  let heard = '';
+  let textAt = 0;
+
+  const target = () => pedal * direction;
+
+  function text(el: Element, value: string) {
+    if (el.textContent !== value) el.textContent = value;
+  }
+
+  function sound() {
+    if (!hearing) return;
+    const level = [Math.abs(state.speed), Math.abs(state.torque)].map((v) => Math.round(v * 100) / 100) as [number, number];
+    if (heard === `${level}`) return;
+    heard = `${level}`;
+    hum.set(...level);
+  }
+
+  /** The drawing updates every frame. The words only need to about 8 times a second. */
+  function paint(now = false) {
+    const view = frame(state);
+    rotor.setAttribute('transform', `rotate(${view.rotorDeg.toFixed(1)})`);
+    field.setAttribute('transform', `rotate(${view.fieldDeg.toFixed(1)})`);
+    const a = view.arrow;
+    arrows.forEach((p) => p.setAttribute('d', a ? `M0 0V${-a}M-9 ${12 - a}L0 ${-a}L9 ${12 - a}` : ''));
+    const x = 30 * Math.sin(state.angle);
+    const y = -30 * Math.cos(state.angle);
+    north.setAttribute('x', x.toFixed(1));
+    north.setAttribute('y', y.toFixed(1));
+    south.setAttribute('x', (-x).toFixed(1));
+    south.setAttribute('y', (-y).toFixed(1));
+    view.teeth.forEach((t, n) => {
+      teeth[n].coil.style.fillOpacity = t.strength.toFixed(2);
+      text(teeth[n].pole, t.pole);
+    });
+    view.waves.forEach((w, k) => {
+      waves[k].line.setAttribute('d', w.path);
+      waves[k].now.setAttribute('d', `M99 ${w.now}h0.01`);
+    });
+
+    sound();
+
+    const flow = state.torque === 0 ? 'off' : isSlowing(state) ? 'regen' : 'drive';
+    if (stage.dataset.flow !== flow) {
+      stage.dataset.flow = flow;
+      stage.querySelector('.m-flow')!.setAttribute('aria-label', FLOW_LABELS[flow]);
+    }
+    if (!now && performance.now() - textAt < 125) return;
+    textAt = performance.now();
+    const [rpmEl, roadEl, hzEl, torqueEl, kindEl, stateEl] = texts;
+    text(rpmEl, (Math.round(rpm(state.speed) / 10) * 10).toLocaleString('en'));
+    text(roadEl, speed(roadKmh(state.speed), prefs.get().units));
+    text(hzEl, String(Math.round(acHz(state.speed))));
+    text(torqueEl, `${Math.round(Math.abs(state.torque) * 100)}%`);
+    text(kindEl, { off: 'none', drive: 'driving', regen: 'slowing' }[flow]);
+    text(stateEl, {
+      off: 'Stopped: no current is flowing',
+      drive: state.speed < 0 ? 'Reversing: two phases are swapped' : 'Driving: the battery is supplying current',
+      regen: 'Slowing: current is flowing back to the battery',
+    }[flow]);
+  }
+
+  /** With motion reduced there are no frames, so jump straight to where the motor would end up. */
+  function still() {
+    state = settled(target(), state.angle);
+    paint(true);
+  }
+
+  function changed() {
+    stepButton.disabled = pedal === 0;
+    if (!prefs.motionOk()) still();
+  }
+
+  const describe = () =>
+    pedal === 0
+      ? 'Accelerator released. The motor is coming to rest.'
+      : `Accelerator ${Math.round(pedal * 100)} percent, ${direction > 0 ? 'forward' : 'reverse'}. Motor heading for ${(Math.round(rpm(pedal) / 10) * 10).toLocaleString('en')} revolutions per minute.`;
+
+  let ready = false;
+  bindSlider('motor-pedal', (v) => {
+    pedal = v / 100;
+    if (ready) {
+      changed();
+      announce(describe());
+    }
+    return `${v}%`;
+  });
+  bindSegmented<'forward' | 'reverse'>('motor-dir', (v) => {
+    direction = v === 'reverse' ? -1 : 1;
+    if (ready) {
+      changed();
+      const way = direction > 0 ? 'the field turns clockwise.' : 'two phases are swapped and the field turns anticlockwise.';
+      const turningRound = prefs.motionOk() && state.speed * direction < 0;
+      announce(`${describe()} ${turningRound ? 'The motor slows to a stop first. Then' : 'Now'} ${way}`);
+    }
+  });
+  ready = true;
+  state = settled(target(), state.angle);
+
+  stepButton.addEventListener('click', () => {
+    play('tick');
+    state = { ...state, angle: state.angle + (direction * Math.PI) / 6 };
+    paint(true);
+    announce(`Field advanced 30 degrees ${direction > 0 ? 'clockwise' : 'anticlockwise'}.`);
+  });
+
+  function silence() {
+    if (!hearing) return;
+    hearing = false;
+    hum.stop();
+    humButton.setAttribute('aria-pressed', 'false');
+    if (borrowedSound) {
+      borrowedSound = false;
+      prefs.set({ sound: 'off' });
+    }
+  }
+  humButton.addEventListener('click', () => {
+    if (hearing) {
+      silence();
+      play('off');
+      return;
+    }
+    if (prefs.get().sound !== 'on') {
+      prefs.set({ sound: 'on' });
+      borrowedSound = true;
+    }
+    hearing = true;
+    heard = '';
+    humButton.setAttribute('aria-pressed', 'true');
+    sound();
+    announce(pedal === 0 ? 'Motor sound is on. Press the accelerator to hear it.' : 'Motor sound is on.');
+  });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) silence(); }).observe(lab.querySelector('.bench')!);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) silence(); });
+  addEventListener('pagehide', silence);
+
+  prefs.watch((p) => {
+    if (p.sound !== 'on') silence();
+    stepButton.hidden = prefs.motionOk();
+    if (!prefs.motionOk()) state = settled(target(), state.angle);
+    paint(true);
+  });
+  stepButton.disabled = pedal === 0;
+
+  let resting = false;
+  loopWhileVisible(stage, (dt) => {
+    if (!prefs.motionOk()) return;
+    state = step(state, target(), dt);
+    const still = !state.speed && !state.torque;
+    if (still && resting) return;
+    resting = still;
+    paint(still);
+  });
+</script>

@@ -1,0 +1,176 @@
+{
+  "name": "Subaru",
+  "region": "Japan",
+  "country": "Japan",
+  "founded": 1953,
+  "parent": null,
+  "soldIn": [
+    "Europe",
+    "North America",
+    "Asia-Pacific"
+  ],
+  "summary": "Subaru's EVs are developed with Toyota; in Europe the Solterra and E-Outback come only with all-wheel drive.",
+  "site": "https://www.subaru.jp",
+  "models": [
+    {
+      "name": "Solterra",
+      "body": "SUV",
+      "powertrain": "bev",
+      "trim": "AWD Trend",
+      "range": {
+        "km": 511,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 73.1,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 28
+      },
+      "accel": {
+        "seconds": 5.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 252,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 46240,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.subaru.de/hubfs/MY27_SOL_webPTA.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "ET-SS FWD",
+        "range": {
+          "km": 746,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 74.7,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 28
+        },
+        "accel": null,
+        "powerKw": 167,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 5170000,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://www.subaru.jp/solterra/",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "E-Outback",
+      "body": "Wagon",
+      "powertrain": "bev",
+      "trim": "AWD Trend",
+      "range": {
+        "km": 526,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 74.7,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": null,
+      "accel": {
+        "seconds": 4.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 280,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 51990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.subaru.de/hubfs/MY27_E-OBK_webPTA.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "name": "Trailseeker",
+        "trim": "ET-SS FWD",
+        "range": {
+          "km": 734,
+          "cycle": "WLTC"
+        },
+        "battery": {
+          "kwh": 74.7,
+          "basis": "unstated",
+          "chemistry": null
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 28
+        },
+        "accel": null,
+        "powerKw": 167,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 5390000,
+          "currency": "JPY",
+          "market": "Japan"
+        },
+        "source": "https://www.subaru.jp/trailseeker/",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "Uncharted",
+      "body": "SUV",
+      "powertrain": "bev",
+      "trim": "77 kWh FWD Active",
+      "range": {
+        "km": 592,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 77.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 7.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 165,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 43490,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.subaru.de/hubfs/MY27_UNC_webPTA.pdf",
+      "asOf": "2026-12"
+    }
+  ]
+}

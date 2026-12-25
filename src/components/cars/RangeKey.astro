@@ -1,0 +1,37 @@
+---
+import CircleHelp from '@lucide/astro/icons/circle-question-mark';
+import { EVERYDAY_FACTOR } from '../../lib/cars';
+
+const off = (cycle: 'WLTP' | 'CLTC' | 'MIDC' | 'WLTC') => Math.round((1 - EVERYDAY_FACTOR[cycle]) * 100);
+---
+<details class="key">
+  <summary><CircleHelp class="icon" aria-hidden="true" />How to read these figures</summary>
+  <div class="body">
+    <p>Each market measures range with its own official test, so the figures cannot be compared directly. EPA is the United States test, WLTP the European one, CLTC the Chinese one and MIDC the Indian one.</p>
+    <p>To line cars up, this site makes its own estimate of everyday range. It keeps EPA and Korean figures as they are, and takes about {off('WLTP')}% off WLTP, {off('WLTC')}% off Japan's WLTC, {off('MIDC')}% off MIDC and {off('CLTC')}% off CLTC. Your own range depends on speed, weather and load.</p>
+    <ul>
+      <li><span class="swatch solid" aria-hidden="true"></span>Solid: our everyday estimate</li>
+      <li><span class="swatch hatched" aria-hidden="true"></span>Hatched: the extra distance in the official test figure</li>
+      <li><span class="swatch tick" aria-hidden="true"></span>Outlined dot in the brand list: electric-only range of a car with a petrol generator</li>
+    </ul>
+    <p>Battery size is in kilowatt-hours (kWh), the energy it holds. Peak charging is in kilowatts (kW), the most power the car takes from a direct current (DC) fast charger. LFP (lithium iron phosphate) and NMC or NCA (nickel-based) are kinds of lithium battery. Acceleration is 0 to 100 km/h, or 0 to 60 mph for some cars. Prices are for each car's own market. Each model shows one price, for one version. Prices may vary by trim.</p>
+    <p>A dash or "Not listed" means we found no reliable figure for that version. The maker may publish one.</p>
+    <p><a href="/how-it-works/#range">See what changes an electric car's range</a></p>
+  </div>
+</details>
+<style>
+  .key { margin-block: var(--s-3) var(--s-4); max-width: 46rem; }
+  summary { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--control); font-weight: 500; cursor: pointer; font-size: var(--t-sm); color: var(--link); }
+  .body { padding: var(--s-4) var(--s-5); margin-top: var(--s-2); background: var(--surface); border-radius: var(--r-control); }
+  ul { list-style: none; padding: 0; margin: 0 0 1em; display: grid; gap: var(--s-2); }
+  li { display: flex; align-items: center; gap: var(--s-3); }
+  .swatch { flex: none; width: 2.5rem; height: 0.875rem; border-radius: 3px; border: 2px solid var(--accent); }
+  .solid { background: var(--accent); }
+  .tick { width: 0.75rem; height: 0.75rem; border-radius: 50%; margin-inline: 0.875rem; }
+  .hatched { background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, transparent 1.5px 5px); }
+  @media (forced-colors: active) {
+    .swatch { forced-color-adjust: none; border-color: CanvasText; }
+    .solid { background: CanvasText; }
+    .hatched { background: repeating-linear-gradient(135deg, CanvasText 0 1.5px, Canvas 1.5px 5px); }
+  }
+</style>

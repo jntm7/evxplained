@@ -1,0 +1,345 @@
+{
+  "name": "Kia",
+  "region": "South Korea",
+  "country": "South Korea",
+  "founded": 1944,
+  "parent": "Hyundai Motor Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "North America",
+    "Asia-Pacific",
+    "China",
+    "India",
+    "Middle East"
+  ],
+  "summary": "Kia numbers its electric range by size, from the EV2 small crossover to the three-row EV9, with 800-volt charging on the EV6 and EV9.",
+  "site": "https://www.kia.com",
+  "models": [
+    {
+      "name": "EV2",
+      "trim": "61 kWh",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 453,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 61.0,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 118,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 9.5,
+        "to": "100 km/h"
+      },
+      "powerKw": 100,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 33490,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV2-Preisliste.pdf",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "EV3",
+      "trim": "Long Range 81.4 kWh",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 605,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 81.4,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 128,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 31
+      },
+      "accel": {
+        "seconds": 7.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 150,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 41590,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Air Long Range 2WD (17-inch)",
+        "range": {
+          "km": 501,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 81.4,
+          "basis": "unstated",
+          "chemistry": "NMC"
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 31
+        },
+        "accel": null,
+        "powerKw": 150,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 44150000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/price/price_ev3.pdf",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "EV4",
+      "trim": "Hatchback 81.4 kWh",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 625,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 81.4,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 128,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 31
+      },
+      "accel": {
+        "seconds": 7.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 150,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 43240,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Sedan Air Long Range 2WD (17-inch)",
+        "range": {
+          "km": 533,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 81.4,
+          "basis": "unstated",
+          "chemistry": "NMC"
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 31
+        },
+        "accel": null,
+        "powerKw": 150,
+        "drive": "FWD",
+        "seats": 5,
+        "price": {
+          "amount": 44620000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/price/price_ev4.pdf",
+        "asOf": "2026-12",
+        "note": "Figures are for the EV4 sedan sold in Korea, not the hatchback."
+      }
+    },
+    {
+      "name": "EV6",
+      "trim": "Long Range RWD 84 kWh",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 582,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 84.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 258,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 18
+      },
+      "accel": {
+        "seconds": 7.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 168,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 49990,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Light Long Range 2WD (19-inch)",
+        "range": {
+          "km": 502,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 84.0,
+          "basis": "unstated",
+          "chemistry": "NMC"
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 18
+        },
+        "accel": null,
+        "powerKw": 168,
+        "drive": "RWD",
+        "seats": 5,
+        "price": {
+          "amount": 47600000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/price/price_ev6.pdf",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "EV9",
+      "trim": "99.8 kWh RWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 563,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 99.8,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 210,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 24
+      },
+      "accel": {
+        "seconds": 9.4,
+        "to": "100 km/h"
+      },
+      "powerKw": 150,
+      "drive": "RWD",
+      "seats": 7,
+      "price": {
+        "amount": 66690,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV9-Preisliste.pdf",
+      "asOf": "2026-12",
+      "home": {
+        "trim": "Light Long Range 2WD 7-seat (19-inch)",
+        "range": {
+          "km": 501,
+          "cycle": "KR"
+        },
+        "battery": {
+          "kwh": 99.8,
+          "basis": "unstated",
+          "chemistry": "NMC"
+        },
+        "dcPeakKw": null,
+        "dcTime": {
+          "from": 10,
+          "to": 80,
+          "minutes": 24
+        },
+        "accel": null,
+        "powerKw": 150,
+        "drive": "RWD",
+        "seats": 7,
+        "price": {
+          "amount": 66420000,
+          "currency": "KRW",
+          "market": "South Korea"
+        },
+        "source": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/price/price_ev9.pdf",
+        "asOf": "2026-12"
+      }
+    },
+    {
+      "name": "Ray EV",
+      "body": "City car",
+      "powertrain": "bev",
+      "trim": "Light 4-seat (14-inch)",
+      "range": {
+        "km": 205,
+        "cycle": "KR"
+      },
+      "battery": {
+        "kwh": 35.2,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 40
+      },
+      "accel": null,
+      "powerKw": 64,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 28520000,
+        "currency": "KRW",
+        "market": "South Korea"
+      },
+      "source": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/price/price_ray-ev.pdf",
+      "asOf": "2026-12",
+      "note": "Sold only in South Korea."
+    }
+  ]
+}

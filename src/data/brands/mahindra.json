@@ -1,0 +1,146 @@
+{
+  "name": "Mahindra",
+  "region": "India",
+  "country": "India",
+  "founded": 1945,
+  "parent": "Mahindra Group",
+  "soldIn": [
+    "India"
+  ],
+  "summary": "Mahindra builds the BE 6, XEV 9e and seven-seat XEV 9S on a dedicated electric platform called INGLO, and sells the XUV 3XO EV as an electric version of a petrol model.",
+  "site": "https://www.mahindraelectricsuv.com",
+  "models": [
+    {
+      "name": "XUV 3XO EV",
+      "trim": "AX5",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 351,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 39.4,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 0,
+        "to": 80,
+        "minutes": 50
+      },
+      "accel": {
+        "seconds": 8.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 110,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 1389000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.autocarindia.com/auto-features-amp/which-mahindra-xuv-3xo-ev-variant-should-you-buy-440062",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "BE 6 SPORTEQ",
+      "trim": "THREE+ 79 kWh",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 708,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 79.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 20
+      },
+      "accel": {
+        "seconds": 6.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 2495000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.mahindraelectricsuv.com/esuv/be6sporteq.html",
+      "asOf": "2026-12",
+      "note": "Price excludes the wall charger."
+    },
+    {
+      "name": "XEV 9e STILUXE",
+      "trim": "ONE 79 kWh",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 676,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 79.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 2385000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.autocarindia.com/cars/mahindra/xev-9e-stiluxe/range",
+      "asOf": "2026-12",
+      "note": "Orders are open, with first deliveries due in January 2027."
+    },
+    {
+      "name": "XEV 9S",
+      "trim": "PACK ONE ABOVE 79 kWh",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 679,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 79.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 20
+      },
+      "accel": null,
+      "powerKw": 210,
+      "drive": "RWD",
+      "seats": 7,
+      "price": {
+        "amount": 2340000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.mahindraelectricsuv.com/esuv/xev-9s.html",
+      "asOf": "2026-12"
+    }
+  ]
+}

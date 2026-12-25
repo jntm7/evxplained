@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import LabIcon from '../components/LabIcon.astro';
+import Battery from '../components/labs/Battery.astro';
+import Charging from '../components/labs/Charging.astro';
+import Motor from '../components/labs/Motor.astro';
+import Regen from '../components/labs/Regen.astro';
+import Range from '../components/labs/Range.astro';
+import Efficiency from '../components/labs/Efficiency.astro';
+import { LABS } from '../lib/labs';
+---
+<Base title="Learn how electric cars work | EVxplained" description="Change the battery, plug in, press the pedal and brake. Six hands-on labs show what each part of an electric car does.">
+  <div class="layout">
+    <header>
+      <h1>Learn</h1>
+      <p class="lead">Six labs, one for each part of the story. Move the controls and watch what changes. The numbers come from published tests, simplified where noted.</p>
+      <ul class="key" aria-label="What the colours mean">
+        <li><svg viewBox="0 0 48 12" width="48" height="12" aria-hidden="true"><path d="M2 6H46" stroke="var(--hv)" stroke-width="6" stroke-linecap="round" /></svg>Energy from the grid or battery</li>
+        <li><svg viewBox="0 0 48 12" width="48" height="12" aria-hidden="true"><path d="M3 6H46" stroke="var(--regen)" stroke-width="6" stroke-dasharray="9 6" /></svg>Energy coming back</li>
+        <li><svg viewBox="0 0 48 12" width="48" height="12" aria-hidden="true"><path d="M2 12L10 0M12 12L20 0M22 12L30 0M32 12L40 0" stroke="var(--loss)" stroke-width="4" /></svg>Lost as heat</li>
+      </ul>
+    </header>
+    <nav class="path" aria-label="Labs">
+      <ol>
+        {LABS.map((l) => <li><a href={`#${l.id}`}><span class="node"><LabIcon id={l.id} /></span>{l.name}</a></li>)}
+      </ol>
+    </nav>
+    <div class="content">
+      <Battery />
+      <Charging />
+      <Motor />
+      <Regen />
+      <Range />
+      <Efficiency />
+      <div class="next">
+        <h2>Now see it in real cars</h2>
+        <p>Battery size, charging speed and range all mean something once you have tried the labs.</p>
+        <a class="btn" href="/cars/">Explore electric cars</a>
+      </div>
+    </div>
+  </div>
+</Base>
+<style>
+  .layout { width: min(100% - 2 * var(--gutter), 92rem); margin-inline: auto; }
+  .content { min-width: 0; }
+  header { padding-top: var(--s-7); }
+  h1 { margin-bottom: var(--s-4); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); list-style: none; margin: var(--s-5) 0 0; padding: 0; }
+  .key li { display: flex; align-items: center; gap: var(--s-3); }
+  .key path { fill: none; }
+  .next { padding-block: var(--s-6); border-top: 1px solid var(--line); }
+  .next h2 { margin-bottom: var(--s-3); }
+  .next .btn { margin-top: var(--s-3); }
+
+  .path ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: 0 var(--s-4); list-style: none; margin: var(--s-5) 0 0; padding: 0; }
+  .path a { display: flex; align-items: center; gap: var(--s-3); min-height: 3rem; color: var(--ink); font-weight: 600; text-decoration: none; line-height: 1.2; }
+  .path a:hover { text-decoration: underline; }
+  .node { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border: 3px solid var(--line-strong); border-radius: 50%; background: var(--raised); }
+  .path a[aria-current] .node { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  /* Wide screens: the labs hang off one line, because they follow one path. */
+  @media (min-width: 80rem) {
+    .layout { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: var(--s-6); }
+    header { grid-area: 1 / 2; }
+    .content { grid-area: 2 / 2; }
+    /* Spans both rows so the list can stay beside every lab while it sticks. */
+    .path { grid-area: 1 / 1 / span 2; position: sticky; top: var(--bar); align-self: start; padding-top: var(--s-7); }
+    .path ol { display: block; margin: 0; }
+    .path li { position: relative; padding-block: 0.4rem; }
+    .path li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 50%; height: 100%; width: 3px; background: var(--line-strong); }
+  }
+</style>
+<script>
+  // Marks the lab that crosses the middle of the screen.
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.path a')].map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const link = links.get(e.target.id);
+        if (e.isIntersecting) link?.setAttribute('aria-current', 'location');
+        else link?.removeAttribute('aria-current');
+      }
+    },
+    { rootMargin: '-50% 0px -49% 0px' },
+  );
+  links.forEach((_, id) => { const lab = document.getElementById(id); if (lab) io.observe(lab); });
+</script>

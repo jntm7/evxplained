@@ -1,0 +1,169 @@
+{
+  "name": "GAC Aion",
+  "region": "China",
+  "country": "China",
+  "founded": 2017,
+  "parent": "GAC Group",
+  "soldIn": [
+    "China",
+    "Asia-Pacific",
+    "Europe",
+    "UK",
+    "Latin America"
+  ],
+  "summary": "GAC Aion is the electric car brand of the state-owned GAC Group and sells mostly lower-priced hatchbacks, sedans and family SUVs.",
+  "site": "https://www.aion.com.cn",
+  "models": [
+    {
+      "name": "Ray 7",
+      "trim": "702 km entry trim",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 702,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 62.98,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 30,
+        "to": 80,
+        "minutes": 21
+      },
+      "accel": {
+        "seconds": 6.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 180,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 133800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/11/12/gac-aion-launches-ray-7",
+      "asOf": "2026-12",
+      "note": "The optional performance package lowers the CLTC range to 600 km."
+    },
+    {
+      "name": "Aion V",
+      "trim": "650 Intelligent Luxury Edition (2026)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 650,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 75.26,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 7.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 165,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 128800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://price.pcauto.com.cn/m136254/config.html",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Aion N60",
+      "trim": "610 Ultra",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 610,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 69.75,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 165,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 129800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://carnewschina.com/2026/04/28/gac-aion-n60-minivan-alike-ev-launched-in-china-at-16090-usd-with-lidar/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Aion i60",
+      "trim": "700 Long Range (2027)",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 700,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 77.65,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 165,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 129800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://tech.ifeng.com/c/8wqKxOQqV6M",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Aion UT",
+      "trim": "530 CATL Edition",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 530,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 56.6,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 100,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 86800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://finance.eastmoney.com/a/202608223850184927.html",
+      "asOf": "2026-12"
+    }
+  ]
+}

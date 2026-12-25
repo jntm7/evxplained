@@ -1,0 +1,43 @@
+---
+// Solid up to the estimated everyday range, hatched on to the maker's official figure.
+// Ink only: range is not flowing current.
+import Pic from '../Pic.astro';
+import Distance from '../Distance.astro';
+import type { Model } from '../../data/schema';
+import { CYCLE_NAME, everydayKm } from '../../lib/cars';
+import { axisPct } from './format';
+
+interface Props { range: Model['range']; erev?: boolean; large?: boolean; market?: { pic: string; name: string } | null }
+const { range, erev = false, large = false, market = null } = Astro.props;
+const everyday = everydayKm(range);
+---
+<div class:list={['range', { large }]}>
+  <span class="bar" aria-hidden="true">
+    <span class="official" style={`width:${axisPct(range.km)}`}></span>
+    <span class="everyday" style={`width:${axisPct(everyday)}`}></span>
+  </span>
+  <p>
+    <span class="est">{market && <Fragment><Pic id={market.pic} /><span class="sr-only">{market.name}: </span></Fragment>}<strong>about <Distance km={everyday} /></strong> everyday</span>
+    <span class="muted">{CYCLE_NAME[range.cycle]} test{erev && ', electric only'}: <Distance km={range.km} /></span>
+  </p>
+</div>
+<style>
+  .range { display: grid; gap: var(--s-1); align-content: start; min-width: 0; }
+  .bar { position: relative; display: block; height: 0.625rem; background: var(--ground); border-radius: 3px; }
+  .bar span { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+  .official { border: 1.5px solid var(--accent); background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, transparent 1.5px 5px); }
+  .everyday { background: var(--accent); }
+  p { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--s-4); max-width: none; margin: 0; font-size: var(--t-sm); line-height: 1.4; }
+  strong { font-weight: 600; }
+  .est :global(.pic) { display: inline-block; width: 1.25rem; height: 1rem; margin-right: 0.4rem; vertical-align: -0.15em; }
+  .est :global(.pic.map) { width: 1.75rem; height: 1.75rem; vertical-align: -0.5em; }
+  .large { gap: var(--s-2); }
+  .large .bar { height: 1.25rem; }
+  .large p { font-size: var(--t-md); justify-content: flex-start; }
+  @media (forced-colors: active) {
+    .bar, .bar span { forced-color-adjust: none; }
+    .bar { background: Canvas; }
+    .official { border-color: CanvasText; background: repeating-linear-gradient(135deg, CanvasText 0 1.5px, Canvas 1.5px 5px); }
+    .everyday { background: CanvasText; }
+  }
+</style>

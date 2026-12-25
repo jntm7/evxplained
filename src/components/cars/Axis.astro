@@ -1,0 +1,23 @@
+---
+// Labels for the shared 0 to 1000 km scale of the brand strips. Miles readers get round miles.
+import { axisPct } from './format';
+
+const km = [0, 250, 500, 750, 1000].map((v) => ({ text: v.toLocaleString('en'), left: axisPct(v) }));
+const mi = [0, 200, 400, 600].map((v) => ({ text: String(v), left: axisPct(v / 0.621371) }));
+---
+<div class="axis small muted num" aria-hidden="true">
+  <span class="title">Everyday range in <span class="u-km">km</span><span class="u-mi">miles</span></span>
+  <span class="scale u-km">{km.map((t) => <span style={`left:${t.left}`}>{t.text}</span>)}</span>
+  <span class="scale u-mi">{mi.map((t) => <span style={`left:${t.left}`}>{t.text}</span>)}</span>
+</div>
+<style>
+  .axis { display: grid; gap: var(--s-1) var(--s-5); padding: var(--s-2); border-bottom: 1px solid var(--line-strong); }
+  .scale { position: relative; height: 1.6em; }
+  :global(:root[data-units='mi']) .scale.u-mi { display: block; }
+  :global(:root:not([data-units='mi'])) .scale.u-km { display: block; }
+  .scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .scale span:first-child { transform: none; }
+  .scale span:last-child { transform: translateX(-75%); }
+  .u-km span:last-child { transform: translateX(-100%); }
+  @media (min-width: 48rem) { .axis { grid-template-columns: calc(14.5rem + var(--s-4)) minmax(0, 1fr) calc(9.75rem + var(--s-4)); column-gap: var(--s-4); } }
+</style>

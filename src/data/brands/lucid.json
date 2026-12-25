@@ -1,0 +1,79 @@
+{
+  "name": "Lucid",
+  "region": "North America",
+  "country": "United States",
+  "founded": 2007,
+  "parent": null,
+  "soldIn": [
+    "North America",
+    "Europe",
+    "Middle East"
+  ],
+  "summary": "Lucid builds luxury electric cars, the Air sedan and Gravity SUV, known for very long rated range.",
+  "site": "https://lucidmotors.com",
+  "models": [
+    {
+      "name": "Air",
+      "trim": "Grand Touring",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 824,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 117,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 300,
+      "dcTime": null,
+      "accel": {
+        "seconds": 3.0,
+        "to": "60 mph"
+      },
+      "powerKw": 611,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 114900,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://evchargingstations.com/chargingnews/2027-lucid-air-range-price/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Gravity",
+      "trim": "Grand Touring",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 724,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 123,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": 400,
+      "dcTime": null,
+      "accel": {
+        "seconds": 3.4,
+        "to": "60 mph"
+      },
+      "powerKw": 617,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 98900,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://www.energystar.gov/products/ev_chargers/electric-vehicles-and-hybrids/details/50652",
+      "asOf": "2026-12",
+      "note": "450 miles is for two rows on 20-inch front and 21-inch rear wheels. A third row costs extra."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "name": "NIO",
+  "region": "China",
+  "country": "China",
+  "founded": 2014,
+  "parent": null,
+  "soldIn": [
+    "China",
+    "Europe",
+    "Middle East"
+  ],
+  "summary": "NIO designs its cars so that a station can swap the empty battery for a charged one in about three minutes, and buyers in China can rent the battery.",
+  "site": "https://www.nio.com/",
+  "models": [
+    {
+      "name": "ES8",
+      "trim": "Five-seat Executive Luxury",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 655,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 102,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 3.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 520,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 382800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/07/09/nio-launches-5-seat-es8/",
+      "asOf": "2026-12",
+      "note": "Price includes the battery; renting it lowers the price. The three-row ES8 is rated at 635 km."
+    },
+    {
+      "name": "ES9",
+      "trim": "Executive Luxury",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 620,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 102,
+        "basis": "unstated",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 4.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 520,
+      "drive": "AWD",
+      "seats": 6,
+      "price": {
+        "amount": 498000,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/tag/nio-es9/",
+      "asOf": "2026-12",
+      "note": "Price includes the battery. Nio also sells the car without it and rents the battery monthly."
+    },
+    {
+      "name": "ET5 Touring",
+      "trim": "Long Range (2027)",
+      "body": "Wagon",
+      "powertrain": "bev",
+      "range": {
+        "km": 805,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 102,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 300,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 278800,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/2026/12/19/nio-launches-all-new-et5t/",
+      "asOf": "2026-12",
+      "note": "New generation. Pre-orders are open and deliveries start in April 2027. Price includes the battery."
+    },
+    {
+      "name": "ET9",
+      "trim": "Standard",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 650,
+        "cycle": "CLTC"
+      },
+      "battery": {
+        "kwh": 102,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": null,
+      "accel": {
+        "seconds": 4.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 520,
+      "drive": "AWD",
+      "seats": 4,
+      "price": {
+        "amount": 768000,
+        "currency": "CNY",
+        "market": "China"
+      },
+      "source": "https://cnevpost.com/tag/nio-et9/",
+      "asOf": "2026-12",
+      "note": "Price includes the battery. Nio also sells the car without it and rents the battery monthly."
+    }
+  ]
+}

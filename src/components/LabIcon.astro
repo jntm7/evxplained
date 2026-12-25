@@ -1,0 +1,12 @@
+---
+import Battery from '@lucide/astro/icons/battery-charging';
+import Plug from '@lucide/astro/icons/plug-zap';
+import Motor from '@lucide/astro/icons/cog';
+import Regen from '@lucide/astro/icons/refresh-ccw';
+import Range from '@lucide/astro/icons/route';
+import Efficiency from '@lucide/astro/icons/chart-pie';
+import type { LABS } from '../lib/labs';
+const { id } = Astro.props as { id: (typeof LABS)[number]['id'] };
+const Icon = { battery: Battery, charging: Plug, motor: Motor, regen: Regen, range: Range, efficiency: Efficiency }[id];
+---
+<Icon class="icon" aria-hidden="true" />

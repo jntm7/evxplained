@@ -1,0 +1,273 @@
+---
+import Term from '../Term.astro';
+import Gauge from '@lucide/astro/icons/gauge';
+import Thermometer from '@lucide/astro/icons/thermometer';
+import Pic from '../Pic.astro';
+import Lab from '../Lab.astro';
+import Slider from '../Slider.astro';
+import Segmented from '../Segmented.astro';
+import Distance from '../Distance.astro';
+import { consumption, distance, speed } from '../../lib/units';
+import { EVERYDAY_FACTOR } from '../../lib/cars';
+import { BAR_MAX, CARS, MILD, PARTS, RULER_KM, amountText, change, mildCase, shareText, simulate, temperature, type Trip } from '../../lib/sim/range';
+
+const trip: Trip = { kmh: 90, celsius: 20, heater: 'pump', car: 'sedan' };
+const now = simulate(trip);
+const mild = mildCase(trip);
+const at = (km: number) => Math.min(km / RULER_KM, 1) * 100;
+
+let offset = 0;
+const parts = PARTS.map((p) => {
+  const value = now.parts[p.key];
+  const x = offset;
+  offset += value;
+  return { ...p, value, x: (x / BAR_MAX) * 100, w: (value / BAR_MAX) * 100, share: shareText(value, now.total) };
+});
+
+const kmTicks = [0, 100, 200, 300, 400, 500, 600, 700];
+const miTicks = [0, 100, 200, 300, 400];
+const MI = 1.609344;
+
+const RATED_KM = 500;
+const cycles = [
+  { name: 'EPA', where: 'United States', why: 'City and highway driving cycles, then scaled down to allow for speed, weather and air conditioning.', factor: EVERYDAY_FACTOR.EPA },
+  { name: 'WLTP', where: 'Europe and many other markets', why: 'One mixed cycle on a test stand in mild conditions, with gentler demands than everyday motorway driving.', factor: EVERYDAY_FACTOR.WLTP },
+  { name: 'CLTC', where: 'China', why: 'Modelled on Chinese city traffic, so it has low average speeds and many stops. That flatters an electric car.', factor: EVERYDAY_FACTOR.CLTC },
+];
+---
+<Lab id="range" step={5} title="Speed and weather decide how far you go"
+  lead="The same battery can take you much further or much less far. Change the speed, the temperature and the car, and watch where the energy goes.">
+  <div slot="stage" class="rg">
+    <div class="rg-road" id="range-road" role="img" aria-label={`Road from 0 to ${RULER_KM} km. The car can reach ${Math.round(now.km)} km. In mild weather at 90 km/h it would reach ${Math.round(mild.km)} km.`}>
+      <div class="rg-lane">
+        <div class="rg-mover" id="range-ghost" style={`--p:${at(mild.km)}%`}><Pic id="body-sedan" class="rg-car rg-ghost" /></div>
+        <div class="rg-mover" id="range-car" style={`--p:${at(now.km)}%`}><Pic id="body-sedan" class="rg-car" /></div>
+      </div>
+      <div class="rg-ticks u-km">
+        {kmTicks.map((t) => <span style={`left:${(t / RULER_KM) * 100}%`} class:list={{ minor: ![0, 200, 400, RULER_KM].includes(t), mid: t === 200 || t === 400 }}>{t}</span>)}
+      </div>
+      <div class="rg-ticks u-mi">
+        {miTicks.map((t) => <span style={`left:${((t * MI) / RULER_KM) * 100}%`} class:list={{ minor: t % 200 !== 0, mid: t === 200 }}>{t}</span>)}
+      </div>
+    </div>
+    <p class="rg-key small">
+      <span><Pic id="body-sedan" class="rg-icon" />Your settings, <strong class="num"><span class="u-km" id="range-key-km">{distance(now.km, 'km')}</span><span class="u-mi" id="range-key-mi">{distance(now.km, 'mi')}</span></strong></span>
+      <span><Pic id="body-sedan" class="rg-icon rg-ghost" />Mild weather at <span class="u-km">{speed(MILD.kmh, 'km')}</span><span class="u-mi">{speed(MILD.kmh, 'mi')}</span></span>
+    </p>
+    <p class="small muted" id="range-over" hidden={now.km <= RULER_KM}>The car would go past the end of this road.</p>
+
+    <h3 class="rg-sub">Where the energy goes, per 100 <span class="u-km">km</span><span class="u-mi">miles</span></h3>
+    <div class="rg-bar" aria-hidden="true">
+      {parts.map((p) => <span class={`rg-fill ${p.key}`} data-range-seg={p.key} style={`left:${p.x}%;width:${p.w}%`}></span>)}
+    </div>
+    <ul class="rg-parts">
+      {parts.map((p) => (
+        <li>
+          <div class="rg-row">
+            <span class={`rg-swatch ${p.key}`} aria-hidden="true"></span>
+            <span class="rg-name" data-range-name={p.key}>{p.label}</span>
+            <span class="num rg-val"><strong><span class="u-km" data-range-km={p.key}>{amountText(p.value)}</span><span class="u-mi" data-range-mi={p.key}>{amountText(p.value * MI)}</span></strong> kWh, <span data-range-share={p.key}>{p.share}</span>%</span>
+          </div>
+          <div class="rg-track" aria-hidden="true"><span class={`rg-fill ${p.key}`} data-range-slice={p.key} style={`left:${p.x}%;width:${p.w}%`}></span></div>
+        </li>
+      ))}
+    </ul>
+    <p class="rg-scale small muted num" aria-hidden="true"><span>0</span><span><span class="u-km">{BAR_MAX} kWh per 100 km</span><span class="u-mi">{Math.round(BAR_MAX * MI)} kWh per 100 miles</span></span></p>
+  </div>
+
+  <div slot="controls" class="rg-controls">
+    <div class="rg-slider">
+      <Gauge class="icon" aria-hidden="true" />
+      <Slider id="range-speed" label="Speed" min={30} max={140} step={5} value={trip.kmh} text={speed(trip.kmh, 'km')} />
+    </div>
+    <div class="rg-slider">
+      <Thermometer class="icon" aria-hidden="true" />
+      <Slider id="range-temp" label="Outside temperature" min={-20} max={40} value={trip.celsius} text={temperature(trip.celsius, 'km')} />
+    </div>
+    <Segmented name="range-heater" legend="Cabin heating" value={trip.heater}
+      options={[{ value: 'pump', label: 'Heat pump' }, { value: 'resistive', label: 'Resistive heater' }]} />
+    <div>
+      <Segmented name="range-car" legend="Car" value={trip.car}
+        options={Object.entries(CARS).map(([value, c]) => ({ value, label: c.name }))} />
+      <ul class="rg-specs small muted">
+        {Object.entries(CARS).map(([key, c]) => (
+          <li data-range-spec={key} data-on={key === trip.car ? '' : undefined}>
+            {c.name}: {c.batteryKwh} kWh battery, drag area {c.cda} m², {c.massKg.toLocaleString('en')} kg
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <dl slot="readouts" class="readouts">
+    <div><dt>Range</dt><dd><span class="u-km" id="range-km">{Math.round(now.km)} km</span><span class="u-mi" id="range-mi">{Math.round(now.km / MI)} mi</span></dd></div>
+    <div><dt>Energy use</dt><dd>
+      {(['km', 'mi'] as const).map((u) => {
+        const [figure, ...unit] = consumption(now.total, u).split(' ');
+        return <span class={`u-${u}`}><span id={`range-use-${u}`}>{figure}</span> <span class="rg-unit">{unit.join(' ')}</span></span>;
+      })}
+    </dd></div>
+    <div><dt>Against a mild day at <span class="u-km rg-nowrap">{speed(MILD.kmh, 'km')}</span><span class="u-mi rg-nowrap">{speed(MILD.kmh, 'mi')}</span></dt><dd id="range-change">{change(now.km, mild.km)}</dd></div>
+  </dl>
+
+  <div class="rg-note">
+  <h3>Three things to try</h3>
+  <p><strong>Speed up.</strong> <Term to="Drag_(physics)">Air resistance</Term> grows with the square of your speed. Double the speed and the air pushes back four times as hard. At motorway speed it is the largest cost.</p>
+  <p><strong>Turn it cold, then slow down.</strong> A heater draws power for every minute you drive. A slow trip takes more minutes, so heating takes a bigger share of the battery.</p>
+  <p><strong>Swap the heater.</strong> A resistive heater works like a toaster. A <Term to="Heat_pump">heat pump</Term> moves warmth from outside into the cabin, so it uses less electricity. It helps most on chilly days around freezing and less in deep cold.</p>
+  <p class="small muted">
+    This is a simplified model with typical car figures: steady speed, a flat road, no wind and no rain. We checked it against a{' '}
+    <a href="https://insideevs.com/news/519345/bjorn-tesla-model3-lr-range/" target="_blank" rel="noopener">measured Tesla Model 3 road test</a> and{' '}
+    winter data from <a href="https://www.geotab.com/blog/ev-heat-pump-range-efficiency/" target="_blank" rel="noopener">Geotab</a> and <a href="https://www.recurrentauto.com/research/winter-ev-range-loss" target="_blank" rel="noopener">Recurrent</a>. Expect real trips to differ.
+  </p>
+
+  </div>
+
+  <div class="rg-note">
+  <h3>EPA, WLTP and CLTC: why one car has three ranges</h3>
+  <p>A <Term to="Driving_cycle">test cycle</Term> is a fixed driving routine used to measure range. Each region uses its own, so compare cars only on the same one.</p>
+  <table class="rg-table">
+    <thead><tr><th scope="col">Test</th><th scope="col">Where and why it differs</th><th scope="col">Same car, roughly</th></tr></thead>
+    <tbody>
+      {cycles.map((c) => (
+        <tr>
+          <th scope="row">{c.name}</th>
+          <td><strong>{c.where}.</strong> {c.why}</td>
+          <td class="num"><Distance km={Math.round(RATED_KM / c.factor / 5) * 5} /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="small muted">
+    The distances show one car under each test. They are an example using a rough rule of thumb, not an official figure. The gap differs from car to car. A real pair:{' '}
+    the <a href="https://en.wikipedia.org/wiki/BYD_Seal" target="_blank" rel="noopener">BYD Seal</a> with an 82.5 kWh battery and rear-wheel drive is rated{' '}
+    <Distance km={700} /> on CLTC and <Distance km={570} /> on WLTP.
+  </p>
+  </div>
+</Lab>
+
+<style>
+  .rg { min-width: 0; container-type: inline-size; }
+  h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
+  h3 + p, .rg-table { margin-top: 0; }
+  .rg-note + .rg-note { margin-top: var(--s-5); }
+  /* The movers are as wide as the road, so they would otherwise widen the page. */
+  .rg-road { position: relative; padding-inline: 1.5rem; overflow: hidden; }
+  .rg-lane { position: relative; height: 6rem; border-bottom: 0.75rem solid var(--line-strong); }
+  .rg-lane::after { content: ''; position: absolute; inset-inline: 0; bottom: -0.45rem; border-bottom: 2px dashed var(--raised); }
+  .rg-mover { position: absolute; inset: 0; transform: translateX(var(--p)); pointer-events: none; z-index: 1; }
+  .rg-mover :global(.rg-car) { position: absolute; left: 0; bottom: 0.3rem; width: 3.75rem; height: 1.4rem; margin-left: -1.875rem; color: var(--accent); --wheel-gap: var(--surface); }
+  :global(.pic.rg-icon) { display: inline-block; width: 2rem; height: 0.75rem; margin-right: 0.4rem; color: var(--accent); --wheel-gap: var(--surface); }
+  /* The mild-day car is a dashed outline in the lane above yours. */
+  .rg-mover :global(.rg-ghost) { bottom: 3rem; }
+  :global(.pic.pic.rg-ghost) { color: var(--ink-2); opacity: 0.45; }
+  .rg-ticks { position: relative; height: 1.6rem; font-size: var(--t-sm); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .rg-ticks.u-km { display: block; }
+  :global(:root[data-units='mi']) .rg-ticks.u-km { display: none; }
+  :global(:root[data-units='mi']) .rg-ticks.u-mi { display: block; }
+  .rg-ticks span { position: absolute; transform: translateX(-50%); }
+  @container (max-width: 26rem) { .rg-ticks .minor { display: none; } }
+  @container (max-width: 9rem) { .rg-ticks .mid { display: none; } }
+  .rg-key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: var(--s-2) 0 0; }
+  .rg-key > span { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.35em; }
+  .rg-sub { font-size: var(--t-lg); margin: var(--s-6) 0 var(--s-3); }
+
+  .rg-bar, .rg-track { position: relative; }
+  .rg-bar { height: 2.5rem; border: 1.5px solid var(--line-strong); border-radius: 0.375rem; overflow: hidden; }
+  .rg-track { height: 0.75rem; margin-top: 0.15rem; background: var(--surface); }
+  .rg-fill { position: absolute; top: 0; bottom: 0; min-width: 2px; }
+  .rg-bar .rg-fill + .rg-fill { box-shadow: inset 2px 0 var(--raised); }
+  .rg-fill, .rg-swatch { forced-color-adjust: none; }
+  .air { background: var(--ink); }
+  .rolling { background: repeating-linear-gradient(90deg, var(--ink) 0 3px, var(--raised) 3px 6px); }
+  .climate { background: radial-gradient(circle, var(--ink) 1.6px, transparent 2px) 0 0 / 7px 7px var(--raised); }
+  .drivetrain { background: repeating-linear-gradient(45deg, var(--loss) 0 4px, var(--ink-2) 4px 6px); }
+  .rg-parts { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+  .rg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-2); line-height: 1.4; }
+  .rg-swatch { width: 1.1rem; height: 1.1rem; flex: none; border: 1.5px solid var(--line-strong); border-radius: 3px; }
+  .rg-val { margin-left: auto; }
+  .rg-scale { display: flex; justify-content: space-between; gap: var(--s-4); text-align: right; margin: var(--s-2) 0 0; max-width: none; }
+
+  .rg-controls { display: grid; gap: var(--s-5); }
+  .rg-slider { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); align-items: start; }
+  .rg-slider > :global(.icon) { margin-top: 0.2rem; }
+  /* "20 °C (68 °F)" does not fit beside its label at large text sizes. */
+  .rg-slider :global(.slider-head) { flex-wrap: wrap; row-gap: 0; }
+  .rg-slider :global(output) { margin-left: auto; }
+  .rg-specs { list-style: none; margin: var(--s-2) 0 0; padding: 0; line-height: 1.45; }
+  .rg-specs li { padding-block: 0.15rem; }
+  .rg-specs li[data-on] { color: var(--ink); font-weight: 500; }
+  .rg-nowrap { white-space: nowrap; }
+  .rg-unit { font-size: var(--t-sm); white-space: nowrap; }
+  .rg-table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); line-height: 1.45; margin-block: var(--s-3); }
+  .rg-table th, .rg-table td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-2) var(--s-2) 0; border-bottom: 1px solid var(--line); }
+  .rg-table td:last-child { white-space: nowrap; text-align: right; padding-right: 0; }
+  .rg-table thead th:last-child { text-align: right; }
+  @media (max-width: 30rem) {
+    .rg-table thead { display: none; }
+    .rg-table tr { display: grid; grid-template-columns: 1fr auto; padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
+    .rg-table th, .rg-table td { border: 0; padding: 0; }
+    .rg-table td:not(:last-child) { grid-column: 1 / -1; grid-row: 2; }
+    .rg-table td:last-child { grid-column: 2; grid-row: 1; }
+    .rg-table td:last-child::before { content: 'about '; color: var(--ink-2); }
+  }
+  :global(html[data-motion='full']) .rg-mover { transition: transform 0.35s var(--ease); }
+</style>
+
+<script>
+  import { $, announcer, bindSegmented, bindSlider } from '../../lib/controls';
+  import { prefs } from '../../lib/prefs';
+  import { play } from '../../lib/sfx';
+  import { consumption, distance, speed, toUnit } from '../../lib/units';
+  import { BAR_MAX, CARS, MILD, PARTS, RULER_KM, amountText, change, mildCase, shareText, simulate, temperature, type CarKey, type Heater, type Trip } from '../../lib/sim/range';
+
+  const trip: Trip = { kmh: 90, celsius: 20, heater: 'pump', car: 'sedan' };
+  const all = (attr: string, key: string) => document.querySelector<HTMLElement>(`[data-range-${attr}="${key}"]`)!;
+  const parts = PARTS.map((p) => ({ ...p, seg: all('seg', p.key), slice: all('slice', p.key), name: all('name', p.key), km: all('km', p.key), mi: all('mi', p.key), share: all('share', p.key) }));
+  const specs = Object.keys(CARS).map((k) => ({ k, el: all('spec', k) }));
+  const [road, carEl, ghost, over, diff] = ['road', 'car', 'ghost', 'over', 'change'].map((n) => $(`range-${n}`));
+  const distances = (['km', 'mi'] as const).map((u) => ({ u, els: [$(`range-${u}`), $(`range-key-${u}`)], use: $(`range-use-${u}`) }));
+  const say = announcer($('range-status'));
+  let ready = false;
+
+  function render(speak: boolean) {
+    const now = simulate(trip);
+    const mild = mildCase(trip);
+    const units = prefs.get().units;
+    const at = (v: number) => `${Math.min(v / RULER_KM, 1) * 100}%`;
+    carEl.style.setProperty('--p', at(now.km));
+    ghost.style.setProperty('--p', at(mild.km));
+    over.hidden = now.km <= RULER_KM;
+    let x = 0;
+    for (const p of parts) {
+      const value = now.parts[p.key];
+      for (const el of [p.seg, p.slice]) {
+        el.style.left = `${(x / BAR_MAX) * 100}%`;
+        el.style.width = `${(value / BAR_MAX) * 100}%`;
+        el.hidden = value < 0.05;
+      }
+      x += value;
+      p.name.textContent = p.key === 'climate' ? (trip.celsius > 21 ? 'Cooling' : 'Heating') : p.label;
+      p.km.textContent = amountText(value);
+      p.mi.textContent = amountText(value / toUnit(1, 'mi'));
+      p.share.textContent = shareText(value, now.total);
+    }
+    for (const s of specs) s.el.toggleAttribute('data-on', s.k === trip.car);
+    for (const { u, els, use } of distances) {
+      for (const el of els) el.textContent = distance(now.km, u);
+      use.textContent = consumption(now.total, u).split(' ')[0];
+    }
+    const delta = change(now.km, mild.km);
+    diff.textContent = delta;
+    road.setAttribute('aria-label', `Road from 0 to ${distance(RULER_KM, units)}. The car can reach ${distance(now.km, units)}. In mild weather at ${speed(MILD.kmh, units)} it would reach ${distance(mild.km, units)}.`);
+    if (speak && ready) say(`Range ${distance(now.km, units)}, ${delta.toLowerCase()} compared with a mild day. Energy use ${consumption(now.total, units)}.`);
+  }
+
+  const speedCtl = bindSlider('range-speed', (v) => { trip.kmh = v; render(true); return speed(v, prefs.get().units); });
+  const tempCtl = bindSlider('range-temp', (v) => { trip.celsius = v; render(true); return temperature(v, prefs.get().units); });
+  for (const c of [speedCtl, tempCtl]) c.input.addEventListener('change', () => play('tick'));
+  bindSegmented<Heater>('range-heater', (v) => { trip.heater = v; render(true); });
+  bindSegmented<CarKey>('range-car', (v) => { trip.car = v; render(true); });
+  prefs.watch(() => { const was = ready; ready = false; speedCtl.refresh(); tempCtl.refresh(); ready = was; });
+  ready = true;
+</script>

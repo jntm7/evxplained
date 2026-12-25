@@ -1,0 +1,100 @@
+---
+import X from '@lucide/astro/icons/x';
+import RotateCcw from '@lucide/astro/icons/rotate-ccw';
+import SunMoon from '@lucide/astro/icons/sun-moon';
+import Monitor from '@lucide/astro/icons/monitor';
+import Sun from '@lucide/astro/icons/sun';
+import Moon from '@lucide/astro/icons/moon';
+import Contrast from '@lucide/astro/icons/contrast';
+import Wind from '@lucide/astro/icons/wind';
+import ALargeSmall from '@lucide/astro/icons/a-large-small';
+import Ruler from '@lucide/astro/icons/ruler';
+import Volume2 from '@lucide/astro/icons/volume-2';
+import VolumeX from '@lucide/astro/icons/volume-x';
+import LetterSpacing from '@lucide/astro/icons/move-horizontal';
+import Segmented from './Segmented.astro';
+type LucideIcon = typeof X;
+const groups = [
+  { name: 'theme', legend: 'Theme', icon: SunMoon, options: [['system', 'Auto', Monitor], ['light', 'Light', Sun], ['dark', 'Dark', Moon]] },
+  { name: 'contrast', legend: 'Contrast', icon: Contrast, options: [['system', 'Auto'], ['normal', 'Standard'], ['more', 'High']] },
+  { name: 'motion', legend: 'Motion', icon: Wind, options: [['system', 'Auto'], ['full', 'Full'], ['reduce', 'Reduced']] },
+  { name: 'text', legend: 'Text size', icon: ALargeSmall, options: [['100', 'Standard'], ['115', 'Large'], ['130', 'Larger'], ['150', 'Largest']] },
+  { name: 'spacing', legend: 'Spacing', icon: LetterSpacing, options: [['normal', 'Standard'], ['relaxed', 'Relaxed']] },
+  { name: 'units', legend: 'Distance', icon: Ruler, options: [['km', 'Kilometres'], ['mi', 'Miles']] },
+  { name: 'sound', legend: 'Sound', icon: Volume2, options: [['off', 'Off', VolumeX], ['on', 'On', Volume2]] },
+] satisfies { name: string; legend: string; icon: LucideIcon; options: [string, string, LucideIcon?][] }[];
+---
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="head">
+    <h2 id="settings-title">Settings</h2>
+    <form method="dialog"><button class="close" aria-label="Close settings"><X class="icon" aria-hidden="true" /></button></form>
+  </div>
+  <div class="body">
+    {groups.map((g) => (
+      <Segmented name={`pref-${g.name}`} legend={g.legend} icon={g.icon} value={g.options[0][0]} options={g.options.map(([value, label, icon]) => ({ value, label, icon }))} />
+    ))}
+    <div class="foot">
+      <p class="small muted">Saved on this device only.</p>
+      <button id="settings-reset" type="button"><RotateCcw class="icon" aria-hidden="true" />Reset</button>
+    </div>
+  </div>
+</dialog>
+<style>
+  /* A small panel under the header on wide screens, a sheet at the thumb on phones. */
+  dialog {
+    position: fixed; inset: calc(var(--bar) + 0.5rem) max(var(--gutter), (100vw - var(--page)) / 2) auto auto; width: min(25rem, 100% - 2 * var(--gutter)); max-width: none; max-height: calc(100dvh - var(--bar) - 1.5rem); margin: 0; padding: 0;
+    border: 1px solid var(--line-strong); border-radius: 0.875rem; background: var(--surface); color: var(--ink); box-shadow: 0 1rem 2.5rem rgb(5 18 24 / 0.28);
+    overflow: auto; overscroll-behavior: contain; scroll-padding-block: 4rem 1rem;
+  }
+  dialog::backdrop { background: rgb(5 18 24 / 0.35); }
+  .head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: var(--s-2) var(--s-3) var(--s-2) var(--s-4); background: var(--surface); border-bottom: 1px solid var(--line); }
+  h2 { font-size: var(--t-lg); }
+  .close { display: grid; place-items: center; width: var(--control); height: var(--control); border: 0; border-radius: var(--r-control); background: transparent; cursor: pointer; }
+  .close:hover { background: var(--raised); }
+  .body { display: grid; padding: var(--s-2) var(--s-4) var(--s-3); }
+  /* Name on the left, choices on the right. Drops to two lines when large text needs it. */
+  .body :global(.segmented) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-1) var(--s-3); padding-block: 0.4rem; }
+  .body :global(.segmented legend) { float: left; margin: 0; font-size: var(--t-sm); }
+  .body :global(.segmented legend .icon) { color: var(--ink-2); width: 1.125rem; height: 1.125rem; }
+  .body :global(.segmented label) { padding-inline: 0.6rem; }
+  /* Text size shows what it does. The word stays for screen readers. */
+  .body :global(input[name='pref-text'] ~ span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .body :global(label:has([name='pref-text']))::before { content: 'A'; font-weight: 600; }
+  .body :global(label:has([name='pref-text'])) { min-width: 2.4rem; }
+  .body :global(label:has([name='pref-text'])[data-value='115'])::before { font-size: 1.15em; }
+  .body :global(label:has([name='pref-text'])[data-value='130'])::before { font-size: 1.3em; }
+  .body :global(label:has([name='pref-text'])[data-value='150'])::before { font-size: 1.5em; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); margin-top: var(--s-2); padding-top: var(--s-2); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; }
+  .foot button { display: inline-flex; align-items: center; gap: 0.4rem; min-height: var(--control); padding: 0 0.6rem; border: 0; border-radius: var(--r-control); background: none; color: var(--link); font-size: var(--t-sm); font-weight: 500; cursor: pointer; }
+  .foot button:hover { background: var(--raised); }
+  .foot :global(.icon) { width: 1rem; height: 1rem; }
+  @media (max-width: 47.99rem) {
+    dialog { inset: auto 0 0; width: 100%; max-height: 88dvh; border-width: 1px 0 0; border-radius: 0.875rem 0.875rem 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  }
+  html[data-motion='full'] dialog[open] { animation: open 0.16s var(--ease); }
+  @keyframes open { from { transform: translateY(-0.5rem); opacity: 0; } }
+</style>
+<script>
+  import { prefs, type Prefs } from '../lib/prefs';
+  import { play } from '../lib/sfx';
+
+  const dialog = document.getElementById('settings') as HTMLDialogElement;
+  const inputs = dialog.querySelectorAll<HTMLInputElement>('input[type=radio]');
+
+  document.querySelectorAll('[data-open-settings]').forEach((b) => b.addEventListener('click', () => { dialog.showModal(); play('tap'); }));
+  // The dialog element itself is only hit when the click lands on the backdrop.
+  dialog.addEventListener('click', (e) => {
+    const r = dialog.getBoundingClientRect();
+    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (e.target === dialog && !inside) dialog.close();
+  });
+  inputs.forEach((i) =>
+    i.addEventListener('change', () => {
+      prefs.set({ [i.name.slice(5)]: i.value } as Partial<Prefs>);
+      play(i.name === 'pref-sound' ? 'on' : 'tap');
+    }),
+  );
+  document.getElementById('settings-reset')!.addEventListener('click', () => { play('off'); prefs.reset(); });
+  prefs.watch((p) => inputs.forEach((i) => { i.checked = p[i.name.slice(5) as keyof Prefs] === i.value; }));
+</script>

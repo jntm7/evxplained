@@ -1,0 +1,27 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  step?: number;
+  value: number;
+  /** Text shown before the script runs, e.g. "60 kWh". */
+  text: string;
+  /** Labels under the two ends of the track. */
+  ends?: [string, string];
+  /** Fill colour; use var(--hv) or var(--regen) only when the slider controls that current. */
+  fill?: string;
+}
+const { id, label, min, max, step = 1, value, text, ends, fill } = Astro.props;
+const pct = ((value - min) / (max - min)) * 100;
+---
+<div class="slider">
+  <div class="slider-head">
+    <label for={id}>{label}</label>
+    <output for={id} id={`${id}-out`} aria-hidden="true">{text}</output>
+  </div>
+  <input type="range" autocomplete="off" id={id} min={min} max={max} step={step} value={value} aria-valuetext={text}
+    style={`--fill:${pct}%${fill ? `;--fill-colour:${fill}` : ''}`} />
+  {ends && <div class="slider-ends" aria-hidden="true"><span>{ends[0]}</span><span>{ends[1]}</span></div>}
+</div>

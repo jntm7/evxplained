@@ -1,0 +1,12 @@
+---
+// Notes are written with the units their source used; this shows them in the visitor's units.
+import Distance from '../Distance.astro';
+const { text } = Astro.props as { text: string };
+const parts = text.split(/([\d,]+ (?:km(?!\/h)|miles?)\b)/).map((part) => {
+  const hit = part.match(/^([\d,]+) (km|miles?)$/);
+  if (!hit) return part;
+  const n = Number(hit[1].replaceAll(',', ''));
+  return hit[2] === 'km' ? n : n * 1.609344;
+});
+---
+{parts.map((p) => (typeof p === 'number' ? <Distance km={p} /> : p))}

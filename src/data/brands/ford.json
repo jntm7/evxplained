@@ -1,0 +1,46 @@
+{
+  "name": "Ford",
+  "region": "North America",
+  "country": "United States",
+  "founded": 1903,
+  "parent": null,
+  "soldIn": [
+    "North America",
+    "Europe",
+    "UK",
+    "Asia-Pacific"
+  ],
+  "summary": "Ford's battery-electric car in the US is the Mustang Mach-E, an SUV offered with rear-wheel or all-wheel drive.",
+  "site": "https://www.ford.com",
+  "models": [
+    {
+      "name": "Mustang Mach-E",
+      "trim": "Premium RWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 515,
+        "cycle": "EPA"
+      },
+      "battery": {
+        "kwh": 88,
+        "basis": "usable",
+        "chemistry": null
+      },
+      "dcPeakKw": 150,
+      "dcTime": null,
+      "accel": null,
+      "powerKw": 203,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 42995,
+        "currency": "USD",
+        "market": "US"
+      },
+      "source": "https://electrek.co/2026/10/22/2027-ford-mustang-mach-e-adds-range-starts-40000/",
+      "asOf": "2026-12",
+      "note": "Price excludes destination."
+    }
+  ]
+}

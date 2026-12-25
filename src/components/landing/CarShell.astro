@@ -1,0 +1,38 @@
+---
+// The painted body. The hero shows it closed; the take-apart section lifts it off, so both use this one drawing.
+import { CAR_BODY, CAR_GLASS, CAR_PILLAR, CAR_TRANSFORM } from '../../lib/car-shape';
+---
+<g class="shell" transform={CAR_TRANSFORM}>
+  <path class="paint" d={CAR_BODY} />
+  <path class="shade" d="M 76 371 C 80 374 84 378 92 381 C 98 383 110 386 128 388 L 144 396 L 147 390 L 141 376 C 118 376 96 373 76 371 Z M 297 392 L 706 394 L 706 372 L 296 370 Z M 857 381 L 865 384 C 875 385 895 383 915 379 L 924 369 L 936 366 L 936 351 C 918 364 892 369 862 368 Z" />
+  <path class="glass" d={CAR_GLASS} />
+  <path class="pillar" d={CAR_PILLAR} />
+  <path class="trim" d={CAR_GLASS} />
+  <path class="trim" d="M 737 177.6 L 731 219" />
+  <path class="seam" d="M 329 244.6 C 320 268 318 325 324 371 M 556 232.8 C 549 272 548 325 548 371 M 752 218.5 C 768 244 742 272 718 304 C 692 340 674 371 640 371" />
+  <path class="handle" d="M 497 258 L 522 256 L 535 251 M 696 250 L 719 248 L 734 243" />
+  <path class="stalk" d="M 345 245 L 390 242 L 389 247 L 366 249 L 363 258 L 355 253 Z" />
+  <path class="mirror" d="M 347 244 C 348 232 354 225 365 223 C 378 221 388 226 389 238 L 390 244 L 349 247 Z" />
+  <path class="spoiler" d="M 889 216 C 903 215 917 214 929 214 L 926 220 C 912 219 900 219 889 216 Z" />
+  <path class="lamp" d="M 82 300 C 95 288 116 277 137 275 L 162 274 C 150 280 141 289 127 293 C 112 297 96 298 82 300 Z" />
+  <path class="drl" d="M 90 296 C 106 294 124 293 137 288 L 156 276" />
+  <path class="tail" d="M 865 232 L 912 234 C 920 235 924 238 925 242 L 918 242 L 916 253 L 925 255 L 922 261 L 908 260 C 892 256 878 244 865 232 Z" />
+  <path class="brake" d="M 920 238 L 913 238 L 908 256 L 920 258" />
+  <path class="bar" d="M 880 239 L 902 241" />
+</g>
+<style>
+  .paint { fill: light-dark(#f7faf8, #0a0b0a); stroke: light-dark(#10291b, #dadbda); stroke-width: 2; stroke-linejoin: round; }
+  .shade, .camera, .stalk, .spoiler { fill: light-dark(#15181a, #151616); }
+  .glass { fill: light-dark(#202e2a, #0d0d0d); }
+  .pillar { fill: light-dark(#0b100e, #202020); }
+  .trim { fill: none; stroke: light-dark(#0b100e, #919392); stroke-width: 3; stroke-linejoin: round; }
+  .roofline { fill: none; stroke: light-dark(#b9cdc2, #5b5d5c); stroke-width: 1.5; stroke-linecap: round; }
+  .seam { fill: none; stroke: light-dark(#8aa395, #838584); stroke-width: 1.6; stroke-linecap: butt; }
+  .handle { fill: none; stroke: light-dark(#15181a, #7e807f); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+  .mirror { fill: light-dark(#f7faf8, #0a0b0a); stroke: light-dark(#10291b, #dadbda); stroke-width: 2; }
+  /* LED head and tail lamps: a dark lens with bright strips. */
+  .lamp, .tail { fill: #15181a; }
+  .drl, .brake, .bar { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .drl { stroke: #fff6cc; stroke-width: 3; filter: drop-shadow(0 0 4px #ffe66b); }
+  .brake, .bar { stroke: #ff5563; stroke-width: 3.5; filter: drop-shadow(0 0 4px #ff5563); }
+</style>

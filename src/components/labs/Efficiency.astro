@@ -1,0 +1,203 @@
+---
+import Term from '../Term.astro';
+import PlugZap from '@lucide/astro/icons/plug-zap';
+import Fuel from '@lucide/astro/icons/fuel';
+import Lab from '../Lab.astro';
+import Segmented from '../Segmented.astro';
+import { SOURCES, breakdown } from '../../lib/sim/efficiency';
+
+const now = breakdown('combined');
+const cars = [
+  { key: 'ev', name: 'Electric car', Icon: PlugZap, data: now.ev },
+  { key: 'petrol', name: 'Petrol car', Icon: Fuel, data: now.petrol },
+] as const;
+
+const cellsOf = (units: typeof now.ev.units) =>
+  units.flatMap((u, i) => Array.from({ length: u.count }, (_, n) => ({ cause: u.cause, tag: n === 0 && i > 0 ? String.fromCharCode(64 + i) : '' })));
+const describe = (name: string, data: typeof now.ev) =>
+  `${name}, 100 units of energy. ${data.units.map((u) => `${u.label}: ${u.count}`).join('. ')}.`;
+const MOST_REGEN = 34;
+---
+<Lab id="efficiency" step={6} title="Most of the energy reaches the wheels"
+  lead="Give an electric car and a petrol car 100 units of energy each. Count how many units end up moving the car.">
+  <div slot="stage" class="eff" id="efficiency-stage" data-view="grid">
+    <div class="eff-grids">
+      {cars.map(({ key, name, Icon, data }) => (
+        <div class="eff-car">
+          <h3><Icon class="icon" aria-hidden="true" />{name}</h3>
+          <div class="eff-grid" role="img" id={`efficiency-grid-${key}`} aria-label={describe(name, data)}>
+            {cellsOf(data.units).map((c) => <span data-k={c.cause}>{c.tag && <b>{c.tag}</b>}</span>)}
+          </div>
+          <ul class="eff-key" id={`efficiency-key-${key}`}>
+            {data.units.map((u, i) => (
+              <li data-k={u.cause}>
+                <span class="eff-swatch" data-k={u.cause} aria-hidden="true">{i > 0 && <b>{String.fromCharCode(64 + i)}</b>}</span>
+                <span>{u.label}</span>
+                <strong class="num">{u.count}</strong>
+              </li>
+            ))}
+          </ul>
+          {key === 'ev' && (
+            <div class="eff-regen">
+              <p><strong>Plus <span class="num" id="efficiency-regen">{data.regen}</span> from braking.</strong> Energy caught while slowing goes back to the battery and drives the wheels again.</p>
+              <div class="eff-grid eff-extra" id="efficiency-regen-units" role="img" aria-label={`${data.regen} extra units recovered by braking.`}>
+                {Array.from({ length: MOST_REGEN }, (_, i) => <span data-k="regen" hidden={i >= data.regen}></span>)}
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="eff-tables">
+      {cars.map(({ key, name, data }) => (
+        <table>
+          <caption>{name}, units out of 100</caption>
+          <thead><tr><th scope="col">Where it goes</th><th scope="col">Shown</th><th scope="col">Published</th></tr></thead>
+          <tbody id={`efficiency-rows-${key}`}>
+            {data.units.map((u) => (
+              <tr data-k={u.cause}><th scope="row">{u.label}</th><td>{u.count}</td><td>{u.published}</td></tr>
+            ))}
+            {key === 'ev' && (
+              <>
+                <tr data-k="regen"><th scope="row">Extra from braking</th><td>{data.regen}</td><td>{data.regen}</td></tr>
+                <tr data-k="total"><th scope="row">Total reaching the wheels</th><td>{data.reach}</td><td>{data.publishedReach}</td></tr>
+              </>
+            )}
+          </tbody>
+        </table>
+      ))}
+    </div>
+  </div>
+
+  <div slot="controls" class="eff-controls">
+    <Segmented name="efficiency-driving" legend="Driving" value="combined"
+      options={[{ value: 'combined', label: 'Combined' }, { value: 'city', label: 'City' }, { value: 'highway', label: 'Highway' }]} />
+    <Segmented name="efficiency-view" legend="View" value="grid"
+      options={[{ value: 'grid', label: 'Grid' }, { value: 'table', label: 'Table' }]} />
+  </div>
+
+  <dl slot="readouts" class="readouts">
+    <div>
+      <dt>Electric car, reaching the wheels</dt>
+      <dd id="efficiency-ev">{now.ev.reach}%</dd>
+      <dd class="small muted"><span id="efficiency-ev-direct">{now.ev.units[0].count}</span>% without braking energy</dd>
+    </div>
+    <div><dt>Petrol car, reaching the wheels</dt><dd id="efficiency-petrol">{now.petrol.reach}%</dd></div>
+  </dl>
+
+  <div class="eff-note">
+  <h3>Why engines waste heat</h3>
+  <p>An engine burns petrol to make hot, expanding gas, and only part of that push turns into movement. Much of the rest leaves through the exhaust and the radiator. Physics limits how much any heat engine can capture.</p>
+  <p>An <Term to="Electric_motor">electric motor</Term> uses magnets and current to turn the wheels directly. Nothing burns, so far less turns into heat.</p>
+  </div>
+  <div class="eff-note">
+  <h3>What this leaves out</h3>
+  <p>This counts only from the charging socket or the fuel tank to the wheels. Making electricity has losses of its own, in power stations and power lines, and how large they are depends on how your electricity is made. Petrol also costs energy to extract, refine and deliver.</p>
+    <p class="eff-source small muted">
+      Where a source gives a range, we take the middle, and nudge the figures where needed so each car adds to 100. Braking energy is used twice, so it sits on top of the 100. Cabin heating and air conditioning are not included.
+      Source: fueleconomy.gov, Where the Energy Goes, for <a href={SOURCES.ev} target="_blank" rel="noopener">electric cars</a> and <a href={SOURCES.petrol} target="_blank" rel="noopener">petrol cars</a>, copies saved in November and December 2026.
+    </p>
+  </div>
+</Lab>
+
+<style>
+  .eff { min-width: 0; align-self: start; }
+  h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
+  .eff-note + .eff-note { margin-top: var(--s-5); }
+  /* On a narrow screen the choices go above the grids, so a change is seen as it happens.
+     The stage holds nothing focusable, so reading and tab order stay the same. */
+  @media (max-width: 59.99rem) { :global(#efficiency .panel) { order: -1; } }
+  .eff-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: var(--s-6) var(--s-5); align-items: start; }
+  .eff-car { min-width: 0; width: 100%; max-width: 24rem; justify-self: center; container-type: inline-size; }
+  .eff h3 { display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-3); }
+  .eff-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+  .eff-grid > span, .eff-swatch { aspect-ratio: 1; display: grid; place-items: center; border-radius: 3px; border: 1.5px solid var(--loss); forced-color-adjust: none; }
+  .eff [data-k='wheels']:is(.eff-grid > span, .eff-swatch) { background: var(--ink); border-color: var(--ink); }
+  .eff :is([data-k='engine'], [data-k='charging']):is(.eff-grid > span, .eff-swatch) { background: repeating-linear-gradient(45deg, var(--loss) 0 2px, transparent 2px 5px); }
+  .eff :is([data-k='drive'], [data-k='drivetrain']):is(.eff-grid > span, .eff-swatch) { background: repeating-linear-gradient(0deg, var(--loss) 0 2px, transparent 2px 5px); }
+  .eff [data-k='other']:is(.eff-grid > span, .eff-swatch) { background: radial-gradient(circle, var(--loss) 1.5px, transparent 2px) 0 0 / 6px 6px; }
+  /* The script creates tags too, which scoped selectors would miss. */
+  /* Capped by the grid's width so a tag never outgrows its cell at large text sizes. */
+  .eff :global(b) { font-size: min(0.8rem, 6cqi); line-height: 1; padding: 0.05em 0.15em; border-radius: 2px; background: var(--raised); color: var(--ink); }
+  .eff-key { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-1); font-size: var(--t-sm); line-height: 1.4; }
+  .eff-key li { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr) auto; gap: var(--s-2); align-items: center; }
+  .eff-key strong { font-size: var(--t-md); }
+  .eff-swatch { width: 1.35rem; }
+  .eff-regen { margin-top: var(--s-4); border-top: 2px dashed var(--regen); padding-top: var(--s-3); }
+  .eff-regen p { font-size: var(--t-sm); line-height: 1.45; margin-bottom: var(--s-3); }
+  /* Diamonds, so recovered units differ by shape as well as colour. */
+  .eff .eff-extra > span { border: 0; background: var(--regen); border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+  .eff-tables { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+  :global(:root[data-motion]) .eff[data-view='grid'] .eff-tables { display: none; }
+  .eff[data-view='table'] .eff-grids { display: none; }
+  .eff[data-view='table'] .eff-tables { margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); line-height: 1.4; }
+  caption { text-align: left; font-family: var(--display); font-weight: 600; font-size: var(--t-md); margin-bottom: var(--s-2); }
+  th, td { text-align: left; padding: var(--s-2) var(--s-2) var(--s-2) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th:not(:first-child), td { text-align: right; font-variant-numeric: tabular-nums; }
+  thead th:last-child, td:last-child { padding-right: 0; }
+  tr[data-k='total'] > * { font-weight: 600; border-bottom-width: 2px; }
+  .eff-source { line-height: 1.5; }
+  .readouts dd.small { font-family: var(--body); font-weight: 400; font-size: var(--t-sm); line-height: 1.4; }
+  .eff-controls { display: grid; gap: var(--s-5); }
+</style>
+
+<script>
+  import { $, announcer, bindSegmented } from '../../lib/controls';
+  import { breakdown, type Driving } from '../../lib/sim/efficiency';
+
+  const stage = $('efficiency-stage');
+  const cars = (['ev', 'petrol'] as const).map((key) => ({
+    key,
+    grid: $(`efficiency-grid-${key}`),
+    cells: [...$(`efficiency-grid-${key}`).children] as HTMLElement[],
+    counts: [...$(`efficiency-key-${key}`).querySelectorAll('strong')],
+    rows: [...$(`efficiency-rows-${key}`).children] as HTMLTableRowElement[],
+    reach: $(`efficiency-${key}`),
+  }));
+  const regen = $('efficiency-regen');
+  const direct = $('efficiency-ev-direct');
+  const regenUnits = $('efficiency-regen-units');
+  const diamonds = [...regenUnits.children] as HTMLElement[];
+  const say = announcer($('efficiency-status'));
+  let driving: Driving = 'combined';
+  let ready = false;
+
+  function render() {
+    const now = breakdown(driving);
+    for (const car of cars) {
+      const data = now[car.key];
+      let cell = 0;
+      data.units.forEach((u, i) => {
+        for (let n = 0; n < u.count; n++) {
+          const el = car.cells[cell++];
+          el.dataset.k = u.cause;
+          el.innerHTML = n === 0 && i > 0 ? `<b>${String.fromCharCode(64 + i)}</b>` : '';
+        }
+        car.counts[i].textContent = String(u.count);
+        car.rows[i].cells[1].textContent = String(u.count);
+        car.rows[i].cells[2].textContent = u.published;
+      });
+      car.grid.setAttribute('aria-label', `${car.key === 'ev' ? 'Electric' : 'Petrol'} car, 100 units of energy. ${data.units.map((u) => `${u.label}: ${u.count}`).join('. ')}.`);
+      car.reach.textContent = `${data.reach}%`;
+    }
+    direct.textContent = String(now.ev.units[0].count);
+    const [extra, total] = cars[0].rows.slice(-2);
+    extra.cells[1].textContent = extra.cells[2].textContent = String(now.ev.regen);
+    total.cells[1].textContent = String(now.ev.reach);
+    total.cells[2].textContent = now.ev.publishedReach;
+    regen.textContent = String(now.ev.regen);
+    regenUnits.setAttribute('aria-label', `${now.ev.regen} extra units recovered by braking.`);
+    diamonds.forEach((d, i) => (d.hidden = i >= now.ev.regen));
+    if (ready) say(`${driving[0].toUpperCase()}${driving.slice(1)} driving. Reaching the wheels: electric car ${now.ev.reach} percent, petrol car ${now.petrol.reach} percent.`);
+  }
+
+  bindSegmented<Driving>('efficiency-driving', (v) => { driving = v; render(); });
+  bindSegmented<'grid' | 'table'>('efficiency-view', (v) => {
+    stage.dataset.view = v;
+    if (ready) say(v === 'table' ? 'Showing the table.' : 'Showing the grid.');
+  });
+  ready = true;
+</script>

@@ -1,0 +1,137 @@
+---
+import CarShell from './CarShell.astro';
+import Wheel from './Wheel.astro';
+import Gauge from '@lucide/astro/icons/gauge';
+import CarFront from '@lucide/astro/icons/car-front';
+
+const turbines = [
+  { x: 1130, y: 196, s: 0.7 },
+  { x: 1240, y: 150, s: 0.95 },
+  { x: 1392, y: 178, s: 0.8 },
+];
+const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="scene" aria-hidden="true">
+    <svg class="layer far" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice">
+      <circle class="sun" cx="1010" cy="96" r="50" />
+      {turbines.map((t) => (
+        <g transform={`translate(${t.x} ${t.y}) scale(${t.s})`}>
+          <path class="tower" d="M-4 0L-8 330H8L4 0Z" />
+          <g class="blades"><path d="M0 0C10-30 7-80 0-118C-7-80-5-30 0 0Z" /><path d="M0 0C10-30 7-80 0-118C-7-80-5-30 0 0Z" transform="rotate(120)" /><path d="M0 0C10-30 7-80 0-118C-7-80-5-30 0 0Z" transform="rotate(240)" /></g>
+        </g>
+      ))}
+      <path class="hill-far" d="M0 398C170 330 300 352 460 372C640 394 740 316 930 330C1130 344 1260 318 1420 330C1500 336 1560 350 1600 362V560H0Z" />
+    </svg>
+    <svg class="layer mid" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice">
+      <path class="hill-mid" d="M0 452C220 402 420 420 610 434C860 452 1010 392 1240 404C1400 412 1520 432 1600 440V560H0Z" />
+      <g class="pylons">
+        {pylons.map(({ x, h }) => {
+          const top = 468 - h;
+          return <path d={`M${x - 26} 468L${x - 7} ${top + 60}V${top}H${x + 7}V${top + 60}L${x + 26} 468M${x - 40} ${top + 26}H${x + 40}M${x - 30} ${top + 58}H${x + 30}M${x - 20} 440L${x + 14} ${top + 100}M${x + 20} 440L${x - 14} ${top + 100}M${x - 12} ${top + 92}L${x + 7} ${top + 58}M${x + 12} ${top + 92}L${x - 7} ${top + 58}`} />;
+        })}
+      </g>
+      <path class="wire" d="M-60 262Q0 300 60 244Q200 330 330 259Q450 330 560 289" />
+      <path class="wire thin" d="M-60 292Q0 330 60 276Q200 362 330 291Q450 360 560 321" />
+    </svg>
+    <svg class="layer near" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice">
+      <path class="ground" d="M0 492C260 474 480 480 800 480S1340 472 1600 486V560H0Z" />
+      <rect class="road" x="0" y="501" width="1600" height="37" />
+      <path class="dashes" d="M0 523H1600" />
+      <path class="cable-base" d="M560 289C578 300 592 314 598 334" />
+      {/* A tall fast-charging post: a solid white column with a red-rimmed recess, without any maker's name. */}
+      <g class="post">
+        <path class="column" d="M580 508V346Q580 330 596 330H622Q638 330 638 346V508Z" />
+        <path class="rim" d="M592 358Q592 346 604 346H614Q626 346 626 358V452Q626 470 609 470Q592 470 592 452Z" />
+        <path class="recess" d="M599 360Q599 353 606 353H612Q619 353 619 360V451Q619 462 609 462Q599 462 599 451Z" />
+        <path class="bolt" d="M612 477L602 492H609L606 503L617 487H610Z" />
+      </g>
+      <g transform="translate(640 344) scale(0.43)">
+        {/* Contact shadow and dark wheel wells, so the car sits on the road. */}
+        <ellipse class="shadow" cx="600" cy="403" rx="490" ry="13" />
+        <path class="well" d="M208 372A88 88 0 1 1 362 372ZM838 372A88 88 0 1 1 992 372Z" />
+        <CarShell /><Wheel x={285} /><Wheel x={915} />
+        {/* Charge port at the inner tip of the tail lamp, cover left out so the connector shows. */}
+        <ellipse class="pod" cx="198" cy="199" rx="15" ry="12" />
+        <ellipse class="ring" cx="198" cy="199" rx="9" ry="7" />
+        <path class="plug" d="M202 192H180Q164 194 160 212L158 228H173L176 216Q178 207 186 207H202Z" />
+      </g>
+      <path class="lead-cable" d="M609 386C609 430 596 476 630 495C666 511 708 488 712 441" />
+      {/* The holder the cable comes out of, drawn over its end. */}
+      <rect class="holster" x="600" y="366" width="18" height="24" rx="6" />
+    </svg>
+  </div>
+  <div class="wrap words">
+    <h1 id="hero-title">How an electric car works, from plug to road</h1>
+    <p class="lead">Scroll to follow the electricity from the grid, through the battery and motor, to the wheels. Then watch some of it come back.</p>
+    <div class="actions">
+      <a class="btn" href="/how-it-works/"><Gauge class="icon" aria-hidden="true" />Try the labs</a>
+      <a class="btn btn-quiet" href="/cars/"><CarFront class="icon" aria-hidden="true" />Explore cars</a>
+    </div>
+  </div>
+</section>
+<style>
+  .hero { position: relative; display: grid; min-height: calc(100svh - var(--bar) - var(--tabbar)); background: light-dark(#e3f4e9, #060606); overflow: clip; }
+  .words { position: relative; z-index: 1; padding-block: clamp(2rem, 7vh, 5rem) clamp(17rem, 44vh, 24rem); }
+  h1 { max-width: 15ch; margin-bottom: var(--s-4); }
+  .lead { max-width: 44ch; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+  .btn-quiet { background: var(--raised); }
+  .scene, .layer { position: absolute; inset: auto 0 0; width: 100%; }
+  .scene { height: clamp(18rem, 64vh, 38rem); }
+  .layer { height: 100%; }
+  .sun { fill: light-dark(#fff6d8, #b3b5b4); }
+  .tower, .blades { fill: light-dark(#ffffff, #323533); }
+  .hill-far { fill: light-dark(#bfe3cc, #0e0f0e); }
+  .hill-mid { fill: light-dark(#8ccaa5, #121413); }
+  .pylons { fill: none; stroke: light-dark(#2c5942, #5c605e); stroke-width: 4; stroke-linejoin: round; }
+  .ground { fill: light-dark(var(--ground), #080908); }
+  .road { fill: light-dark(#3f5a4b, #1c1e1d); }
+  .dashes { stroke: light-dark(#eef7f1, #a1a5a3); stroke-width: 3; stroke-dasharray: 38 30; }
+  .column { fill: light-dark(#f7faf8, #0a0b0a); stroke: light-dark(#10291b, #dadbda); stroke-width: 2.5; stroke-linejoin: round; }
+  .rim { fill: var(--hv); }
+  .recess { fill: light-dark(#dbe5df, #131413); }
+  .bolt { fill: var(--hv); }
+  .holster { fill: #14211a; stroke: light-dark(#061009, #a8aaa9); stroke-width: 2; }
+  .lead-cable { fill: none; stroke: light-dark(#14211a, #a8aaa9); stroke-width: 6; stroke-linecap: round; }
+  .wire, .cable-base { fill: none; stroke-linecap: round; }
+  .wire { stroke: var(--hv); stroke-width: 4; }
+  .wire.thin { stroke-width: 2.5; }
+  .cable-base { stroke: var(--hv); stroke-width: 8; }
+  .shadow { fill: #06140c; opacity: 0.45; }
+  .well { fill: #0d1812; }
+  .pod { fill: #10291b; }
+  .ring { fill: none; stroke: #2fe07a; stroke-width: 5; filter: drop-shadow(0 0 6px #2fe07a); }
+  .plug { fill: #24382d; stroke: #061009; stroke-width: 4; stroke-linejoin: round; }
+
+
+  /* Scroll parallax. Far layers sink as the page scrolls, so they appear to move less than near ones. */
+  .far { --drift: 34%; }
+  .mid { --drift: 17%; }
+  .near { --drift: 0%; }
+  .words { --drift: 24%; }
+  html[data-motion='full'] :is(.far, .mid, .words) { animation: drift 1s linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+  html[data-motion='full'].scroll-shim :is(.far, .mid, .words) { animation-play-state: paused; animation-delay: calc(var(--hero-p, 0) * -1s); }
+  @keyframes drift { to { transform: translate3d(0, var(--drift), 0); } }
+  /* The scene and words fade away within the first half screen of scrolling. */
+  @supports (animation-timeline: view()) {
+    html[data-motion='full'] .scene { animation: leave 1s linear both; animation-timeline: scroll(root block); animation-range: 0 55vh; }
+    html[data-motion='full'] .words { animation: drift 1s linear both, leave 1s linear both; animation-timeline: scroll(root block), scroll(root block); animation-range: 0 100vh, 10vh 65vh; }
+  }
+  html[data-motion='full'].scroll-shim :is(.scene, .words) { opacity: calc(1 - var(--hero-p, 0) * 1.7); }
+  @keyframes leave { to { opacity: 0; } }
+  @media (max-width: 47.99rem) {
+    .words { padding-bottom: 17rem; }
+    .scene { height: 19rem; }
+    .words { --drift: 10%; }
+    .actions .btn { padding-inline: 0.9rem; }
+  }
+  /* Phones held sideways. */
+  @media (max-height: 32rem) {
+    h1 { max-width: none; font-size: var(--t-xl); margin-bottom: var(--s-2); }
+    .lead { max-width: none; font-size: var(--t-md); }
+    .words { padding-block: var(--s-3) 10rem; }
+    .actions { margin-top: var(--s-3); }
+    .scene { height: 10rem; }
+  }
+</style>

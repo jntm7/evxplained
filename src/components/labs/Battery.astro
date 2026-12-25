@@ -1,0 +1,158 @@
+---
+import Term from '../Term.astro';
+import Lab from '../Lab.astro';
+import Slider from '../Slider.astro';
+import Segmented from '../Segmented.astro';
+import Distance from '../Distance.astro';
+import { CHEMISTRIES, KWH_PER_100KM, KWH_PER_MODULE, PACK_KWH, cellKwh, packFigures } from '../../lib/sim/battery';
+import { consumption } from '../../lib/units';
+
+const kwh = 60;
+const level = 80;
+const chem = 'LFP';
+const now = packFigures(kwh, level, chem);
+const heavier = packFigures(kwh, level, 'LFP').kg - packFigures(kwh, level, 'NMC').kg;
+const perStep = packFigures(kwh + PACK_KWH.step, level, chem).kg - now.kg;
+const slots = Array.from({ length: PACK_KWH.max / KWH_PER_MODULE }, (_, i) => ({ x: 98 + Math.floor(i / 4) * 34.5, y: 47 + (i % 4) * 34.5 }));
+const n = (v: number) => v.toLocaleString('en');
+---
+<Lab id="battery" step={1} title="The battery stores the energy" lead="An electric car carries a large battery under its floor. Change its size, how full it is and what it is made of.">
+  <figure slot="stage">
+    <svg viewBox="0 0 400 230" role="img" id="bat-svg"
+      aria-label={`Top view of a car. Its battery pack has ${now.modules} modules under the floor, charged to ${level}%.`}>
+      <g class="wheel">
+        {[[62, 8], [62, 202], [286, 8], [286, 202]].map(([x, y]) => <rect x={x} y={y} width="56" height="20" rx="7" />)}
+      </g>
+      <path class="body" d="M76 22H292C350 24 392 62 392 115S350 206 292 208H76C36 207 8 180 8 148V82C8 50 36 23 76 22Z" />
+      <path class="body" d="M262 22l6-12q14-4 16 6l-2 6ZM262 208l6 12q14 4 16-6l-2-6Z" />
+      <path class="trim" d="M300 46Q334 115 300 184M80 52Q62 115 80 178M300 46Q190 34 80 52M300 184Q190 196 80 178M366 58q14 12 16 28M366 172q14-12 16-28" />
+      <rect class="tray" x="92" y="41" width="215" height="148" rx="8" />
+      {slots.map((s, i) => (
+        <g class="mod" data-on={i < now.modules ? '' : undefined}>
+          <rect class="slot" x={s.x} y={s.y} width="31" height="31" rx="3" />
+          <g class="filled">
+            <rect class="case" x={s.x} y={s.y} width="31" height="31" rx="3" />
+            <rect class="fill" x={s.x} y={s.y} width="31" height="31" rx="3" style={`transform:scaleY(${level / 100})`} />
+            <path class="cells" d={`M${s.x + 7.75} ${s.y}v31m7.75 -31v31m7.75 -31v31`} />
+            <rect class="edge" x={s.x} y={s.y} width="31" height="31" rx="3" />
+          </g>
+        </g>
+      ))}
+    </svg>
+    <figcaption class="small muted">
+      The front of the car is on the right. Each block is one module holding {KWH_PER_MODULE} kWh.{' '}
+      <span id="bat-caption">{now.modules} modules, {level}% full.</span>{' '}
+      A kWh (<Term to="Kilowatt-hour">kilowatt-hour</Term>) is the amount of energy a 1 kW appliance uses in an hour.
+    </figcaption>
+  </figure>
+
+  <Fragment slot="controls">
+    <Slider id="bat-size" label="Pack size" min={PACK_KWH.min} max={PACK_KWH.max} step={PACK_KWH.step} value={kwh} text={`${kwh} kWh`} ends={[`${PACK_KWH.min} kWh`, `${PACK_KWH.max} kWh`]} />
+    <Slider id="bat-level" label="Charge level" min={0} max={100} value={level} text={`${level}%`} ends={['Empty', 'Full']} fill="var(--hv)" />
+    <Segmented name="bat-chem" legend="Chemistry (what the cells are made of)" value={chem} options={[{ value: 'LFP', label: 'LFP' }, { value: 'NMC', label: 'NMC' }]} />
+  </Fragment>
+
+  <div slot="readouts" class="out">
+    <dl class="readouts">
+      <div><dt>Distance at this charge</dt><dd id="bat-km"><Distance km={now.km} /></dd></div>
+      <div><dt>Pack weight, about</dt><dd id="bat-kg">{n(now.kg)} kg</dd></div>
+      <div><dt>Cells in the pack, about</dt><dd id="bat-cells">{n(now.cells)}</dd></div>
+      <div><dt>Typical full charge cycles</dt><dd id="bat-cycles">{n(now.cycles[0])} to {n(now.cycles[1])}</dd></div>
+    </dl>
+    <p>
+      At this size an LFP pack is about <strong id="bat-heavier">{heavier} kg</strong> heavier than an NMC pack.
+      Each extra {PACK_KWH.step} kWh adds about <strong id="bat-step">{perStep} kg</strong> for the car to carry.
+    </p>
+    <p class="small muted">
+      Simplified, using typical values rather than any one car. Distance assumes <span class="u-km">{consumption(KWH_PER_100KM, 'km')}</span><span class="u-mi">{consumption(KWH_PER_100KM, 'mi')}</span>.
+      Cell count assumes <span id="bat-cell">{chem} cells of {CHEMISTRIES[chem].cellVolts} V and {CHEMISTRIES[chem].cellAh} Ah ({cellKwh(chem).toFixed(2)} kWh each)</span>.
+      A charge cycle is one full battery's worth of charging, whether done at once or in parts.
+    </p>
+  </div>
+
+  <div class="note">
+    <h3>Cell, module, pack</h3>
+    <p>A cell is one sealed battery, a bigger relative of the one in a phone. A module is a group of cells wired and clamped together. The pack is all the modules in a protective case, with cooling and a computer that watches over the cells.</p>
+    <p>Some newer packs leave out the modules and place cells straight into the case, which saves space. This is called cell-to-pack.</p>
+  </div>
+  <div class="note">
+    <h3>LFP or NMC</h3>
+    <p>LFP stands for <Term to="Lithium_iron_phosphate_battery">lithium iron phosphate</Term>. It uses no nickel or cobalt, usually costs less, copes well with being charged full and survives more charge cycles. It is also harder to set on fire. The price is weight: it holds less energy per kilogram, and it charges more slowly when very cold.</p>
+    <p>NMC stands for <Term to="Lithium_nickel_manganese_cobalt_oxides">nickel manganese cobalt</Term>. It packs more energy into each kilogram, so the car can be lighter or travel farther. It costs more, and many makers advise stopping around 80% for daily use.</p>
+  </div>
+  <div class="note">
+    <h3>How long a battery lasts</h3>
+    <p>A battery slowly holds less as it ages. It rarely stops working all at once. A <a href="https://www.geotab.com/press-release/ev-battery-health-degradation-fast-charging-study/" target="_blank" rel="noopener">2026 study of 22,700 electric cars</a> found an average loss of 2.3% a year. Heat, frequent fast charging and sitting full for long periods speed this up.</p>
+    <p>Cycles add up slowly. At <span class="u-km">300 km</span><span class="u-mi">200 miles</span> per charge, even 1,000 full cycles is <span class="u-km">300,000 km</span><span class="u-mi">200,000 miles</span> of driving. Many makers guarantee the battery for about eight years.</p>
+  </div>
+</Lab>
+
+<script>
+  import { $, announcer, bindSegmented, bindSlider } from '../../lib/controls';
+  import { CHEMISTRIES, PACK_KWH, cellKwh, packFigures, type Chemistry } from '../../lib/sim/battery';
+  import { distance } from '../../lib/units';
+  import { play } from '../../lib/sfx';
+
+  const svg = $('bat-svg');
+  const mods = [...svg.querySelectorAll<SVGGElement>('.mod')];
+  const fills = mods.map((m) => m.querySelector<SVGRectElement>('.fill')!);
+  const [km, kg, cells, cycles, caption, cell, heavier, step] =
+    ['km', 'kg', 'cells', 'cycles', 'caption', 'cell', 'heavier', 'step'].map((k) => $(`bat-${k}`));
+  const [kmSpan, miSpan] = km.children;
+  const say = announcer($('battery-status'));
+  const n = (v: number) => v.toLocaleString('en');
+
+  let kwh = Number($<HTMLInputElement>('bat-size').value);
+  let level = Number($<HTMLInputElement>('bat-level').value);
+  let chem: Chemistry = 'LFP';
+  let modules = packFigures(kwh, level, chem).modules;
+  let ready = false;
+
+  function render() {
+    const f = packFigures(kwh, level, chem);
+    if (ready && f.modules !== modules) play('tick');
+    modules = f.modules;
+    mods.forEach((m, i) => m.toggleAttribute('data-on', i < f.modules));
+    fills.forEach((r) => (r.style.transform = `scaleY(${level / 100})`));
+    kmSpan.textContent = distance(f.km, 'km');
+    miSpan.textContent = distance(f.km, 'mi');
+    kg.textContent = `${n(f.kg)} kg`;
+    cells.textContent = n(f.cells);
+    cycles.textContent = `${n(f.cycles[0])} to ${n(f.cycles[1])}`;
+    caption.textContent = `${f.modules} modules, ${level}% full.`;
+    const c = CHEMISTRIES[chem];
+    cell.textContent = `${chem} cells of ${c.cellVolts} V and ${c.cellAh} Ah (${cellKwh(chem).toFixed(2)} kWh each)`;
+    heavier.textContent = `${packFigures(kwh, level, 'LFP').kg - packFigures(kwh, level, 'NMC').kg} kg`;
+    const near = kwh < PACK_KWH.max ? kwh + PACK_KWH.step : kwh - PACK_KWH.step;
+    step.textContent = `${Math.abs(packFigures(near, level, chem).kg - f.kg)} kg`;
+    svg.setAttribute('aria-label', `Top view of a car. Its battery pack has ${f.modules} modules under the floor, charged to ${level}%.`);
+    if (ready) say(`${kwh} kWh ${chem} pack at ${level}%: about ${distance(f.km, document.documentElement.dataset.units === 'mi' ? 'mi' : 'km')}, ${n(f.kg)} kg.`);
+  }
+
+  bindSlider('bat-size', (v) => { kwh = v; render(); return `${v} kWh`; });
+  bindSlider('bat-level', (v) => { level = v; render(); return `${v}%`; });
+  bindSegmented<Chemistry>('bat-chem', (v) => { chem = v; render(); });
+  ready = true;
+</script>
+
+<style>
+  figure { margin: 0; display: grid; gap: var(--s-4); }
+  svg { width: 100%; height: auto; }
+  .body { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2.5; }
+  .trim { fill: none; stroke: var(--line-strong); stroke-width: 2.5; stroke-linecap: round; }
+  .wheel { fill: var(--line-strong); }
+  .tray { fill: var(--raised); stroke: var(--ink); stroke-width: 2.5; }
+  .slot { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .case { fill: var(--surface); }
+  .fill { fill: var(--hv); transform-box: fill-box; transform-origin: bottom; }
+  .cells { fill: none; stroke: var(--ink); stroke-width: 0.8; opacity: 0.55; }
+  .edge { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .filled { opacity: 0; }
+  .mod[data-on] .filled { opacity: 1; }
+  .mod[data-on] .slot { opacity: 0; }
+  :global(html[data-motion='full']) .filled { transition: opacity 0.2s var(--ease); }
+  :global(html[data-motion='full']) .fill { transition: transform 0.25s var(--ease); }
+  .out p { margin-top: var(--s-4); margin-bottom: 0; }
+  .note { margin-bottom: var(--s-5); }
+  .note h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
+</style>

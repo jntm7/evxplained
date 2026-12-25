@@ -1,0 +1,346 @@
+---
+import Term from '../Term.astro';
+import Lab from '../Lab.astro';
+import Slider from '../Slider.astro';
+import Segmented from '../Segmented.astro';
+import Distance from '../Distance.astro';
+import Plug from '@lucide/astro/icons/plug';
+import Unplug from '@lucide/astro/icons/unplug';
+import { CARS, PACK_KWH, SOURCES, TARGET, acceptedKw, chargePower, duration, energyKwh, levelAfter, limitNote, minutesBetween, power, type CarId, type SourceId } from '../../lib/sim/charging';
+import { KWH_PER_100KM } from '../../lib/sim/battery';
+import { consumption } from '../../lib/units';
+
+const source: SourceId = 'wallbox';
+const car: CarId = 'v400';
+const level = 20;
+const kw = chargePower(source, car, level).kw;
+const per10 = (energyKwh(level, levelAfter(source, car, level, 10)) / KWH_PER_100KM) * 100;
+const Y_MAX = 300;
+const levels = Array.from({ length: 101 }, (_, i) => i);
+const path = (f: (l: number) => number) => levels.map((l) => `${l ? 'L' : 'M'}${l} ${(100 - (f(l) / Y_MAX) * 100).toFixed(2)}`).join('');
+const offered = path((l) => chargePower(source, car, l).kw);
+
+/** A vertical wavy wire: alternating current. */
+const wave = (x: number, from: number, to: number) => {
+  const half = 11;
+  const count = Math.floor((to - from - 8) / half);
+  return `M${x} ${from}` + Array.from({ length: count }, (_, i) => `q${i % 2 ? -13 : 13} ${half / 2} 0 ${half}`).join('') + `L${x} ${to}`;
+};
+const head = (x: number, y: number) => `M${x - 7} ${y - 9}L${x} ${y}L${x + 7} ${y - 9}Z`;
+const ac = [{ d: wave(85, 40, 86), tip: 86 }, { d: wave(85, 132, 208), tip: 208 }, { d: 'M85 260L85 294', tip: 294 }];
+const dc = [{ d: wave(235, 40, 92), tip: 92 }, { d: 'M235 156L235 294', tip: 294 }];
+---
+<Lab id="charging" step={2} title="Charging: AC goes the long way round" lead="The grid supplies alternating current (AC), which switches direction many times a second. A battery only stores direct current (DC), which flows one way. Something has to convert it.">
+  <div slot="stage" class="chg" id="chg-root" data-kind={SOURCES[source].kind} data-flow="off">
+    <Segmented name="chg-source" legend="Charge from" value={source}
+      options={Object.entries(SOURCES).map(([value, s]) => ({ value, label: `${s.label}${s.kind === 'ac' ? `, ${s.kw} kW` : ''}` }))} />
+    <div class="split">
+      <figure>
+        <svg class="flow" viewBox="0 0 320 340" role="img" id="chg-svg"
+          aria-label="AC from the grid passes through a wallbox into the car. The car's on-board charger turns it into DC for the battery.">
+          <rect class="carbox" x="3" y="166" width="314" height="171" rx="18" />
+          <text class="t muted-t" x="160" y="189">Inside the car</text>
+
+          <rect class="box" x="50" y="3" width="220" height="37" rx="8" />
+          <text class="t strong" x="160" y="27">Power grid (AC)</text>
+
+          <g class="lane ac">
+            {ac.map((w) => <><path class="wire" d={w.d} /><path class="tip" d={head(85, w.tip)} /></>)}
+            <rect class="box" x="6" y="86" width="158" height="46" rx="8" />
+            <text class="t strong" x="85" y="106" id="chg-plugname">Wallbox</text>
+            <text class="t" x="85" y="124">passes AC on</text>
+            <rect class="box converter" x="6" y="208" width="158" height="52" rx="8" />
+            <text class="t strong" x="85" y="229">On-board charger</text>
+            <text class="t" x="85" y="249" id="chg-onboard">AC to DC, {CARS[car].onboardKw} kW max</text>
+            <text class="tag" x="106" y="66">AC</text>
+            <text class="tag" x="106" y="158">AC</text>
+            <text class="tag" x="106" y="282">DC</text>
+          </g>
+
+          <g class="lane dc">
+            {dc.map((w) => <><path class="wire" d={w.d} /><path class="tip" d={head(235, w.tip)} /></>)}
+            <rect class="box converter" x="170" y="92" width="144" height="64" rx="8" />
+            <text class="t strong" x="242" y="112">DC charger</text>
+            <text class="t" x="242" y="130">AC to DC</text>
+            <text class="t" x="242" y="148" id="chg-station">150 kW</text>
+            <text class="tag" x="256" y="71">AC</text>
+            <text class="tag" x="256" y="240">DC</text>
+          </g>
+
+          <rect class="box battery" x="50" y="294" width="220" height="37" rx="8" />
+          <rect class="level" id="chg-cell" x="50" y="294" width="220" height="37" rx="8" style={`transform:scaleX(${level / 100})`} />
+          <rect class="edge" x="50" y="294" width="220" height="37" rx="8" />
+          <text class="t strong" x="160" y="318" id="chg-battery">Battery {level}%</text>
+        </svg>
+        <figcaption class="small muted">Wavy wires carry AC. Straight wires carry DC.</figcaption>
+      </figure>
+
+      <div class="curve">
+        <p class="now num" id="chg-now">At {level}% full: {power(kw)}</p>
+        <div class="chart">
+          <div class="y small muted num" aria-hidden="true"><span>300 kW</span><span>200</span><span>100</span><span>0</span></div>
+          <div class="plot" role="img" id="chg-plot" aria-label={`Charging power against battery level for a ${CARS[car].label}. At ${level}% the power is ${power(kw)}. The battery accepts much less when nearly full.`}>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="grid" d="M0 0H100M0 33.33H100M0 66.67H100M0 100H100" />
+              <path class="eighty" d={`M${TARGET} 0V100`} />
+              <path class="accepts" id="chg-accepts" d={path((l) => acceptedKw(car, l))} />
+              <path class="area" id="chg-area" d={`${offered}L100 100L0 100Z`} />
+              <path class="given" id="chg-given" d={offered} />
+            </svg>
+            <div class="marker" id="chg-x" style={`transform:translateX(${level}%)`} aria-hidden="true">
+              <i></i>
+              <div class="marker-y" id="chg-y" style={`transform:translateY(${100 - (kw / Y_MAX) * 100}%)`}><b></b></div>
+            </div>
+            <span class="eighty-label small muted" aria-hidden="true">{TARGET}%</span>
+          </div>
+          <div class="x small muted num" aria-hidden="true"><span>Empty</span><span>Full</span></div>
+        </div>
+        <p class="legend small">
+          <span><svg viewBox="0 0 28 8" aria-hidden="true"><path class="given" d="M0 4H28" /></svg>Power flowing</span>
+          <span><svg viewBox="0 0 28 8" aria-hidden="true"><path class="accepts" d="M0 4H28" /></svg>Most the battery accepts</span>
+        </p>
+        <p class="small muted">Simplified curves for a typical car with a warm battery, not a measurement of any one model.</p>
+        <Slider id="chg-level" label="Battery level" min={0} max={100} value={level} text={`${level}%`} fill="var(--hv)" />
+        <button type="button" class="btn" id="chg-plug" hidden>
+          <span class="when-idle"><Plug class="icon" aria-hidden="true" /></span>
+          <span class="when-on"><Unplug class="icon" aria-hidden="true" /></span>
+          <span id="chg-plug-text">Plug in</span>
+        </button>
+        <p class="small muted" id="chg-hint" hidden>Plug in plays a charging session up to {TARGET}%, sped up to a few seconds.</p>
+      </div>
+    </div>
+  </div>
+
+  <Segmented slot="controls" name="chg-car" legend="Car battery voltage" value={car}
+    options={Object.entries(CARS).map(([value, c]) => ({ value, label: c.label }))} />
+
+  <div slot="readouts" class="out">
+    <dl class="readouts">
+      <div><dt>Power now</dt><dd id="chg-power">{power(kw)}</dd></div>
+      <div><dt id="chg-time-label">Time from {level}% to {TARGET}%</dt><dd id="chg-time">{duration(minutesBetween(source, car, level, TARGET))}</dd></div>
+      <div><dt id="chg-energy-label">Energy to add</dt><dd id="chg-energy">{Math.round(energyKwh(level, TARGET))} kWh</dd></div>
+      <div><dt>Distance added in 10 minutes</dt><dd id="chg-per10"><Distance km={per10} /></dd></div>
+    </dl>
+    <p id="chg-why">{limitNote(source, car, level)}</p>
+    <p class="small muted">
+      Both cars here have a {PACK_KWH} kWh battery and use <span class="u-km">{consumption(KWH_PER_100KM, 'km')}</span><span class="u-mi">{consumption(KWH_PER_100KM, 'mi')}</span>.
+      Charger powers and the {CARS[car].onboardKw} kW on-board limit are typical values.
+      Charging losses are left out, so real sessions take a little longer. A kW (<Term to="Watt">kilowatt</Term>) measures how fast energy flows.
+    </p>
+  </div>
+
+  <div class="note">
+    <h3>AC charging goes through the car</h3>
+    <p>At home, the socket or wallbox hands <Term to="Alternating_current">AC</Term> to the car. A wallbox is a charging point fixed to a wall. It does not convert anything. The car's <Term to="Battery_charger">on-board charger</Term> does, and its size caps the speed. Many cars take 11 kW at most, some 7 kW, a few 22 kW.</p>
+  </div>
+  <div class="note">
+    <h3>DC fast charging skips that step</h3>
+    <p>A fast charger does the conversion in large equipment at the station and feeds the battery directly. That is why it can be many times faster, and why it costs far more to build.</p>
+  </div>
+  <div class="note">
+    <h3>What 800 volts changes</h3>
+    <p>Power is voltage times current. Doubling the voltage moves the same power with half the current, which means less heat in cables and parts. That helps only when the charger can supply a lot of power. On a home socket the socket is still the limit.</p>
+  </div>
+  <div class="note">
+    <h3>Why stop at 80%</h3>
+    <p>As a battery fills, pushing energy in gets harder on the cells, so the car turns the power down. The last 20% can take about as long as a much bigger share earlier on. On a road trip it is often quicker to leave and charge again later.</p>
+  </div>
+</Lab>
+
+<script>
+  import { $, announcer, bindSegmented, bindSlider, loopWhileVisible, paintSlider } from '../../lib/controls';
+  import { CARS, SOURCES, TARGET, acceptedKw, chargePower, duration, energyKwh, levelAfter, limitNote, minutesBetween, power, type CarId, type SourceId } from '../../lib/sim/charging';
+  import { KWH_PER_100KM } from '../../lib/sim/battery';
+  import { distance } from '../../lib/units';
+  import { play } from '../../lib/sfx';
+  import { prefs } from '../../lib/prefs';
+
+  const SECONDS = 6;
+  const Y_MAX = 300;
+  const el = (k: string) => $(`chg-${k}`);
+  const [root, svg, plugName, station, onboard, battery, cell, now, plot, accepts, area, given, x, y] =
+    ['root', 'svg', 'plugname', 'station', 'onboard', 'battery', 'cell', 'now', 'plot', 'accepts', 'area', 'given', 'x', 'y'].map(el);
+  const [powerOut, timeLabel, time, energyLabel, energy, per10, why, plugText] =
+    ['power', 'time-label', 'time', 'energy-label', 'energy', 'per10', 'why', 'plug-text'].map(el);
+  const [kmSpan, miSpan] = per10.children;
+  const button = $<HTMLButtonElement>('chg-plug');
+  const slider = $<HTMLInputElement>('chg-level');
+  const say = announcer($('charging-status'), 300);
+
+  let source: SourceId = 'wallbox';
+  let car: CarId = 'v400';
+  let level = Number(slider.value);
+  /** A session that is running or has just finished. Any control change drops it. */
+  let session: { from: number; minutes: number; elapsed: number; running: boolean } | null = null;
+  let ready = false;
+
+  const path = (f: (l: number) => number) =>
+    Array.from({ length: 101 }, (_, l) => `${l ? 'L' : 'M'}${l} ${(100 - (f(l) / Y_MAX) * 100).toFixed(2)}`).join('');
+
+  function drawCurve() {
+    const line = path((l) => chargePower(source, car, l).kw);
+    accepts.setAttribute('d', path((l) => acceptedKw(car, l)));
+    given.setAttribute('d', line);
+    area.setAttribute('d', `${line}L100 100L0 100Z`);
+    const { kind, kw, label } = SOURCES[source];
+    root.dataset.kind = kind;
+    if (kind === 'ac') plugName.textContent = label;
+    else station.textContent = `${kw} kW`;
+    onboard.textContent = `AC to DC, ${CARS[car].onboardKw} kW max`;
+    svg.setAttribute('aria-label', kind === 'ac'
+      ? `AC from the grid passes through a ${label.toLowerCase()} into the car. The car's on-board charger turns it into DC for the battery.`
+      : `A ${kw} kW DC charger turns AC from the grid into DC and feeds the battery directly, bypassing the on-board charger.`);
+  }
+
+  function render() {
+    const kw = chargePower(source, car, level).kw;
+    const shown = Math.floor(level + 1e-6);
+    const from = session?.from ?? level;
+    const to = Math.max(TARGET, from);
+    const past = from >= TARGET;
+    const running = session?.running ?? false;
+
+    cell.style.transform = `scaleX(${level / 100})`;
+    battery.textContent = `Battery ${shown}%`;
+    x.style.transform = `translateX(${level}%)`;
+    y.style.transform = `translateY(${100 - (kw / Y_MAX) * 100}%)`;
+    now.textContent = running
+      ? `${duration(session!.minutes * Math.min(session!.elapsed / SECONDS, 1))} in: ${shown}%, ${power(kw)}`
+      : `At ${shown}% full: ${power(kw)}`;
+    powerOut.textContent = power(kw);
+    timeLabel.textContent = past ? `Time to ${TARGET}%` : `Time from ${Math.floor(from)}% to ${TARGET}%`;
+    time.textContent = past ? 'Already there' : duration(session?.minutes ?? minutesBetween(source, car, from, to));
+    energyLabel.textContent = !session ? 'Energy to add' : running ? 'Energy added so far' : 'Energy added';
+    energy.textContent = `${Math.round(energyKwh(from, session ? level : to))} kWh`;
+    const km = (energyKwh(level, levelAfter(source, car, level, 10)) / KWH_PER_100KM) * 100;
+    kmSpan.textContent = distance(km, 'km');
+    miSpan.textContent = distance(km, 'mi');
+    const note = limitNote(source, car, level);
+    if (why.textContent !== note) why.textContent = note;
+    plot.setAttribute('aria-label', `Charging power against battery level for a ${CARS[car].label}. At ${shown}% the power is ${power(kw)}. The battery accepts much less when nearly full.`);
+  }
+
+  function setRunning(on: boolean) {
+    root.dataset.flow = on ? 'on' : 'off';
+    plugText.textContent = on ? 'Unplug' : 'Plug in';
+    button.setAttribute('aria-disabled', String(!on && level >= TARGET));
+  }
+
+  function setLevel(value: number) {
+    level = value;
+    slider.value = String(Math.floor(value + 1e-6));
+    paintSlider(slider, `${slider.value}%`);
+  }
+
+  function finish(soundDelay = 0) {
+    if (!session) return;
+    session.running = false;
+    session.elapsed = SECONDS;
+    setLevel(TARGET);
+    setRunning(false);
+    render();
+    window.setTimeout(() => play('done'), soundDelay);
+    say(`Reached ${TARGET}% after ${duration(session.minutes)} of charging.`);
+  }
+
+  function changed(announce = true) {
+    session = null;
+    // An interrupted session leaves a fraction of a percent behind what the slider shows.
+    level = Number(slider.value);
+    setRunning(false);
+    render();
+    if (ready && announce) {
+      const past = level >= TARGET;
+      say(`${SOURCES[source].label}, ${CARS[car].label}, ${Math.floor(level)}%: ${power(chargePower(source, car, level).kw)}${past ? '' : `, ${duration(minutesBetween(source, car, level, TARGET))} to ${TARGET}%`}.`);
+    }
+  }
+
+  button.addEventListener('click', () => {
+    if (session?.running) {
+      const at = Math.floor(level);
+      changed(false);
+      say(`Unplugged at ${at}%.`);
+      return;
+    }
+    if (level >= TARGET) {
+      say(`The battery is already at ${TARGET}% or more. Move the battery level lower to plug in.`);
+      return;
+    }
+    play('plug');
+    session = { from: level, minutes: minutesBetween(source, car, level, TARGET), elapsed: 0, running: true };
+    if (!prefs.motionOk()) return finish(450);
+    setRunning(true);
+    render();
+    say(`Charging from ${Math.floor(level)}% to ${TARGET}%. This takes ${duration(session.minutes)}, sped up here.`);
+  });
+
+  bindSlider('chg-level', (v) => { level = v; changed(); return `${v}%`; });
+  bindSegmented<SourceId>('chg-source', (v) => { source = v; drawCurve(); changed(); });
+  bindSegmented<CarId>('chg-car', (v) => { car = v; drawCurve(); changed(); });
+  button.hidden = false;
+  el('hint').hidden = false;
+  ready = true;
+
+  prefs.watch(() => { if (session?.running && !prefs.motionOk()) finish(); });
+  loopWhileVisible($('charging'), (dt) => {
+    if (!session?.running) return;
+    session.elapsed += dt;
+    if (session.elapsed >= SECONDS) return finish();
+    setLevel(levelAfter(source, car, session.from, session.minutes * (session.elapsed / SECONDS)));
+    render();
+  });
+</script>
+
+<style>
+  .chg { display: grid; gap: var(--s-5); min-width: 0; }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: var(--s-5); align-items: start; }
+  figure { margin: 0; display: grid; gap: var(--s-2); justify-items: center; min-width: 0; }
+  .flow { width: 100%; max-width: 24rem; height: auto; }
+  .box { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
+  .converter { stroke-width: 3; }
+  .carbox { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 7 5; }
+  .t { font: 400 15px var(--body); fill: var(--ink); text-anchor: middle; letter-spacing: 0; word-spacing: 0; }
+  .strong { font-weight: 600; }
+  .muted-t { fill: var(--ink-2); }
+  .tag { font: 600 15px var(--body); fill: var(--ink); }
+  .wire { fill: none; stroke: var(--line-strong); stroke-width: 3; }
+  .tip { fill: var(--line-strong); }
+  .lane .box, .lane .tag { opacity: 1; }
+  .chg[data-kind='ac'] .dc .box, .chg[data-kind='dc'] .ac .box { stroke: var(--line-strong); stroke-dasharray: 4 4; stroke-width: 1.5; }
+  .chg[data-kind='ac'] .dc text, .chg[data-kind='dc'] .ac text { fill: var(--ink-2); }
+  .chg[data-kind='ac'] .ac .wire, .chg[data-kind='dc'] .dc .wire { stroke: var(--hv); stroke-width: 4.5; }
+  .chg[data-kind='ac'] .ac .tip, .chg[data-kind='dc'] .dc .tip { fill: var(--hv); }
+  .level { fill: var(--hv-soft); transform-box: fill-box; transform-origin: left; }
+  .edge { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+  :global(html[data-motion='full']) .chg[data-flow='on'][data-kind='ac'] .ac .wire,
+  :global(html[data-motion='full']) .chg[data-flow='on'][data-kind='dc'] .dc .wire { stroke-dasharray: 12 4; animation: flow 0.5s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -16; } }
+
+  .curve { display: grid; gap: var(--s-3); min-width: 0; }
+  .curve p { margin: 0; }
+  .now { font-family: var(--display); font-weight: 500; font-size: var(--t-lg); }
+  .chart { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-2); }
+  .y { display: flex; flex-direction: column; justify-content: space-between; align-items: end; margin-block: -0.7em; line-height: 1.4; }
+  .plot { position: relative; height: 11rem; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+  path.grid, path.eighty, path.accepts, path.given { fill: none; vector-effect: non-scaling-stroke; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .eighty { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  .accepts { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 6 4; }
+  .area { fill: var(--hv-soft); }
+  .given { fill: none; stroke: var(--hv); stroke-width: 3.5; }
+  .eighty-label { position: absolute; right: 20%; top: 0; padding-right: 0.3em; line-height: 1.3; }
+  .marker, .marker-y { position: absolute; inset: 0; pointer-events: none; }
+  .marker i { position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+  .marker b { position: absolute; left: -0.45rem; top: -0.45rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--raised); border: 3px solid var(--ink); }
+  .x { grid-column: 2; display: flex; justify-content: space-between; gap: var(--s-2); margin-top: var(--s-2); line-height: 1.3; }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+  .legend span { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .legend svg { width: 1.75rem; height: 0.5rem; flex: none; }
+  .btn[aria-disabled='true'] { background: transparent; color: var(--ink-2); border-style: dashed; border-color: var(--line-strong); cursor: not-allowed; }
+  .when-on, .chg[data-flow='on'] .when-idle { display: none; }
+  .chg[data-flow='on'] .when-on, .when-idle { display: inline-flex; }
+  .out p { margin-top: var(--s-4); margin-bottom: 0; }
+  .note { margin-bottom: var(--s-5); }
+  .note h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
+</style>

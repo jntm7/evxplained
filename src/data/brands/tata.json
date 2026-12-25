@@ -1,0 +1,180 @@
+{
+  "name": "Tata",
+  "region": "India",
+  "country": "India",
+  "founded": 1945,
+  "parent": "Tata Group",
+  "soldIn": [
+    "India"
+  ],
+  "summary": "Tata sells battery SUVs across several price levels in India, from the sub-4-metre Punch.ev to the Harrier.ev, which offers optional all-wheel drive.",
+  "site": "https://ev.tata.cars",
+  "models": [
+    {
+      "name": "Punch.ev",
+      "trim": "Smart+ 40",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 468,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 40.0,
+        "basis": "unstated",
+        "chemistry": "LFP"
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 26
+      },
+      "accel": {
+        "seconds": 9.0,
+        "to": "100 km/h"
+      },
+      "powerKw": 95,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 1119000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://bwautoworld.com/article/tata-punch-ev-facelift-debuts-at-rs-9-69-lakh-baas-from-rs-6-49-lakh-594594",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Nexon.ev",
+      "trim": "Creative 45",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 489,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 45.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 40
+      },
+      "accel": null,
+      "powerKw": 106,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 1434000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.autocarindia.com/cars/tata/nexon-ev",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Curvv.ev",
+      "trim": "Accomplished X 55",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 502,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 55.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 40
+      },
+      "accel": {
+        "seconds": 8.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 123,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 1729000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.ezoomed.in/blog/electric-cars/tata-curvv-ev/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Sierra.ev",
+      "trim": "Adventure 75 RWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 665,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 75.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 26
+      },
+      "accel": null,
+      "powerKw": 154,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 2229000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.autocarindia.com/cars/tata/sierra-ev",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Harrier.ev",
+      "trim": "Fearless+ 75 RWD",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 627,
+        "cycle": "MIDC"
+      },
+      "battery": {
+        "kwh": 75.0,
+        "basis": "unstated",
+        "chemistry": null
+      },
+      "dcPeakKw": null,
+      "dcTime": {
+        "from": 20,
+        "to": 80,
+        "minutes": 25
+      },
+      "accel": null,
+      "powerKw": 175,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 2529000,
+        "currency": "INR",
+        "market": "India"
+      },
+      "source": "https://www.autox.com/news/car-news/tata-harrier-ev-vs-curvv-ev-spec-comparison-whats-different-120908/",
+      "asOf": "2026-12"
+    }
+  ]
+}

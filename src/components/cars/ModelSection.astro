@@ -1,0 +1,31 @@
+---
+import Pic from '../Pic.astro';
+import { bodyPic } from '../../lib/pics';
+import ModelFigures from './ModelFigures.astro';
+import ErevTag from './ErevTag.astro';
+import type { Model } from '../../data/schema';
+import { anchor } from './format';
+
+interface Props { model: Model; home: string | null }
+const { model: m, home } = Astro.props;
+const id = anchor(m);
+const erev = m.powertrain === 'erev';
+const isHomeOnly = m.range.cycle === 'WLTC' || m.range.cycle === 'KR';
+---
+<article id={id} aria-labelledby={`${id}-name`}>
+  <header>
+    <h2 id={`${id}-name`}><Pic id={bodyPic(m.body)} />{m.name}</h2>
+    <p class="muted">{m.home && m.home.trim !== m.trim ? `${m.trim} in Europe, ${m.home.trim} in ${home}` : m.trim}, {m.body}</p>
+    {m.home?.name && <p class="small">Sold in {home} as {m.home.name}.</p>}
+    {home && !m.home && <p class="small">{isHomeOnly ? `Sold in ${home} only.` : `Not sold in ${home}.`}</p>}
+    {erev && <ErevTag />}
+    {erev && <p class="small">The wheels are always driven by the electric motor. A petrol engine drives a generator that makes electricity for the battery and motor, and never turns the wheels itself. The range here is on battery alone.</p>}
+  </header>
+  <ModelFigures model={m} />
+</article>
+<style>
+  article { display: grid; gap: var(--s-4); padding-block: var(--s-6); border-top: 1px solid var(--line-strong); min-width: 0; }
+  header { display: grid; gap: var(--s-2); justify-items: start; overflow-wrap: anywhere; }
+  h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); font-size: var(--t-xl); }
+  header p { margin: 0; }
+</style>

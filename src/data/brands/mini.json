@@ -1,0 +1,123 @@
+{
+  "name": "Mini",
+  "region": "Europe",
+  "country": "United Kingdom",
+  "founded": 1959,
+  "parent": "BMW Group",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "China",
+    "North America",
+    "Asia-Pacific"
+  ],
+  "summary": "Mini sells three electric model lines: the Cooper hatchback and the taller Aceman and Countryman crossovers.",
+  "site": "https://www.mini.com",
+  "models": [
+    {
+      "name": "Cooper Electric",
+      "trim": "Cooper SE Essential",
+      "body": "Hatchback",
+      "powertrain": "bev",
+      "range": {
+        "km": 400,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 49.2,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 95,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 6.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 160,
+      "drive": "FWD",
+      "seats": 4,
+      "price": {
+        "amount": 31000,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/329565/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Aceman",
+      "trim": "Aceman SE Essential",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 405,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 49.2,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 95,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 31
+      },
+      "accel": {
+        "seconds": 7.1,
+        "to": "100 km/h"
+      },
+      "powerKw": 160,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 34500,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/aceman/j05/334834/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Countryman Electric",
+      "trim": "Countryman E Essential",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 497,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 65.2,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 130,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 29
+      },
+      "accel": {
+        "seconds": 8.6,
+        "to": "100 km/h"
+      },
+      "powerKw": 150,
+      "drive": "FWD",
+      "seats": 5,
+      "price": {
+        "amount": 37100,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348788/",
+      "asOf": "2026-12"
+    }
+  ]
+}

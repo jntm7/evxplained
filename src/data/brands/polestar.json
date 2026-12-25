@@ -1,0 +1,124 @@
+{
+  "name": "Polestar",
+  "region": "Europe",
+  "country": "Sweden",
+  "founded": 2017,
+  "parent": "Geely Holding",
+  "soldIn": [
+    "Europe",
+    "UK",
+    "North America",
+    "Asia-Pacific"
+  ],
+  "summary": "Polestar sells only battery-electric cars, and it began as a tuning and racing team before becoming a separate brand.",
+  "site": "https://www.polestar.com",
+  "models": [
+    {
+      "name": "Polestar 3",
+      "trim": "Dual motor",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 647,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 106,
+        "basis": "gross",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 350,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 22
+      },
+      "accel": {
+        "seconds": 4.7,
+        "to": "100 km/h"
+      },
+      "powerKw": 400,
+      "drive": "AWD",
+      "seats": 5,
+      "price": {
+        "amount": 87900,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/3/1generation/345004/",
+      "asOf": "2026-12"
+    },
+    {
+      "name": "Polestar 4",
+      "trim": "SUV Rear motor",
+      "body": "SUV",
+      "powertrain": "bev",
+      "range": {
+        "km": 630,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 94,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 200,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 30
+      },
+      "accel": {
+        "seconds": 7.3,
+        "to": "100 km/h"
+      },
+      "powerKw": 200,
+      "drive": "RWD",
+      "seats": 5,
+      "price": {
+        "amount": 57900,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/4/1generation/352630/",
+      "asOf": "2026-12",
+      "note": "The coupe body has no rear window and is rated at 620 km with the same motor and battery."
+    },
+    {
+      "name": "Polestar 5",
+      "trim": "Dual motor Launch edition",
+      "body": "Sedan",
+      "powertrain": "bev",
+      "range": {
+        "km": 670,
+        "cycle": "WLTP"
+      },
+      "battery": {
+        "kwh": 106,
+        "basis": "usable",
+        "chemistry": "NMC"
+      },
+      "dcPeakKw": 350,
+      "dcTime": {
+        "from": 10,
+        "to": 80,
+        "minutes": 22
+      },
+      "accel": {
+        "seconds": 3.9,
+        "to": "100 km/h"
+      },
+      "powerKw": 550,
+      "drive": "AWD",
+      "seats": 4,
+      "price": {
+        "amount": 118600,
+        "currency": "EUR",
+        "market": "Germany"
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/5/1generation/343941/",
+      "asOf": "2026-12",
+      "note": "Four seats are standard. The rear armrest can fold to make an occasional fifth seat."
+    }
+  ]
+}
