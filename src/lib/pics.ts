@@ -12,19 +12,19 @@ export function flagOf(country: string) {
   return `flag-${code}`;
 }
 
-/** Regions that are one country show its flag. The others show a map. */
+/** Flags, with the US one standing for North America. Southeast Asia has no flag, so it shows a map. */
 export const REGION_PIC: Record<(typeof REGIONS)[number], string> = {
-  China: 'flag-cn', Europe: 'map-europe', 'North America': 'map-north-america', 'South Korea': 'flag-kr',
+  China: 'flag-cn', Europe: 'flag-eu', 'North America': 'flag-us', 'South Korea': 'flag-kr',
   Japan: 'flag-jp', India: 'flag-in', 'Southeast Asia': 'map-southeast-asia',
 };
 
 const EUROPE = ['Germany', 'United Kingdom', 'France', 'Netherlands', 'Italy', 'Spain', 'Sweden', 'Norway'];
 
-/** The market a version's figures come from: the European map, or that country's flag. */
+/** The market a version's figures come from: the EU flag for Europe, or that country's flag. */
 export function marketOf(v: { price: { market: string } | null; range: { cycle: string } }) {
   const name = v.price?.market ?? ({ WLTP: 'Europe', WLTC: 'Japan', KR: 'South Korea' }[v.range.cycle] ?? null);
   if (!name) return null;
-  if (name === 'Europe' || EUROPE.includes(name)) return { pic: 'map-europe', name: 'Europe' };
+  if (name === 'Europe' || EUROPE.includes(name)) return { pic: 'flag-eu', name: 'Europe' };
   return name in FLAGS ? { pic: flagOf(name), name } : null;
 }
 

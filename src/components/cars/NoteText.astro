@@ -2,7 +2,9 @@
 // Notes are written with the units their source used; this shows them in the visitor's units.
 import Distance from '../Distance.astro';
 const { text } = Astro.props as { text: string };
-const parts = text.split(/([\d,]+ (?:km(?!\/h)|miles?)\b)/).map((part) => {
+// In "507 to 559 km" the first number takes the second one's unit.
+const spelled = text.replace(/\b([\d,]+) (to|and) ([\d,]+) (km(?!\/h)|miles?)\b/g, '$1 $4 $2 $3 $4');
+const parts = spelled.split(/([\d,]+ (?:km(?!\/h)|miles?)\b)/).map((part) => {
   const hit = part.match(/^([\d,]+) (km|miles?)$/);
   if (!hit) return part;
   const n = Number(hit[1].replaceAll(',', ''));

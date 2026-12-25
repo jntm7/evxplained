@@ -9,8 +9,7 @@ import Gauge from '@lucide/astro/icons/gauge';
 import CircleDot from '@lucide/astro/icons/circle-dot';
 import Armchair from '@lucide/astro/icons/armchair';
 import Tag from '@lucide/astro/icons/tag';
-import Pic from '../Pic.astro';
-import { marketOf } from '../../lib/pics';
+import Mark from './Mark.astro';
 import RangeBar from './RangeBar.astro';
 import { price } from '../../lib/cars';
 import type { HomeVersion, Model } from '../../data/schema';
@@ -34,32 +33,31 @@ const STATS: [typeof Tag, string, (v: Model | HomeVersion) => Line][] = [
   [Armchair, 'Seats', (v) => ({ value: String(v.seats) })],
   [Tag, 'Price', (v) => (v.price === null ? { value: null } : { value: price(v.price), subs: [`${v.price.market} price`, 'May vary by trim'] })],
 ];
-// A figure both markets share is shown once. Where they differ, each line carries its market's mark.
-const stats = STATS.map(([Icon, label, read]) => {
-  const all = versions.map((v) => ({ market: marketOf(v), ...read(v) }));
-  const same = all.every((l) => l.value === all[0].value && String(l.subs) === String(all[0].subs) && String(l.units) === String(all[0].units));
-  const lines = same && label !== 'Price' ? [{ ...all[0], market: null }] : all;
-  return { Icon, label, lines };
-});
+// Where a model has two markets, each gets its own block, so no value needs its own mark.
 const notes = [...new Set(versions.flatMap((v) => v.note ?? []))];
 const sources = [...new Set(versions.map((v) => v.source))];
 ---
-{versions.map((v) => <RangeBar range={v.range} erev={erev} market={marketOf(v)} large />)}
-<dl class="stats">
-  {stats.map(({ Icon, label, lines }) => (
-    <div>
-      <dt><Icon class="icon" aria-hidden="true" />{label}</dt>
-      {lines.map((l) => (
-        <dd>
-          {l.market && <span class="market"><Pic id={l.market.pic} />{l.market.name}</span>}
-          {l.value === null ? <span class="muted">Not listed</span> : <span class="value num">{l.value}</span>}
-          {l.subs?.map((t) => <span class="sub">{t}</span>)}
-          {l.units && <span class="sub"><span class="u-km">{l.units[0]}</span><span class="u-mi">{l.units[1]}</span></span>}
-        </dd>
-      ))}
-    </div>
-  ))}
-</dl>
+{versions.map((v) => (
+  <section class="version">
+    {model.home && <h3><Mark v={v} /></h3>}
+    <RangeBar range={v.range} erev={erev} large />
+    <dl class="stats">
+      {STATS.map(([Icon, label, read]) => {
+        const l = read(v);
+        return (
+          <div>
+            <dt><Icon class="icon" aria-hidden="true" />{label}</dt>
+            <dd>
+              {l.value === null ? <span class="muted">Not listed</span> : <span class="value num">{l.value}</span>}
+              {l.subs?.map((t) => <span class="sub">{t}</span>)}
+              {l.units && <span class="sub"><span class="u-km">{l.units[0]}</span><span class="u-mi">{l.units[1]}</span></span>}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  </section>
+))}
 {notes.map((note) => <p class="note"><NoteText text={note} /></p>)}
 <p class="small muted checked">
   <span>Range and battery {sources.length > 1 ? 'sources' : 'source'}: {sources.map((u) => <a href={u} target="_blank" rel="noopener">{hostname(u)}<ExternalLink class="icon" aria-hidden="true" /></a>)}</span>
@@ -74,10 +72,8 @@ const sources = [...new Set(versions.map((v) => v.source))];
   dd { margin: 0; line-height: 1.35; text-wrap: balance; }
   .value { display: block; margin-bottom: var(--s-1); font-family: var(--display); font-weight: 600; font-size: var(--t-xl); line-height: 1.2; }
   .sub { display: block; font-size: var(--t-sm); color: var(--ink-2); text-wrap: balance; }
-  .market { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; font-size: var(--t-sm); color: var(--ink-2); }
-  .market :global(.pic) { width: 1.125rem; height: 0.875rem; }
-  .market :global(.pic.map) { width: 1.75rem; height: 1.75rem; margin: -0.3rem -0.2rem; }
-  dd + dd { padding-top: var(--s-2); border-top: 1px solid var(--line); }
+  .version { display: grid; gap: var(--s-3); min-width: 0; }
+  h3 { margin: 0; font-size: var(--t-md); }
   .note { margin: 0; }
   .checked > span:first-child { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-3); }
   .checked { display: flex; flex-wrap: wrap; column-gap: var(--s-5); align-items: center; margin: 0; }

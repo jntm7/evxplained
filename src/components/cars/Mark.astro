@@ -1,5 +1,5 @@
 ---
-// The mark of the market a figure comes from, with its name for screen readers.
+// The market a set of figures comes from: its flag and name.
 import Pic from '../Pic.astro';
 import { marketOf } from '../../lib/pics';
 import type { HomeVersion, Model } from '../../data/schema';
@@ -7,4 +7,8 @@ import type { HomeVersion, Model } from '../../data/schema';
 interface Props { v: Model | HomeVersion }
 const market = marketOf(Astro.props.v);
 ---
-{market && <Fragment><Pic id={market.pic} /><span class="sr-only">{market.name}: </span></Fragment>}
+{market && <b class="mark"><Pic id={market.pic} />{market.name}</b>}
+<style>
+  .mark { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; white-space: nowrap; }
+  .mark :global(.pic) { width: 1.25rem; height: auto; aspect-ratio: 3 / 2; }
+</style>
