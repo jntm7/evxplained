@@ -1,13 +1,17 @@
 ---
+import Cite from '../Cite.astro';
+import Tip from '../Tip.astro';
 import Slider from '../Slider.astro';
-import { LEVELS, energyFor, minutesFor, timeText } from '../../lib/sim/levels';
-import { distance } from '../../lib/units';
+import { KWH_PER_KM, LEVELS, energyFor, minutesFor, timeText } from '../../lib/sim/levels';
+import { consumption, distance } from '../../lib/units';
 
+interface Props { source: number }
+const { source } = Astro.props;
 const km = 100;
 ---
 <section class="lv" aria-labelledby="lv-title">
-  <h2 id="lv-title">How long does it take?</h2>
-  <p class="lead">Slide to choose how much driving to put back, and compare the chargers.</p>
+  <div class="titled"><h2 id="lv-title">How long does it take?</h2><Tip id="tip-levels" about="these times"><span>Simplified: a mid-size car using <span class="u-km">{consumption(KWH_PER_KM * 100, 'km')}</span><span class="u-mi">{consumption(KWH_PER_KM * 100, 'mi')}</span>, with average charging power and no losses. Bar lengths are compressed so short times stay visible.</span></Tip></div>
+  <p class="lead">Slide to choose how much driving to put back, and compare the chargers.<Cite n={source} /></p>
   <div class="bench">
     <Slider id="lv-km" label="Driving to add" min={20} max={400} step={10} value={km} text={distance(km, 'km')} />
     <p class="small muted energy" id="lv-energy">{Math.round(energyFor(km))} kWh of energy</p>
@@ -20,11 +24,9 @@ const km = 100;
         </li>
       ))}
     </ul>
-    <p class="small muted note">Simplified: a mid-size car using 18 kWh per 100 km, with average charging power and no losses. Bar lengths are compressed so short times stay visible.</p>
   </div>
 </section>
 <style>
-  h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }
   .bench { display: grid; gap: var(--s-4); padding: var(--s-5); background: var(--surface); border-radius: var(--r-bench); }
   .energy { margin: 0; }
   .all { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
@@ -36,7 +38,7 @@ const km = 100;
   @media (forced-colors: active) { .track, .track span { forced-color-adjust: none; } .track { background: Canvas; } .track span { background: CanvasText; } }
 </style>
 <script>
-  import { $, announcer, bindSlider } from '../../lib/controls';
+  import { $, announcer, bindDistance } from '../../lib/controls';
   import { prefs } from '../../lib/prefs';
   import { energyFor, minutesFor, timeText, type LevelId } from '../../lib/sim/levels';
   import { distance } from '../../lib/units';
@@ -56,7 +58,6 @@ const km = 100;
     if (ready) say(`To add ${distance(km, prefs.get().units)}: home wallbox ${timeText(minutesFor(km, 'wallbox'))}, ultra-fast charger ${timeText(minutesFor(km, 'ultra'))}.`);
   }
 
-  const slider = bindSlider('lv-km', (v) => { render(v); return distance(v, prefs.get().units); });
-  prefs.watch(() => slider.refresh());
+  bindDistance('lv-km', { min: 10, max: 250, step: 5 }, render);
   ready = true;
 </script>

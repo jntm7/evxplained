@@ -91,9 +91,9 @@ export function limitNote(source: SourceId, car: CarId, level: number): string {
     return `The car's on-board charger is the limit. It converts at most ${CARS[car].onboardKw} kW, so the rest of the wallbox's ${kw} kW goes unused. ${same}`;
   if (limit === 'source')
     return kind === 'ac'
-      ? `The socket is the limit. It supplies about ${kw} kW, far less than the car can convert. ${same}`
+      ? `The socket is the limit. It supplies ~${kw} kW, far less than the car can convert. ${same}`
       : `The charger is the limit. The battery could take more than ${kw} kW at this level.`;
   return level >= TARGET
-    ? 'The battery is the limit. A nearly full battery takes power slowly to protect its cells, so road trips usually unplug around 80%.'
+    ? 'The battery is the limit. A nearly full battery takes power slowly to protect its cells, so road trips usually unplug at ~80%.'
     : 'The battery is the limit. It takes only as much as its cells can safely absorb at this level.';
 }

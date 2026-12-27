@@ -11,13 +11,13 @@ import { speed } from '../../lib/units';
 const WHEELS = [72, 288];
 const limit = CAR.cityLimitKmh;
 const NOTES = [
-  ['normal', 'A battery with room to spare and at a mild temperature can take plenty of charge back.'],
-  ['full', 'A full battery may have little room, so the friction brakes can end up doing most of the slowing.'],
-  ['cold', 'A very cold battery can only charge slowly, so the friction brakes make up the difference.'],
+  ['normal', 'A mild battery with room to spare can take plenty of charge back.'],
+  ['full', 'A full battery may have little room, so the friction brakes can do most of the slowing.'],
+  ['cold', 'A very cold battery charges slowly, so the friction brakes make up the difference.'],
 ];
 const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Math.round(share(runTrip(b)) * 100));
 ---
-<Lab id="regen" step={4} title="Lifting off sends energy back" lead="When an electric car slows down, the wheels can drive the motor, which then works as a generator and puts charge back into the battery. This is called regenerative braking, or regen.">
+<Lab id="regen" step={4} title="Lifting off sends energy back" lead="As the car slows, its wheels drive the motor, which becomes a generator and recharges the battery. This is regenerative braking, or regen.">
   <div slot="stage" class="r-stage" data-mode="idle">
     <noscript>
       <style>.r-chart, .r-controls, .r-state, #regen .panel { display: none !important; } #regen .bench { grid-template-columns: minmax(0, 1fr) !important; }</style>
@@ -35,7 +35,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
         </g>
       </g>
       <path class="r-road" d="M0 141H360" />
-      <path class="r-dashes" id="regen-road" d="M0 148H360" />
       {WHEELS.map((x, n) => (
         <g>
           <circle class="r-tyre" cx={x} cy="118" r="25" />
@@ -105,27 +104,27 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
     <button type="button" class="btn btn-quiet" id="regen-reset"><RotateCcw class="icon" aria-hidden="true" />Start again</button>
     <div class="r-results">
       <h3>City trip results</h3>
-      <p class="small muted">A 20 second drive with two stops. Run it with each battery condition and compare the share recovered.</p>
+      <p class="small muted">A 20 second drive with two stops. Run it with each battery condition and compare.</p>
       <dl>
         <div><dt>Normal</dt><dd id="regen-result-normal">Not run yet</dd></div>
         <div><dt>Full</dt><dd id="regen-result-full">Not run yet</dd></div>
         <div><dt>Very cold</dt><dd id="regen-result-cold">Not run yet</dd></div>
       </dl>
     </div>
-    <p class="small muted">Simplified: a {CAR.massKg.toLocaleString('en')} kg car with typical air drag and tyre friction. The limits for a full or very cold battery are examples, and they differ from car to car. Wh means watt-hours, a unit of energy. 1,000 Wh make 1 kWh. kW means kilowatts, how fast energy is flowing.</p>
+    <p class="small muted">Simplified: a {CAR.massKg.toLocaleString('en')} kg car with typical air drag and tyre friction. Limits for a full or very cold battery differ from car to car. 1,000 watt-hours (Wh) make 1 kWh. Kilowatts (kW) measure how fast energy flows.</p>
   </div>
 
   <div class="r-about">
     <h3>Where the energy comes from</h3>
-    <p>A moving car stores energy in its motion. Ordinary brakes turn that energy into heat by rubbing pads against discs. With <Term to="Regenerative_braking">regen</Term>, the motor resists the wheels instead, and that resistance makes electricity.</p>
+    <p>A moving car carries <Term to="Kinetic_energy">kinetic energy</Term>. Ordinary brakes turn it into heat by rubbing pads against discs. With <Term to="Regenerative_braking">regen</Term>, the motor resists the wheels instead and makes electricity.</p>
   </div>
   <div class="r-about">
     <h3>Why you never get it all back</h3>
-    <p>Some energy has already gone into pushing air aside and flexing the tyres. A little more is lost each time it passes through the motor and electronics. Regen helps most in stop-and-go town driving.</p>
+    <p>Air drag and tyre friction have already used some, and the motor and electronics lose a little more. Regen helps most in stop-and-go town driving.</p>
   </div>
   <div class="r-about">
     <h3>When the brakes take over</h3>
-    <p>The motor can only slow the car so hard, so sudden braking still uses the <Term to="Brake">friction brakes</Term>. A full battery may have little room for more, and a very cold one can only charge slowly. Many cars then blend in the friction brakes so slowing feels the same. Others slow less when you lift off. Regen also fades out at walking pace, where the brakes finish the stop. The model above leaves that last part out.</p>
+    <p>Hard braking still needs the <Term to="Brake">friction brakes</Term>. A full or very cold battery can need them too. Many cars blend the two so slowing feels the same. Others slow less when you lift off. Regen also fades at walking pace, which the model above leaves out.</p>
   </div>
 </Lab>
 
@@ -136,7 +135,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
   .r-pillar { fill: var(--line-strong); }
   .r-glass { fill: var(--raised); stroke: var(--line-strong); stroke-width: 2; vector-effect: non-scaling-stroke; }
   .r-road { stroke: var(--line-strong); stroke-width: 2; }
-  .r-dashes { stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 18 14; }
   .r-tyre { fill: var(--raised); stroke: var(--ink); stroke-width: 7; }
   .r-spokes { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
   .r-hub { fill: var(--ink); }
@@ -208,7 +206,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
   const announce = announcer($('regen-status'));
   const wheels = [$('regen-wheel-0'), $('regen-wheel-1')];
   const words = ['state', 'speed', 'used', 'recovered', 'share', 'lost'].map((k) => $(`regen-${k}`));
-  const road = $('regen-road');
   const pulse = $('regen-drive-pulse');
   const back = $('regen-back');
   const heatLines = $('regen-heat');
@@ -281,7 +278,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
     distance += drive.v * dt;
     flow += dt * 36;
     wheels.forEach((w, n) => w.setAttribute('transform', `rotate(${((distance * 30) % 360).toFixed(1)} ${[72, 288][n]} 118)`));
-    road.style.strokeDashoffset = String((distance * 8) % 32);
     pulse.style.strokeDashoffset = String(-(flow % 14));
     back.style.strokeDashoffset = String(-(flow % 13));
     heatLines.style.transform = `translateY(${(Math.sin(flow / 5) * 2).toFixed(1)}px)`;

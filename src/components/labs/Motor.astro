@@ -17,7 +17,7 @@ const at = (deg: number, r: number) => ({
   y: +(-r * Math.cos((deg * Math.PI) / 180)).toFixed(1),
 });
 ---
-<Lab id="motor" step={3} title="The inverter and motor turn current into motion" lead="A battery only pushes current one way. An electric motor needs a magnetic field that goes round and round. The inverter, a very fast electronic switch, makes one from the other. Move the pedal and watch it respond.">
+<Lab id="motor" step={3} title="The inverter and motor turn current into motion" lead="A battery pushes current one way, but a motor needs a rotating magnetic field. The inverter, a very fast electronic switch, turns one into the other. Move the pedal and watch.">
   <div slot="stage" class="m-stage" data-flow="drive">
     <div class="m-flow" role="img" aria-label="Energy path. The battery sends direct current to the inverter. The inverter makes three alternating currents, A, B and C, each a third of a cycle apart. They power coils around a motor, making a magnetic field that turns and pulls a magnet rotor round with it.">
       <div class="m-dc">
@@ -82,7 +82,7 @@ const at = (deg: number, r: number) => ({
       <button type="button" class="btn btn-quiet" id="motor-step" hidden><StepForward class="icon" aria-hidden="true" />Step forward</button>
     </div>
     <p class="m-state"><span class="m-swatch" aria-hidden="true"></span><span id="motor-state">Driving: the battery is supplying current</span></p>
-    <p class="small muted m-note">Slowed down so you can see it: the current here alternates {MOTOR.slowdown} times slower than in a real car. The drawing has one pair of <Term to="Rotor_(electric)">rotor</Term> magnets. The rear motor of a Tesla Model 3 has {MOTOR.polePairs} pairs, so its current alternates {MOTOR.polePairs} times for each turn of the rotor.</p>
+    <p class="small muted m-note">Shown {MOTOR.slowdown} times slower than in a real car, with one pair of <Term to="Rotor_(electric)">rotor</Term> magnets. A Tesla Model 3 rear motor has {MOTOR.polePairs} pairs, so its current alternates {MOTOR.polePairs} times per turn of the rotor.</p>
   </div>
 
   <div slot="controls" class="m-controls">
@@ -98,28 +98,28 @@ const at = (deg: number, r: number) => ({
       <div><dt>Current alternates</dt><dd><span id="motor-hz">{Math.round(acHz(start.speed))}</span> <small>times a second</small></dd></div>
       <div><dt>Turning force</dt><dd><span id="motor-torque">{Math.round(Math.abs(start.torque) * 100)}%</span> <small id="motor-torque-kind">driving</small></dd></div>
     </dl>
-    <p class="small muted m-typical">Typical values: a {MOTOR.reduction} to 1 <Term to="Gear_train">reduction gear</Term> and wheels <span class="u-km">{Math.round(MOTOR.wheelDiameterM * 100)} cm</span><span class="u-mi">{Math.round(MOTOR.wheelDiameterM * 39.37)} inches</span> across. The {MOTOR.polePairs} pole pairs (pairs of north and south magnets) match a Tesla Model 3 rear motor. rpm means turns per minute. Turning force is a simplified figure, shown as a share of the motor's maximum.</p>
+    <p class="small muted m-typical">Typical values: a {MOTOR.reduction} to 1 <Term to="Gear_train">reduction gear</Term> and wheels <span class="u-km">{Math.round(MOTOR.wheelDiameterM * 100)} cm</span><span class="u-mi">{Math.round(MOTOR.wheelDiameterM * 39.37)} inches</span> across, and {MOTOR.polePairs} pole pairs (pairs of north and south magnets). rpm means turns per minute. Turning force is simplified, as a share of the maximum.</p>
   </div>
 
   <div class="m-about">
     <h3>What the inverter does</h3>
-    <p>The <Term to="Power_inverter">inverter</Term> is a set of switches that open and close thousands of times a second. By timing them, it turns the battery's <Term to="Direct_current">direct current</Term> into three <Term to="Alternating_current">alternating currents</Term> (current that keeps changing direction), one for each set of coils. Their timing is staggered by a third of a cycle.</p>
+    <p>The <Term to="Power_inverter">inverter</Term> opens and closes switches thousands of times a second. This turns the battery's <Term to="Direct_current">direct current</Term> into three <Term to="Alternating_current">alternating currents</Term>, one for each set of coils, staggered by a third of a cycle.</p>
   </div>
   <div class="m-about">
     <h3>Why the rotor follows</h3>
-    <p>Each coil becomes a magnet while current flows through it. Add the three together and you get one magnetic field that rotates. In the most common type of motor, shown here, the rotor carries permanent magnets, so it is dragged round after that field. The inverter senses where the rotor is and keeps the field about a quarter turn ahead, where the pull is strongest.</p>
+    <p>Current turns each coil into a magnet, and together the three make one rotating field. In the most common type of motor, shown here, the rotor carries permanent magnets and is dragged round after it. The inverter keeps the field roughly a quarter turn ahead, where the pull is strongest.</p>
   </div>
   <div class="m-about">
     <h3>Why it pulls hard from a standstill</h3>
-    <p>A petrol engine has to be spinning before it can pull, and pulls best in a narrow range of speeds. An electric motor can have nearly all of its turning force, called <Term to="Torque">torque</Term>, at zero speed, because the inverter can send a large current straight away.</p>
+    <p>A petrol engine has to be spinning before it can pull. An electric motor has nearly all of its turning force, called <Term to="Torque">torque</Term>, from zero speed, because the inverter can send a large current straight away.</p>
   </div>
   <div class="m-about">
     <h3>Why one gear is enough</h3>
-    <p>This motor works well from zero to more than 10,000 turns a minute, so most electric cars need no gearbox to change. A single fixed reduction gear lets the motor spin several times for each turn of the wheels.</p>
+    <p>The motor works well from zero to 10,000+ rpm, so most electric cars need only one fixed reduction gear. It lets the motor spin several times for each turn of the wheels.</p>
   </div>
   <div class="m-about">
     <h3>How reverse works</h3>
-    <p>There is no reverse gear. The inverter swaps the order of two of the three currents, the field turns the other way, and the motor runs backwards. In a real car you select reverse while stopped. Here you can switch while moving and watch it slow, stop and turn around.</p>
+    <p>There is no reverse gear. The inverter swaps two of the three currents, so the field and the motor turn the other way. Real cars only allow this at a stop or very low speed. Here you can try it while moving.</p>
   </div>
 </Lab>
 
