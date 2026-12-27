@@ -1,8 +1,9 @@
+import { prefs } from './prefs';
 import { play } from './sfx';
+import { toKm, toUnit, type Units } from './units';
 
 export const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
 
-/** Paints a Slider.astro track and its text without firing its callback. */
 export function paintSlider(input: HTMLInputElement, text: string) {
   const min = Number(input.min);
   input.style.setProperty('--fill', `${((Number(input.value) - min) / (Number(input.max) - min)) * 100}%`);
@@ -11,7 +12,6 @@ export function paintSlider(input: HTMLInputElement, text: string) {
   if (out) out.textContent = text;
 }
 
-/** Wires a Slider.astro by id. onInput receives the number and returns the text to show. */
 export function bindSlider(id: string, onInput: (value: number) => string) {
   const input = $<HTMLInputElement>(id);
   const run = () => paintSlider(input, onInput(Number(input.value)));
@@ -20,7 +20,27 @@ export function bindSlider(id: string, onInput: (value: number) => string) {
   return { input, refresh: run };
 }
 
-/** Wires a Segmented.astro by name. onChange also runs once with the initial value. */
+interface Scale { min: number; max: number; step: number }
+
+export function rescale(input: HTMLInputElement, { min, max, step }: Scale, value: number) {
+  Object.assign(input, { min, max, step });
+  input.value = String(value);
+}
+
+export function bindDistance(id: string, miles: Scale, onInput: (km: number) => void) {
+  const input = $<HTMLInputElement>(id);
+  const scales = { km: { min: Number(input.min), max: Number(input.max), step: Number(input.step) }, mi: miles };
+  let units: Units = 'km';
+  const slider = bindSlider(id, (v) => { onInput(toKm(v, units)); return `${v.toLocaleString('en')} ${units}`; });
+  prefs.watch((p) => {
+    if (p.units === units) return;
+    const km = toKm(Number(input.value), units);
+    units = p.units;
+    rescale(input, scales[units], toUnit(km, units));
+    slider.refresh();
+  });
+}
+
 export function bindSegmented<T extends string>(name: string, onChange: (value: T) => void) {
   const inputs = document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`);
   inputs.forEach((i) => {
@@ -32,7 +52,6 @@ export function bindSegmented<T extends string>(name: string, onChange: (value: 
   });
 }
 
-/** A live region that waits for the visitor to pause, so dragging does not flood a screen reader. */
 export function announcer(el: HTMLElement, delay = 600) {
   let timer = 0;
   return (text: string) => {
@@ -41,7 +60,6 @@ export function announcer(el: HTMLElement, delay = 600) {
   };
 }
 
-/** Runs draw(dt in seconds) on every frame, only while el is on screen and the tab is visible. */
 export function loopWhileVisible(el: Element, draw: (dt: number) => void) {
   let frame = 0;
   let last = 0;

@@ -1,0 +1,19 @@
+---
+import ArrowUp from '@lucide/astro/icons/arrow-up';
+import type { Sort } from '../../lib/sim/filter';
+import { SORT_WORDS } from './figures';
+
+interface Props { sort: Sort; label?: string }
+const { sort, label = SORT_WORDS[sort].label } = Astro.props;
+---
+<button type="button" data-sort={sort} data-label={label} data-way={sort === 'name' ? 'up' : undefined}><span>{sort === 'accel' ? 'Accel.' : label}</span><ArrowUp class="icon" aria-hidden="true" /></button>
+<style>
+  button { min-height: 1.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  button::after { content: ''; position: absolute; inset: 0; }
+  button :global(.icon) { position: absolute; top: 50%; right: 0; width: 0.9375rem; height: 0.9375rem; translate: 0 -50%; opacity: 0.4; }
+  button:hover { color: var(--ink); }
+  button:hover :global(.icon) { opacity: 0.8; }
+  button[data-way] { color: var(--link); font-weight: 600; }
+  button[data-way] :global(.icon) { opacity: 1; }
+  button[data-way='down'] :global(.icon) { rotate: 180deg; }
+</style>

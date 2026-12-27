@@ -1,0 +1,124 @@
+---
+import Tip from '../Tip.astro';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Snowflake from '@lucide/astro/icons/snowflake';
+import Sun from '@lucide/astro/icons/sun';
+import LabIcon from '../LabIcon.astro';
+import Segmented from '../Segmented.astro';
+import Slider from '../Slider.astro';
+import { anchor, fullName } from '../cars/format';
+import { carsOf, getBrands } from '../../lib/cars';
+import { distance, toKm } from '../../lib/units';
+import { makesTrip, stack } from '../../lib/sim/trip';
+
+const TRIP_KM = 300;
+const AXIS = { from: 50, to: 850 };
+const place = (km: number) => `${(((km - AXIS.from) / (AXIS.to - AXIS.from)) * 100).toFixed(2)}%`;
+const cars = carsOf(await getBrands()).sort((a, b) => a.everyday - b.everyday);
+const ranges = cars.map((c) => c.everyday);
+const levels = stack(ranges, 15);
+const height = Math.max(...levels) + 1;
+const count = ranges.filter((km) => makesTrip(km, TRIP_KM, false)).length;
+const ticks = [
+  ...[200, 400, 600, 800].map((n) => ({ unit: 'km', n, km: n })),
+  ...[100, 200, 300, 400, 500].map((n) => ({ unit: 'mi', n, km: toKm(n, 'mi') })),
+];
+---
+<section class="trip wrap" id="trip" aria-labelledby="trip-title" data-from={AXIS.from} data-to={AXIS.to}>
+  <div class="ask">
+    <div class="titled"><h2 id="trip-title">Could an electric car do your trip?</h2><Tip id="tip-trip" about="these estimates">Uses our own estimate of everyday range, down to an empty battery. Freezing weather means a ~20% drop. Leave some charge spare on a real trip.</Tip></div>
+    <p class="lead">Set the distance and see how many models get there on one full charge.</p>
+    <div class="set">
+      <Slider id="trip-km" label="Trip distance" min={50} max={800} step={10} value={TRIP_KM} text={distance(TRIP_KM, 'km')} />
+      <Segmented name="trip-weather" legend="Weather" value="mild" options={[{ value: 'mild', label: 'Mild', icon: Sun }, { value: 'freezing', label: 'Freezing', icon: Snowflake }]} />
+    </div>
+  </div>
+  <div class="answer">
+    <p class="count"><strong class="num" id="trip-count">{count}</strong> <span>of {ranges.length} models make it without stopping</span></p>
+    <p class="sr-only" role="status" id="trip-status"></p>
+    <div class="plot" id="trip-plot" aria-hidden="true">
+      <svg viewBox={`0 0 ${AXIS.to - AXIS.from} ${height}`} preserveAspectRatio="none">
+        <g transform={`translate(${-AXIS.from} 0)`}><g class="dots" id="trip-dots">
+          {ranges.map((km, i) => <path class:list={{ out: !makesTrip(km, TRIP_KM, false) }} d={`M${km} ${height - levels[i]! - 0.5}h.01`} data-km={km} data-href={`/cars/${cars[i]!.brandSlug}/#${anchor(cars[i]!)}`} data-name={fullName(cars[i]!.brand, cars[i]!.name)} data-erev={cars[i]!.powertrain === 'erev'} />)}
+        </g></g>
+      </svg>
+      <span class="mark" id="trip-mark" style={`left: ${place(TRIP_KM)}`}></span>
+      {ticks.map((t) => <span class={`tick u-${t.unit} small muted`} style={`left: ${place(t.km)}`}>{t.n}</span>)}
+    </div>
+    <p class="axis small muted">Each dot is one model, placed by its range in <span class="u-km">km</span><span class="u-mi">miles</span>. The line is your trip.</p>
+  </div>
+  <div class="more">
+    <a class="btn btn-lg" href="/learn/#range"><LabIcon id="range" />Try the range lab<ArrowRight class="icon" aria-hidden="true" /></a>
+    <a class="btn btn-quiet btn-lg" href="/cars/?sort=range">Longest ranges</a>
+  </div>
+</section>
+<style>
+  .titled { --title: var(--t-2xl); }
+  .trip { display: grid; gap: var(--s-6) var(--s-7); padding-top: var(--s-7); }
+  .trip > * { min-width: 0; }
+  .ask { display: grid; align-content: start; gap: var(--s-4); }
+  .ask p, .count { margin: 0; }
+  .axis { max-width: none; margin: var(--s-2) 0 0; }
+  .set { display: flex; flex-wrap: wrap; align-items: start; gap: var(--s-3) var(--s-5); }
+  .set :global(.slider) { flex: 1 1 13rem; }
+  .count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); font-weight: 500; }
+  .count strong { font-family: var(--display); font-size: var(--t-3xl); font-weight: 600; line-height: 1.1; color: var(--link); }
+  .plot { position: relative; margin-top: var(--s-4); padding-bottom: 1.75rem; }
+  .plot svg { display: block; width: 100%; height: 11rem; overflow: visible; border-bottom: 1.5px solid var(--line-strong); }
+  .dots { transform-origin: 0 0; }
+  .dots path { fill: none; stroke: var(--accent); stroke-width: 11; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .dots .out { stroke: var(--ink-2); stroke-opacity: 0.25; }
+  .dots path.on { stroke: var(--ink); stroke-opacity: 1; stroke-width: 17; }
+  .mark { position: absolute; top: -0.5rem; bottom: 1.75rem; width: 2px; margin-left: -1px; background: var(--ink); }
+  .mark::before { content: ''; position: absolute; top: 0; left: 50%; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--ink); translate: -50% -50%; }
+  .tick { position: absolute; bottom: 0; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  .more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); }
+  :global(html[data-motion='full']) .dots { transition: transform 0.5s var(--ease); }
+  :global(html[data-motion='full']) .dots path { transition: stroke 0.2s, stroke-opacity 0.2s, stroke-width 0.15s; }
+  @media (min-width: 60rem) { .trip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } .trip { grid-template-rows: auto 1fr; } .answer { grid-area: 1 / 2 / span 2; } .more { align-self: start; column-gap: var(--s-3); } .more .btn { padding-inline: 1.15rem; } }
+  @media (max-width: 47.99rem) { .plot svg { height: 7.5rem; } .dots path { stroke-width: 6; } .dots path.on { stroke-width: 11; } }
+  @media (forced-colors: active) { .dots path { stroke: CanvasText; } .dots .out { stroke: GrayText; } .dots path.on { stroke: Highlight; } .mark, .mark::before { background: Highlight; forced-color-adjust: none; } }
+</style>
+<script>
+  import { $, announcer, bindDistance, bindSegmented } from '../../lib/controls';
+  import { bindDotTip } from '../../lib/dot-tip';
+  import { prefs } from '../../lib/prefs';
+  import { play } from '../../lib/sfx';
+  import { distance } from '../../lib/units';
+  import { FREEZING_SHARE, makesTrip, reach } from '../../lib/sim/trip';
+
+  const section = $('trip');
+  const from = Number(section.dataset.from);
+  const to = Number(section.dataset.to);
+  const dots = $<SVGGElement>('trip-dots');
+  const cars = [...dots.children].map((el) => ({ el, km: Number((el as SVGPathElement).dataset.km) }));
+  const say = announcer($('trip-status'));
+  let km = 0;
+  let freezing = false;
+  let ready = false;
+
+  function render() {
+    let count = 0;
+    for (const car of cars) {
+      const ok = makesTrip(car.km, km, freezing);
+      car.el.classList.toggle('out', !ok);
+      if (ok) count++;
+    }
+    dots.style.transform = freezing ? `scaleX(${FREEZING_SHARE})` : '';
+    $('trip-mark').style.left = `${((km - from) / (to - from)) * 100}%`;
+    $('trip-count').textContent = String(count);
+    if (ready) say(`${count} of ${cars.length} models can drive ${distance(km, prefs.get().units)} without stopping.`);
+  }
+
+  bindDistance('trip-km', { min: 30, max: 500, step: 10 }, (value) => { km = value; render(); });
+  $('trip-km').addEventListener('change', () => play('tick'));
+  bindSegmented('trip-weather', (value) => { freezing = value === 'freezing'; render(); });
+  bindDotTip($('trip-plot'), {
+    dotsAt: () => [...dots.children],
+    label: (dot) => {
+      const d = (dot as SVGPathElement).dataset;
+      return { name: d.name!, href: d.href!, detail: `~${distance(Math.round(reach(Number(d.km), freezing) / 5) * 5, prefs.get().units)}${d.erev === 'true' ? ' on battery (hybrid)' : ''}` };
+    },
+  });
+  ready = true;
+</script>

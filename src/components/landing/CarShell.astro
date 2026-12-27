@@ -1,5 +1,4 @@
 ---
-// The painted body. The hero shows it closed; the take-apart section lifts it off, so both use this one drawing.
 import { CAR_BODY, CAR_GLASS, CAR_PILLAR, CAR_TRANSFORM } from '../../lib/car-shape';
 ---
 <g class="shell" transform={CAR_TRANSFORM}>
@@ -22,15 +21,14 @@ import { CAR_BODY, CAR_GLASS, CAR_PILLAR, CAR_TRANSFORM } from '../../lib/car-sh
 </g>
 <style>
   .paint { fill: light-dark(#f7faf8, #0a0b0a); stroke: light-dark(#10291b, #dadbda); stroke-width: 2; stroke-linejoin: round; }
-  .shade, .camera, .stalk, .spoiler { fill: light-dark(#15181a, #151616); }
+  .shade, .stalk, .spoiler { fill: light-dark(#15181a, #151616); }
+  .spoiler { stroke: light-dark(#15181a, #dadbda); stroke-width: 2; stroke-linejoin: round; }
   .glass { fill: light-dark(#202e2a, #0d0d0d); }
   .pillar { fill: light-dark(#0b100e, #202020); }
   .trim { fill: none; stroke: light-dark(#0b100e, #919392); stroke-width: 3; stroke-linejoin: round; }
-  .roofline { fill: none; stroke: light-dark(#b9cdc2, #5b5d5c); stroke-width: 1.5; stroke-linecap: round; }
   .seam { fill: none; stroke: light-dark(#8aa395, #838584); stroke-width: 1.6; stroke-linecap: butt; }
   .handle { fill: none; stroke: light-dark(#15181a, #7e807f); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
   .mirror { fill: light-dark(#f7faf8, #0a0b0a); stroke: light-dark(#10291b, #dadbda); stroke-width: 2; }
-  /* LED head and tail lamps: a dark lens with bright strips. */
   .lamp, .tail { fill: #15181a; }
   .drl, .brake, .bar { fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .drl { stroke: #fff6cc; stroke-width: 3; filter: drop-shadow(0 0 4px #ffe66b); }

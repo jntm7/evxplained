@@ -1,0 +1,58 @@
+---
+interface Props { kind: 'body' | 'charging' | 'battery' | 'inverter' | 'motor' | 'regen' }
+const { kind } = Astro.props;
+---
+<span class={`watermark ${kind}`} aria-hidden="true">
+  {kind === 'body' && <>
+    <svg class="up" viewBox="0 0 100 100"><path d="M50 10L92 30L50 50L8 30Z" /></svg>
+    <svg viewBox="0 0 100 100"><path d="M8 50L50 70L92 50" /></svg>
+    <svg class="down" viewBox="0 0 100 100"><path d="M8 70L50 90L92 70" /></svg>
+  </>}
+  {kind === 'charging' && <>
+    <svg class="in" viewBox="0 0 100 100"><path d="M2 50H14M14 24H24C38 24 44 36 44 50S38 76 24 76H14ZM44 39H55M44 61H55" /></svg>
+    <svg viewBox="0 0 100 100"><path d="M98 50H88M88 24H80C66 24 60 36 60 50S66 76 80 76H88Z" /></svg>
+  </>}
+  {kind === 'battery' && <>
+    <svg viewBox="0 0 100 100"><rect x="4" y="18" width="82" height="64" rx="9" /><path d="M96 40V60" /></svg>
+    {[0, 1, 2].map((i) => <svg class="cell" style={`--i: ${i}`} viewBox="0 0 100 100"><rect class="solid" x={16 + i * 21} y="31" width="16" height="38" rx="2" /></svg>)}
+  </>}
+  {kind === 'inverter' && <svg class="wave" viewBox="0 0 100 100"><path d="M-10 50q15-60 30 0t30 0t30 0t30 0t30 0t30 0t30 0" /></svg>}
+  {kind === 'motor' && <>
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" /><circle class="coil" cx="50" cy="50" r="34" pathLength="120" /></svg>
+    <svg class="spin" viewBox="0 0 100 100"><circle cx="50" cy="50" r="19" /><path d="M50 31V69M31 50H69" /></svg>
+  </>}
+  {kind === 'regen' && <>
+    <svg class="back" viewBox="0 0 100 100"><path d="M10 50A40 40 0 1 0 50 10A43 43 0 0 0 20 22L11 31M11 8V31H34" /></svg>
+    <svg viewBox="0 0 100 100"><path class="solid thin" d="M55 28L36 54H50L45 72L64 46H50Z" /></svg>
+  </>}
+</span>
+<style>
+  .watermark { position: absolute; z-index: -1; top: 50%; left: -11%; width: 116%; aspect-ratio: 1; translate: 0 -50%; rotate: -9deg; opacity: 0.07; pointer-events: none; }
+  .inverter { overflow: clip; mask-image: linear-gradient(90deg, #0000, #000 18% 82%, #0000); }
+  .coil { stroke-width: 11; stroke-linecap: butt; stroke-dasharray: 6 4; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .solid { fill: currentColor; }
+  .thin { stroke-width: 3; }
+
+  @media (max-width: 59.99rem) and (min-height: 32.01rem) { .watermark { left: 50%; width: min(92%, 30rem); translate: -50% -50%; } }
+  @media (forced-colors: active) { .watermark { display: none; } }
+  @supports (animation-timeline: view()) {
+    :global(html[data-motion='full']) .watermark { animation: mark-drift 1s linear both; animation-timeline: --step; }
+    :global(html[data-motion='full']) :is(.up, .down, .in, .cell, .wave, .spin, .back) { animation: 1s linear both; animation-timeline: --step; }
+    :global(html[data-motion='full']) .up { animation-name: mark-up; }
+    :global(html[data-motion='full']) .down { animation-name: mark-down; }
+    :global(html[data-motion='full']) .in { animation-name: mark-in; animation-range: cover 25% cover 55%; }
+    :global(html[data-motion='full']) .cell { animation-name: mark-fill; animation-range: cover calc(30% + var(--i) * 9%) cover calc(38% + var(--i) * 9%); }
+    :global(html[data-motion='full']) .wave { animation-name: mark-slide; }
+    :global(html[data-motion='full']) .spin { animation-name: mark-spin; }
+    :global(html[data-motion='full']) .back { animation-name: mark-back; }
+  }
+  @keyframes mark-drift { from { transform: translateY(1.5rem); } to { transform: translateY(-1.5rem); } }
+  @keyframes mark-up { from { transform: translateY(12%); } to { transform: translateY(-10%); } }
+  @keyframes mark-down { from { transform: translateY(-12%); } to { transform: translateY(10%); } }
+  @keyframes mark-in { from { transform: translateX(-10%); } }
+  @keyframes mark-fill { from { opacity: 0; } }
+  @keyframes mark-slide { from { transform: none; } to { transform: translateX(-60%); } }
+  @keyframes mark-spin { to { transform: rotate(1turn); } }
+  @keyframes mark-back { from { transform: rotate(120deg); } to { transform: rotate(-120deg); } }
+</style>

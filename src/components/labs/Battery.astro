@@ -16,7 +16,7 @@ const perStep = packFigures(kwh + PACK_KWH.step, level, chem).kg - now.kg;
 const slots = Array.from({ length: PACK_KWH.max / KWH_PER_MODULE }, (_, i) => ({ x: 98 + Math.floor(i / 4) * 34.5, y: 47 + (i % 4) * 34.5 }));
 const n = (v: number) => v.toLocaleString('en');
 ---
-<Lab id="battery" step={1} title="The battery stores the energy" lead="An electric car carries a large battery under its floor. Change its size, how full it is and what it is made of.">
+<Lab id="battery" step={1} title="The battery stores the energy" lead="The battery pack sits under the floor. Change its size, charge and chemistry.">
   <figure slot="stage">
     <svg viewBox="0 0 400 230" role="img" id="bat-svg"
       aria-label={`Top view of a car. Its battery pack has ${now.modules} modules under the floor, charged to ${level}%.`}>
@@ -40,9 +40,9 @@ const n = (v: number) => v.toLocaleString('en');
       ))}
     </svg>
     <figcaption class="small muted">
-      The front of the car is on the right. Each block is one module holding {KWH_PER_MODULE} kWh.{' '}
+      The front is on the right. Each block is a {KWH_PER_MODULE} kWh module.{' '}
       <span id="bat-caption">{now.modules} modules, {level}% full.</span>{' '}
-      A kWh (<Term to="Kilowatt-hour">kilowatt-hour</Term>) is the amount of energy a 1 kW appliance uses in an hour.
+      A kWh (<Term to="Kilowatt-hour">kilowatt-hour</Term>) is the energy a 1 kW appliance uses in an hour.
     </figcaption>
   </figure>
 
@@ -55,35 +55,34 @@ const n = (v: number) => v.toLocaleString('en');
   <div slot="readouts" class="out">
     <dl class="readouts">
       <div><dt>Distance at this charge</dt><dd id="bat-km"><Distance km={now.km} /></dd></div>
-      <div><dt>Pack weight, about</dt><dd id="bat-kg">{n(now.kg)} kg</dd></div>
-      <div><dt>Cells in the pack, about</dt><dd id="bat-cells">{n(now.cells)}</dd></div>
+      <div><dt>Pack weight</dt><dd id="bat-kg">~{n(now.kg)} kg</dd></div>
+      <div><dt>Cells in the pack</dt><dd id="bat-cells">~{n(now.cells)}</dd></div>
       <div><dt>Typical full charge cycles</dt><dd id="bat-cycles">{n(now.cycles[0])} to {n(now.cycles[1])}</dd></div>
     </dl>
     <p>
-      At this size an LFP pack is about <strong id="bat-heavier">{heavier} kg</strong> heavier than an NMC pack.
-      Each extra {PACK_KWH.step} kWh adds about <strong id="bat-step">{perStep} kg</strong> for the car to carry.
+      At this size, LFP is <strong id="bat-heavier">~{heavier} kg</strong> heavier than NMC.
+      Each extra {PACK_KWH.step} kWh adds <strong id="bat-step">~{perStep} kg</strong>.
     </p>
     <p class="small muted">
-      Simplified, using typical values rather than any one car. Distance assumes <span class="u-km">{consumption(KWH_PER_100KM, 'km')}</span><span class="u-mi">{consumption(KWH_PER_100KM, 'mi')}</span>.
+      Simplified, with typical values. Distance assumes <span class="u-km">{consumption(KWH_PER_100KM, 'km')}</span><span class="u-mi">{consumption(KWH_PER_100KM, 'mi')}</span>.
       Cell count assumes <span id="bat-cell">{chem} cells of {CHEMISTRIES[chem].cellVolts} V and {CHEMISTRIES[chem].cellAh} Ah ({cellKwh(chem).toFixed(2)} kWh each)</span>.
-      A charge cycle is one full battery's worth of charging, whether done at once or in parts.
+      A charge cycle is one full battery's worth of charging, at once or in parts.
     </p>
   </div>
 
   <div class="note">
     <h3>Cell, module, pack</h3>
-    <p>A cell is one sealed battery, a bigger relative of the one in a phone. A module is a group of cells wired and clamped together. The pack is all the modules in a protective case, with cooling and a computer that watches over the cells.</p>
-    <p>Some newer packs leave out the modules and place cells straight into the case, which saves space. This is called cell-to-pack.</p>
+    <p>A cell is one sealed battery. A module is a group of cells wired together. The pack holds the modules in a protective case, with cooling and a battery management system that monitors the cells. Cell-to-pack designs skip the modules to save space.</p>
   </div>
   <div class="note">
     <h3>LFP or NMC</h3>
-    <p>LFP stands for <Term to="Lithium_iron_phosphate_battery">lithium iron phosphate</Term>. It uses no nickel or cobalt, usually costs less, copes well with being charged full and survives more charge cycles. It is also harder to set on fire. The price is weight: it holds less energy per kilogram, and it charges more slowly when very cold.</p>
-    <p>NMC stands for <Term to="Lithium_nickel_manganese_cobalt_oxides">nickel manganese cobalt</Term>. It packs more energy into each kilogram, so the car can be lighter or travel farther. It costs more, and many makers advise stopping around 80% for daily use.</p>
+    <p>LFP stands for <Term to="Lithium_iron_phosphate_battery">lithium iron phosphate</Term>. It needs no nickel or cobalt and usually costs less. It lasts more charge cycles, copes well with full charges and is harder to set on fire. In return it has a lower energy density (less energy per kilogram) and charges more slowly when very cold.</p>
+    <p>NMC stands for <Term to="Lithium_nickel_manganese_cobalt_oxides">nickel manganese cobalt</Term>. Its higher energy density makes the car lighter or lets it travel farther. It costs more, and many makers advise stopping at ~80% for daily use.</p>
   </div>
   <div class="note">
     <h3>How long a battery lasts</h3>
-    <p>A battery slowly holds less as it ages. It rarely stops working all at once. A <a href="https://www.geotab.com/press-release/ev-battery-health-degradation-fast-charging-study/" target="_blank" rel="noopener">2026 study of 22,700 electric cars</a> found an average loss of 2.3% a year. Heat, frequent fast charging and sitting full for long periods speed this up.</p>
-    <p>Cycles add up slowly. At <span class="u-km">300 km</span><span class="u-mi">200 miles</span> per charge, even 1,000 full cycles is <span class="u-km">300,000 km</span><span class="u-mi">200,000 miles</span> of driving. Many makers guarantee the battery for about eight years.</p>
+    <p>Batteries fade slowly rather than fail at once. This is called degradation. A <a href="https://www.geotab.com/press-release/ev-battery-health-degradation-fast-charging-study/" target="_blank" rel="noopener">2026 study of 22,700 electric cars</a> found an average loss of 2.3% a year. Heat, frequent fast charging and long periods at full charge speed it up.</p>
+    <p>At <span class="u-km">300 km</span><span class="u-mi">200 miles</span> per charge, even 1,000 full cycles is <span class="u-km">300,000 km</span><span class="u-mi">200,000 miles</span> of driving. Many makers guarantee the battery for ~8 years.</p>
   </div>
 </Lab>
 
@@ -116,15 +115,15 @@ const n = (v: number) => v.toLocaleString('en');
     fills.forEach((r) => (r.style.transform = `scaleY(${level / 100})`));
     kmSpan.textContent = distance(f.km, 'km');
     miSpan.textContent = distance(f.km, 'mi');
-    kg.textContent = `${n(f.kg)} kg`;
-    cells.textContent = n(f.cells);
+    kg.textContent = `~${n(f.kg)} kg`;
+    cells.textContent = `~${n(f.cells)}`;
     cycles.textContent = `${n(f.cycles[0])} to ${n(f.cycles[1])}`;
     caption.textContent = `${f.modules} modules, ${level}% full.`;
     const c = CHEMISTRIES[chem];
     cell.textContent = `${chem} cells of ${c.cellVolts} V and ${c.cellAh} Ah (${cellKwh(chem).toFixed(2)} kWh each)`;
-    heavier.textContent = `${packFigures(kwh, level, 'LFP').kg - packFigures(kwh, level, 'NMC').kg} kg`;
+    heavier.textContent = `~${packFigures(kwh, level, 'LFP').kg - packFigures(kwh, level, 'NMC').kg} kg`;
     const near = kwh < PACK_KWH.max ? kwh + PACK_KWH.step : kwh - PACK_KWH.step;
-    step.textContent = `${Math.abs(packFigures(near, level, chem).kg - f.kg)} kg`;
+    step.textContent = `~${Math.abs(packFigures(near, level, chem).kg - f.kg)} kg`;
     svg.setAttribute('aria-label', `Top view of a car. Its battery pack has ${f.modules} modules under the floor, charged to ${level}%.`);
     if (ready) say(`${kwh} kWh ${chem} pack at ${level}%: about ${distance(f.km, document.documentElement.dataset.units === 'mi' ? 'mi' : 'km')}, ${n(f.kg)} kg.`);
   }

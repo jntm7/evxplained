@@ -1,37 +1,81 @@
 ---
 import CircleHelp from '@lucide/astro/icons/circle-question-mark';
-import { EVERYDAY_FACTOR } from '../../lib/cars';
+import X from '@lucide/astro/icons/x';
+import PlugZap from '@lucide/astro/icons/plug-zap';
+import LabIcon from '../LabIcon.astro';
+import Pic from '../Pic.astro';
+import BarKey from './BarKey.astro';
+import { FIGURES, PRICE_ORDER } from './figures';
 
-const off = (cycle: 'WLTP' | 'CLTC' | 'MIDC' | 'WLTC') => Math.round((1 - EVERYDAY_FACTOR[cycle]) * 100);
+interface Props { sorts?: boolean; compact?: boolean }
+const { sorts = false, compact = false } = Astro.props;
 ---
-<details class="key">
-  <summary><CircleHelp class="icon" aria-hidden="true" />How to read these figures</summary>
-  <div class="body">
-    <p>Each market measures range with its own official test, so the figures cannot be compared directly. EPA is the United States test, WLTP the European one, CLTC the Chinese one and MIDC the Indian one.</p>
-    <p>To line cars up, this site makes its own estimate of everyday range. It keeps EPA and Korean figures as they are, and takes about {off('WLTP')}% off WLTP, {off('WLTC')}% off Japan's WLTC, {off('MIDC')}% off MIDC and {off('CLTC')}% off CLTC. Your own range depends on speed, weather and load.</p>
-    <ul>
-      <li><span class="swatch solid" aria-hidden="true"></span>Solid: our everyday estimate</li>
-      <li><span class="swatch hatched" aria-hidden="true"></span>Hatched: the extra distance in the official test figure</li>
-      <li><span class="swatch tick" aria-hidden="true"></span>Outlined dot in the brand list: electric-only range of a car with a petrol generator</li>
-    </ul>
-    <p>Battery size is in kilowatt-hours (kWh), the energy it holds. Peak charging is in kilowatts (kW), the most power the car takes from a direct current (DC) fast charger. LFP (lithium iron phosphate) and NMC or NCA (nickel-based) are kinds of lithium battery. Acceleration is 0 to 100 km/h, or 0 to 60 mph for some cars. Prices are for each car's own market. Each model shows one price, for one version. Prices may vary by trim.</p>
-    <p>A dash or "Not listed" means we found no reliable figure for that version. The maker may publish one.</p>
-    <p><a href="/how-it-works/#range">See what changes an electric car's range</a></p>
+<div class:list={['key', { compact }]}>
+  <button class="ask" type="button" popovertarget="figures" aria-haspopup="dialog"><CircleHelp class="icon" aria-hidden="true" /><span class:list={{ 'sr-only': compact }}>How to read these figures</span></button>
+  <div id="figures" popover role="dialog" aria-labelledby="figures-title" data-glass>
+    <div class="head">
+      <h2 id="figures-title">How to read these figures</h2>
+      <button class="close" type="button" popovertarget="figures" popovertargetaction="hide" aria-label="Close"><X class="icon" aria-hidden="true" /></button>
+    </div>
+    <dl>
+      {Object.entries(FIGURES).map(([id, f]) => <div><dt><Pic id={`spec-${id}`} />{f.label}</dt><dd>{f.text}{sorts && id === 'price' && ` ${PRICE_ORDER}`}{id === 'range' && <BarKey />}</dd></div>)}
+    </dl>
+    <p class="muted">A dash or “Not listed” means we found no reliable figure.</p>
+    <p class="more"><a class="btn" href="/learn/#range-tests"><LabIcon id="range" />Range tests</a><a class="btn btn-quiet" href="/charging/"><PlugZap class="icon" aria-hidden="true" />Charging guide</a></p>
   </div>
-</details>
+</div>
+<script>
+  import { onOpen, placeBy } from '../../lib/popover';
+  import { play } from '../../lib/sfx';
+  const panel = document.getElementById('figures')!;
+  const button = document.querySelector<HTMLElement>('[popovertarget="figures"]')!;
+  const wide = matchMedia('(min-width: 48rem)');
+
+  onOpen(panel, () => {
+    play('tap');
+    if (wide.matches) placeBy(button, panel);
+    else panel.style.cssText = '';
+  });
+</script>
 <style>
-  .key { margin-block: var(--s-3) var(--s-4); max-width: 46rem; }
-  summary { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--control); font-weight: 500; cursor: pointer; font-size: var(--t-sm); color: var(--link); }
-  .body { padding: var(--s-4) var(--s-5); margin-top: var(--s-2); background: var(--surface); border-radius: var(--r-control); }
-  ul { list-style: none; padding: 0; margin: 0 0 1em; display: grid; gap: var(--s-2); }
-  li { display: flex; align-items: center; gap: var(--s-3); }
-  .swatch { flex: none; width: 2.5rem; height: 0.875rem; border-radius: 3px; border: 2px solid var(--accent); }
-  .solid { background: var(--accent); }
-  .tick { width: 0.75rem; height: 0.75rem; border-radius: 50%; margin-inline: 0.875rem; }
-  .hatched { background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, transparent 1.5px 5px); }
-  @media (forced-colors: active) {
-    .swatch { forced-color-adjust: none; border-color: CanvasText; }
-    .solid { background: CanvasText; }
-    .hatched { background: repeating-linear-gradient(135deg, CanvasText 0 1.5px, Canvas 1.5px 5px); }
+  .key { margin-block: var(--s-3) var(--s-4); }
+  .ask { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--control); padding: 0; border: 0; background: none; font: inherit; font-weight: 500; cursor: pointer; font-size: var(--t-sm); color: var(--link); }
+  .compact { margin: 0; }
+  .compact .ask { justify-content: center; width: var(--control); border-radius: 50%; }
+  .compact .ask :global(.icon) { width: 1.25rem; height: 1.25rem; }
+  .compact .ask:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .ask:hover { text-decoration: underline; }
+  #figures {
+    position: fixed; inset: 0; margin: auto; height: fit-content; width: min(30rem, 100vw - 2 * var(--gutter)); max-height: calc(100dvh - 0.75rem); padding: 0 1.25rem 1.25rem; border: 0; border-radius: 1.5rem;
+    color: var(--ink); font-size: var(--t-sm); overflow: auto; overscroll-behavior: contain;
+  }
+  :global(html:not([data-contrast='more'])) #figures { --glass-sheet: light-dark(rgb(246 251 248 / 0.92), rgb(27 30 28 / 0.92)); }
+  html[data-motion='full'] #figures { transition: scale 0.4s var(--spring), opacity 0.15s, display 0.15s allow-discrete, overlay 0.15s allow-discrete; }
+  html[data-motion='full'] #figures:not(:popover-open) { opacity: 0; scale: 0.95; }
+  @starting-style { html[data-motion='full'] #figures:popover-open { opacity: 0; scale: 0.9; } }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-3); margin-bottom: var(--s-2); }
+  h2 { font-size: var(--t-md); }
+  .close { display: grid; place-items: center; flex: none; width: var(--control); height: var(--control); margin-right: -0.6rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .close:hover { background: var(--raised); }
+  #figures p { max-width: none; }
+  #figures > p:last-child { margin-bottom: 0; }
+  dl { display: grid; gap: var(--s-3); margin: 0 0 var(--s-3); }
+  dl div { display: grid; grid-template-columns: 8.25rem minmax(0, 1fr); gap: 0 var(--s-3); }
+  dt { display: flex; align-items: center; gap: var(--s-2); align-self: start; font-weight: 600; }
+  dd { margin: 0; }
+  .more { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  @media (max-width: 29.99rem) {
+    dl { gap: var(--s-2); }
+    dl div { display: block; }
+    dt { display: inline-flex; margin-right: var(--s-1); vertical-align: top; }
+    dd { display: inline; }
+    .more .btn { flex: 1 1 auto; padding-inline: 0.75rem; }
+  }
+  @media (max-height: 41rem) { #figures > .muted { display: none; } }
+  @media (max-width: 22rem) { .more :global(.icon) { display: none; } }
+  @media (max-height: 29.99rem) and (min-width: 40rem) {
+    #figures { width: min(48rem, 100vw - 2 * var(--gutter)); }
+    dl { grid-template-columns: 1fr 1fr; gap: var(--s-1) var(--s-5); }
+    dl div:first-child { grid-column: 1 / -1; }
   }
 </style>

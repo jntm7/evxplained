@@ -1,58 +1,89 @@
 ---
 import { REGIONS } from '../../data/schema';
-import ChevronRight from '@lucide/astro/icons/chevron-right';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Tip from '../Tip.astro';
 import Pic from '../Pic.astro';
 import { REGION_PIC } from '../../lib/pics';
 import { carsOf, getBrands } from '../../lib/cars';
+import { toKm } from '../../lib/units';
 
-const AXIS_KM = 850;
+const AXIS = { from: 100, to: 850 };
+const place = (km: number) => `${(((km - AXIS.from) / (AXIS.to - AXIS.from)) * 100).toFixed(2)}%`;
+const ticks = [
+  ...[100, 350, 600, 850].map((n) => ({ unit: 'km', n, km: n })),
+  ...[100, 200, 300, 400, 500].map((n) => ({ unit: 'mi', n, km: toKm(n, 'mi') })),
+];
 const brands = await getBrands();
 const cars = carsOf(brands);
 const rows = REGIONS.map((region) => {
   const own = cars.filter((c) => c.region === region);
   const makers = brands.filter((b) => b.region === region);
-  return { region, makers: makers.length, count: own.length, names: makers.map((b) => b.name).join(', '), dots: own.map((c) => `M${Math.min(c.everyday, AXIS_KM)} 10h.01`).join('') };
+  return { region, makers: makers.length, count: own.length, names: makers.map((b) => b.name).join(', '), dots: own.map((c) => `M${Math.min(Math.max(c.everyday, AXIS.from), AXIS.to)} 10h.01`).join('') };
 }).filter((r) => r.count).sort((a, b) => b.count - a.count);
 ---
 <section class="market" aria-labelledby="market-title">
   <div class="wrap">
-    <h2 id="market-title" class="reveal">{cars.length} electric cars from {brands.length} brands</h2>
-    <p class="lead reveal">Each dot is one model, placed by how far it goes in everyday driving. That is our own estimate, because official tests in China, Europe and the US do not agree. Pick a region to see its brands.</p>
+    <div class="intro reveal">
+      <div>
+        <div class="titled"><h2 id="market-title">{cars.length} electric cars from {brands.length} brands</h2><Tip id="tip-market" about="range">Range is our own estimate, because official tests in China, Europe and the US do not agree.</Tip></div>
+        <p class="lead">Each dot is one model, placed by how far it goes in everyday driving.</p>
+      </div>
+      <a class="btn btn-lg" href="/cars/">Explore all cars<ArrowRight class="icon" aria-hidden="true" /></a>
+    </div>
     <ul>
       {rows.map((r) => (
         <li class="reveal">
-          <a href={`/cars/?region=${encodeURIComponent(r.region)}`}>
-            <span class="head"><Pic id={REGION_PIC[r.region]} /><span class="name">{r.region}</span></span>
+          <a class="card" href={`/cars/?region=${encodeURIComponent(r.region)}`}>
+            <span class="head"><Pic id={REGION_PIC[r.region]} /><span class="name">{r.region}</span><span class="go"><ArrowRight class="icon" aria-hidden="true" /></span></span>
             <span class="num total"><strong>{r.count}</strong> {r.count === 1 ? 'model' : 'models'} from {r.makers} {r.makers === 1 ? 'brand' : 'brands'}</span>
             <span class="small muted">{r.names}</span>
             <span class="range" aria-hidden="true">
-              <svg viewBox={`0 0 ${AXIS_KM} 20`} preserveAspectRatio="none"><path class="axis" d={`M0 10H${AXIS_KM}`} /><path class="dots" d={r.dots} /></svg>
-              <span class="ends small muted"><span>0</span><span><span class="u-km">{AXIS_KM} km range</span><span class="u-mi">{Math.round(AXIS_KM * 0.621371)} mi range</span></span></span>
+              <span class="small muted">Range (<span class="u-km">km</span><span class="u-mi">miles</span>)</span>
+              <span class="plot">
+                {ticks.map((t) => <span class={`tick u-${t.unit}`} style={`left: ${place(t.km)}`}><span class="small muted">{t.n}</span></span>)}
+                <svg viewBox={`${AXIS.from} 0 ${AXIS.to - AXIS.from} 20`} preserveAspectRatio="none"><path class="axis" d={`M${AXIS.from} 10H${AXIS.to}`} /><path class="dots" d={r.dots} /></svg>
+              </span>
             </span>
-            <span class="more"><span>Explore {r.region}</span><ChevronRight class="icon" aria-hidden="true" /></span>
           </a>
         </li>
       ))}
     </ul>
-    <a class="btn reveal" href="/cars/">Explore all brands</a>
   </div>
 </section>
 <style>
-  .market { padding-block: var(--s-8); background: var(--surface); margin-top: var(--s-7); }
-  h2 { margin-bottom: var(--s-3); }
-  ul { list-style: none; margin: var(--s-6) 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: var(--s-4); }
+  .market { padding-block: var(--s-8); }
+  .titled { --title: var(--t-2xl); }
+  .intro { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--s-4) var(--s-6); }
+  .intro p { margin: 0; }
+  ul { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: var(--s-4); }
   li { display: grid; min-width: 0; }
-  li a { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; padding: var(--s-5); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-bench); color: var(--ink); text-decoration: none; }
-  li a:hover { border-color: var(--accent); }
-  li a:hover .more { text-decoration: underline; text-underline-offset: 0.2em; }
+  li a { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; padding: var(--s-5); color: var(--ink); text-decoration: none; }
+  .go { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; margin-left: auto; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); color: var(--link); }
+  li a:is(:hover, :focus-visible) .go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  :global(html[data-motion='full']) .go { transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
   .head { display: flex; align-items: center; gap: var(--s-3); }
   .name { min-width: 0; overflow-wrap: anywhere; font-family: var(--display); font-weight: 600; font-size: var(--t-xl); line-height: 1.2; }
   .total strong { font-weight: 600; font-size: var(--t-lg); }
-  .range { display: grid; gap: var(--s-1); margin-top: auto; padding-inline: 0.4rem; }
-  .ends { display: flex; justify-content: space-between; }
-  .more { display: inline-flex; align-items: center; gap: var(--s-1); font-weight: 600; color: var(--link); }
-  .range svg { width: 100%; height: 1.5rem; overflow: visible; }
+  .range { display: grid; gap: var(--s-1); margin-top: auto; }
+  .plot { position: relative; display: block; margin-inline: 0.9rem; padding-bottom: 1.6rem; }
+  .tick { position: absolute; top: 0; bottom: 0; width: 0; }
+  .tick::before { content: ''; position: absolute; inset: 0 auto 1.5rem -0.5px; border-left: 1px dashed var(--line-strong); }
+  .tick > span { position: absolute; bottom: 0; left: 0; transform: translateX(-50%); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .range svg { position: relative; display: block; width: 100%; height: 1.5rem; overflow: visible; }
   path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
   .axis { stroke: var(--line); stroke-width: 2; }
   .dots { stroke: var(--accent); stroke-width: 11; stroke-opacity: 0.62; }
+  .market > .wrap { container-type: inline-size; }
+  @container (min-width: 66rem) {
+    ul { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    li { grid-column: span 3; }
+    li:nth-child(-n + 3) { grid-column: span 4; }
+    li:nth-child(n + 4) a { padding-inline: 1.25rem; }
+    li:nth-child(n + 4) .head { gap: var(--s-2); }
+    li:nth-child(n + 4) .name { font-size: var(--t-lg); }
+  }
+  @container (min-width: 39rem) and (max-width: 65.99rem) {
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
 </style>

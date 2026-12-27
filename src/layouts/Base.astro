@@ -1,11 +1,19 @@
 ---
 import '../styles/global.css';
 import boot from '../lib/prefs-boot.js?raw';
+import Pic from '../components/Pic.astro';
 import Header from '../components/Header.astro';
 import Settings from '../components/Settings.astro';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  listed?: boolean;
+}
+const { title, description, listed = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const REPO = 'https://github.com/jntm7/evxplained';
+const image = new URL('/share.png', Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -14,6 +22,21 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {listed ? (
+      <Fragment>
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="EVxplained" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1280" />
+        <meta property="og:image:height" content="640" />
+        <meta property="og:image:alt" content="EVxplained: a car body lifted off its battery, inverter and motor." />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    ) : <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#eef7f1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#191b1a" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -26,9 +49,17 @@ const { title, description } = Astro.props;
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
     <footer>
-      <div class="wrap">
-        <p>EVxplained explains electric cars and lists models from makers around the world. It is not affiliated with any car maker.</p>
-        <p class="muted small">Specifications were checked in December 2026 and change often. Confirm them with the maker before you buy.</p>
+      <div class="wrap foot">
+        <span class="car" aria-hidden="true"><Pic id="body-sedan" /></span>
+        <p>Not affiliated with or endorsed by any car maker. Brand and model names belong to their respective owners. Specifications were checked in December 2026 and change often, so confirm them with the maker before you buy.</p>
+        <div class="own">
+          <p>© 2026 Jonathan Tam</p>
+          <p class="links"><a href={`${REPO}/blob/main/LICENSE`} target="_blank" rel="noopener">MIT License</a>
+          <a class="repo" href={REPO} target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+            GitHub
+          </a></p>
+        </div>
       </div>
     </footer>
     <Settings />
@@ -36,5 +67,20 @@ const { title, description } = Astro.props;
 </html>
 <style>
   main:focus { outline: none; }
-  footer { margin-top: var(--s-8); padding-block: var(--s-6); background: var(--surface); border-top: 1px solid var(--line); }
+  footer { margin-top: var(--s-8); padding-bottom: var(--s-6); }
+  .foot { position: relative; container-type: inline-size; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4) var(--s-7); padding-top: var(--s-5); background: var(--fade-line) top / 100% 1.5px no-repeat; font-size: var(--t-sm); color: var(--ink-2); }
+  .foot p { margin: 0; }
+  .car { position: absolute; bottom: calc(100% - 1.5px); left: 0; color: var(--link); pointer-events: none; }
+  .car :global(.pic) { display: block; width: 2.75rem; height: 1.03125rem; }
+  @supports (animation-timeline: scroll()) {
+    :global(html[data-motion='full']) .car { animation: drive 1s linear both; animation-timeline: scroll(root block); animation-range: calc(100% - 14rem) 100%; }
+  }
+  @keyframes drive { to { transform: translateX(calc(100cqw - 100%)); } }
+  .foot > p { flex: 1 1 49rem; max-width: none; text-wrap: balance; }
+  .own a { color: var(--ink); text-underline-offset: 0.2em; }
+  .own a:hover { color: var(--link); }
+  .links { display: flex; align-items: center; gap: var(--s-4); }
+  .links a { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 1.75rem; }
+  @media (pointer: coarse) { .links a { min-height: 2.75rem; } }
+  @media (min-width: 70rem) { .own { text-align: right; } .links { justify-content: end; } }
 </style>

@@ -10,19 +10,18 @@ export interface Prefs {
 
 declare global {
   interface Window {
-    __prefs: { get(): Prefs; set(patch: Partial<Prefs>): void; reset(): void };
+    __prefs: { country: 'US' | 'UK' | ''; get(): Prefs; set(patch: Partial<Prefs>): void; reset(): void };
   }
 }
 
 export const prefs = {
+  country: () => window.__prefs.country,
   get: () => window.__prefs.get(),
   set: (patch: Partial<Prefs>) => window.__prefs.set(patch),
   reset: () => window.__prefs.reset(),
-  /** Runs now and again on every settings change. */
   watch(fn: (p: Prefs) => void) {
     fn(window.__prefs.get());
     document.addEventListener('prefs', (e) => fn((e as CustomEvent<Prefs>).detail));
   },
-  /** The resolved value: covers both the site setting and the system preference. */
   motionOk: () => document.documentElement.dataset.motion === 'full',
 };

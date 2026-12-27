@@ -1,0 +1,16 @@
+---
+
+---
+<span class="bar-key small muted" aria-hidden="true"><span><i class="solid"></i>Our estimate</span><span><i class="hatched"></i>Extra in the official test</span></span>
+<style>
+  .bar-key { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+  .bar-key > span { display: inline-flex; align-items: center; gap: var(--s-2); }
+  i { flex: none; width: 1.75rem; height: 0.625rem; border: 1.5px solid var(--accent); border-radius: 3px; }
+  .solid { background: var(--accent); }
+  .hatched { background: repeating-linear-gradient(135deg, var(--accent) 0 1.5px, transparent 1.5px 5px); }
+  @media (forced-colors: active) {
+    i { forced-color-adjust: none; border-color: CanvasText; }
+    .solid { background: CanvasText; }
+    .hatched { background: repeating-linear-gradient(135deg, CanvasText 0 1.5px, Canvas 1.5px 5px); }
+  }
+</style>

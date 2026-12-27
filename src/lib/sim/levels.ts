@@ -1,4 +1,3 @@
-/** Charging levels, with the average power a typical car takes over a session. */
 export const LEVELS = [
   { id: 'socket', name: 'Household socket', short: 'Socket', kw: 2.3, label: '2.3 kW' },
   { id: 'wallbox', name: 'Home wallbox', short: 'Wallbox', kw: 7.4, label: '7.4 kW' },
@@ -8,7 +7,6 @@ export const LEVELS = [
 ] as const;
 export type LevelId = (typeof LEVELS)[number]['id'];
 
-/** A mid-size car, in kWh per km. Charging losses are left out. */
 export const KWH_PER_KM = 0.18;
 
 export const energyFor = (km: number) => km * KWH_PER_KM;

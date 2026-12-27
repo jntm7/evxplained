@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://evxplained.jntam.ca/sitemap.xml

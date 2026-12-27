@@ -1,8 +1,8 @@
 ---
-// Frame shared by every lab on /how-it-works. Slots: stage (the picture), controls, readouts, default (explanation).
+import LabIcon from './LabIcon.astro';
+import type { LABS } from '../lib/labs';
 interface Props {
-  id: string;
-  /** Position along the energy path; the order is real, so the number carries meaning. */
+  id: (typeof LABS)[number]['id'];
   step: number;
   title: string;
   lead: string;
@@ -10,6 +10,7 @@ interface Props {
 const { id, step, title, lead } = Astro.props;
 ---
 <section class="lab" id={id} aria-labelledby={`${id}-title`}>
+  <div class="backdrop" aria-hidden="true"><div class="art"><LabIcon id={id} /></div></div>
   <header>
     <h2 id={`${id}-title`}><span class="step" aria-hidden="true">{step}</span>{title}</h2>
     <p class="lead">{lead}</p>
@@ -25,17 +26,34 @@ const { id, step, title, lead } = Astro.props;
   <div class="notes"><slot /></div>
 </section>
 <style>
-  .lab { padding-block: var(--s-7); }
+  .lab { position: relative; isolation: isolate; padding-block: var(--s-7); }
+  .lab:not(:first-child)::before { content: ''; position: absolute; inset: 0 0 auto; height: 1.5px; background: var(--fade-line); }
+  #battery { --from: var(--ground); --own: var(--tint-battery); }
+  #charging { --from: var(--tint-battery); --own: var(--tint-charging); }
+  #motor { --from: var(--tint-charging); --own: var(--tint-motor); }
+  #regen { --from: var(--tint-motor); --own: color-mix(in srgb, var(--tint-regen) 70%, var(--ground)); }
+  #range { --from: color-mix(in srgb, var(--tint-regen) 70%, var(--ground)); --own: var(--tint-inverter); }
+  #efficiency { --from: var(--tint-inverter); --own: var(--tint-market); }
+  .backdrop { position: absolute; z-index: -1; inset: 0 calc(50% - 50cqw); overflow: clip; background: linear-gradient(var(--from), var(--own) min(28rem, 60%)); }
+  .art { view-timeline: --lab-art block; position: absolute; top: 0; right: max(var(--gutter), (100cqw - var(--page)) / 2); width: min(22rem, 70%); aspect-ratio: 1; }
+  .art :global(.icon) { width: 100%; height: 100%; stroke-width: 1.5; opacity: 0.07; rotate: -9deg; }
   header { margin-bottom: var(--s-5); }
   h2 { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3); }
   .step { display: inline-grid; place-items: center; flex: none; width: 1.7em; height: 1.7em; border: 3px solid var(--ink); border-radius: 50%; font-size: 0.6em; line-height: 1; }
   .bench { display: grid; background: var(--surface); border-radius: var(--r-bench); overflow: clip; }
   .stage { min-width: 0; padding: clamp(1rem, 3vw, 2rem); background: var(--raised); display: grid; align-items: center; }
   .panel { min-width: 0; padding: clamp(1rem, 3vw, 2rem); display: grid; gap: var(--s-5); align-content: start; }
-  .notes { margin-top: var(--s-5); columns: 2 22rem; column-gap: var(--s-6); }
+  @supports (animation-timeline: view()) {
+    :global(html[data-motion='full']) .step { animation: roll-in 1s var(--ease) both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    :global(html[data-motion='full']) .art :global(.icon) { animation: lab-art 1s linear both; animation-timeline: --lab-art; }
+    :global(html[data-motion='full']) .bench { animation: rise 1s linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+  @keyframes roll-in { from { transform: translateX(-1rem) rotate(-120deg); } }
+  @keyframes lab-art { from { transform: translateY(-5rem) rotate(-14deg); } to { transform: translateY(7rem) rotate(14deg); } }
+  @keyframes rise { from { transform: translateY(3rem); } }
+  .notes { margin-top: var(--s-6); padding-inline: clamp(1rem, 3vw, 2rem); columns: 2 22rem; column-gap: var(--s-6); }
   .notes > :global(*) { break-inside: avoid; }
   .notes > :global(h3) { font-size: var(--t-lg); margin-bottom: var(--s-2); }
   @media (min-width: 60rem) { .bench { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
-  /* Phones held sideways: keep the picture beside the controls that change it. */
   @media (min-width: 40rem) and (max-width: 59.99rem) and (max-height: 32rem) { .bench { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stage { align-items: start; } }
 </style>

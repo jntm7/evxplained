@@ -1,4 +1,3 @@
-/** Published shares per 100 units drawn from the socket or the fuel tank, as [low, high]. */
 type Range = readonly [number, number];
 
 export const SOURCES = {
@@ -19,8 +18,6 @@ export type Cause = keyof typeof CAUSES;
 export type Driving = 'combined' | 'city' | 'highway';
 type Shares = Partial<Record<Cause, Range>>;
 
-// Listed in the order the units fill the grid. "other" adds the source's accessory or parasitic
-// share to its auxiliary electrical share. Petrol idling is already inside engine and other.
 const PUBLISHED: Record<Driving, { ev: Shares; petrol: Shares; regen: number; evReach: Range }> = {
   combined: {
     ev: { wheels: [65, 69], charging: [10, 10], drive: [18, 18], other: [3, 7] },
@@ -44,7 +41,6 @@ const PUBLISHED: Record<Driving, { ev: Shares; petrol: Shares; regen: number; ev
 
 export const published = ([low, high]: Range) => (low === high ? `${low}` : `${low} to ${high}`);
 
-/** Middle of each range, fitted to exactly 100 where rounding leaves the middles a unit out. */
 function toUnits(shares: Shares) {
   const rows = (Object.entries(shares) as [Cause, Range][]).map(([cause, range]) => ({ cause, range, mid: (range[0] + range[1]) / 2 }));
   const sum = rows.reduce((total, r) => total + r.mid, 0);
@@ -64,7 +60,6 @@ export function breakdown(driving: Driving) {
   const evUnits = toUnits(ev);
   const petrolUnits = toUnits(petrol);
   return {
-    // Braking energy is used a second time, so it adds to the 100 drawn from the socket.
     ev: { units: evUnits, regen, reach: evUnits[0].count + regen, publishedReach: published(evReach) },
     petrol: { units: petrolUnits, regen: 0, reach: petrolUnits[0].count, publishedReach: published(petrol.wheels!) },
   };

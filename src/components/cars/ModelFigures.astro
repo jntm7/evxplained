@@ -17,7 +17,6 @@ import { hostname, monthName, sprintTarget } from './format';
 
 interface Props { model: Model }
 const { model } = Astro.props;
-const erev = model.powertrain === 'erev';
 const versions: (Model | HomeVersion)[] = model.home ? [model, model.home] : [model];
 const BASIS = { usable: 'Usable capacity', gross: 'Total capacity', unstated: 'Usable or total not stated' };
 const DRIVE = { FWD: 'Front wheels', RWD: 'Rear wheels', AWD: 'All wheels' };
@@ -33,19 +32,18 @@ const STATS: [typeof Tag, string, (v: Model | HomeVersion) => Line][] = [
   [Armchair, 'Seats', (v) => ({ value: String(v.seats) })],
   [Tag, 'Price', (v) => (v.price === null ? { value: null } : { value: price(v.price), subs: [`${v.price.market} price`, 'May vary by trim'] })],
 ];
-// Where a model has two markets, each gets its own block, so no value needs its own mark.
 const notes = [...new Set(versions.flatMap((v) => v.note ?? []))];
 const sources = [...new Set(versions.map((v) => v.source))];
 ---
 {versions.map((v) => (
   <section class="version">
     {model.home && <h3><Mark v={v} /></h3>}
-    <RangeBar range={v.range} erev={erev} large />
+    <RangeBar range={v.range} large />
     <dl class="stats">
       {STATS.map(([Icon, label, read]) => {
         const l = read(v);
         return (
-          <div>
+          <div class="card">
             <dt><Icon class="icon" aria-hidden="true" />{label}</dt>
             <dd>
               {l.value === null ? <span class="muted">Not listed</span> : <span class="value num">{l.value}</span>}
@@ -65,10 +63,9 @@ const sources = [...new Set(versions.map((v) => v.source))];
 </p>
 <style>  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: var(--s-3); margin: 0; }
   @media (min-width: 48rem) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .stats > div { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; padding: var(--s-4); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-control); }
+  .stats > div { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; padding: var(--s-4); }
   dt { display: flex; align-items: center; gap: 0.4rem; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.3; }
   dt :global(.icon) { width: 1rem; height: 1rem; }
-  /* Balanced lines, broken between words only. */
   dd { margin: 0; line-height: 1.35; text-wrap: balance; }
   .value { display: block; margin-bottom: var(--s-1); font-family: var(--display); font-weight: 600; font-size: var(--t-xl); line-height: 1.2; }
   .sub { display: block; font-size: var(--t-sm); color: var(--ink-2); text-wrap: balance; }

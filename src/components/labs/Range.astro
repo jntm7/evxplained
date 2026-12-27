@@ -29,14 +29,15 @@ const miTicks = [0, 100, 200, 300, 400];
 const MI = 1.609344;
 
 const RATED_KM = 500;
+const off = (cycle: keyof typeof EVERYDAY_FACTOR) => Math.round((1 - EVERYDAY_FACTOR[cycle]) * 100);
 const cycles = [
-  { name: 'EPA', where: 'United States', why: 'City and highway driving cycles, then scaled down to allow for speed, weather and air conditioning.', factor: EVERYDAY_FACTOR.EPA },
-  { name: 'WLTP', where: 'Europe and many other markets', why: 'One mixed cycle on a test stand in mild conditions, with gentler demands than everyday motorway driving.', factor: EVERYDAY_FACTOR.WLTP },
-  { name: 'CLTC', where: 'China', why: 'Modelled on Chinese city traffic, so it has low average speeds and many stops. That flatters an electric car.', factor: EVERYDAY_FACTOR.CLTC },
+  { name: 'EPA', where: 'United States', why: 'City and highway cycles, scaled down for speed, weather and air conditioning.', factor: EVERYDAY_FACTOR.EPA },
+  { name: 'WLTP', where: 'Europe and many other markets', why: 'One mixed cycle in mild conditions, gentler than everyday motorway driving.', factor: EVERYDAY_FACTOR.WLTP },
+  { name: 'CLTC', where: 'China', why: 'Modelled on Chinese city traffic. Low speeds and many stops flatter an electric car.', factor: EVERYDAY_FACTOR.CLTC },
 ];
 ---
 <Lab id="range" step={5} title="Speed and weather decide how far you go"
-  lead="The same battery can take you much further or much less far. Change the speed, the temperature and the car, and watch where the energy goes.">
+  lead="The same battery can take you much farther on some days than others. Change the speed, temperature and car, and watch where the energy goes.">
   <div slot="stage" class="rg">
     <div class="rg-road" id="range-road" role="img" aria-label={`Road from 0 to ${RULER_KM} km. The car can reach ${Math.round(now.km)} km. In mild weather at 90 km/h it would reach ${Math.round(mild.km)} km.`}>
       <div class="rg-lane">
@@ -112,11 +113,11 @@ const cycles = [
 
   <div class="rg-note">
   <h3>Three things to try</h3>
-  <p><strong>Speed up.</strong> <Term to="Drag_(physics)">Air resistance</Term> grows with the square of your speed. Double the speed and the air pushes back four times as hard. At motorway speed it is the largest cost.</p>
-  <p><strong>Turn it cold, then slow down.</strong> A heater draws power for every minute you drive. A slow trip takes more minutes, so heating takes a bigger share of the battery.</p>
-  <p><strong>Swap the heater.</strong> A resistive heater works like a toaster. A <Term to="Heat_pump">heat pump</Term> moves warmth from outside into the cabin, so it uses less electricity. It helps most on chilly days around freezing and less in deep cold.</p>
+  <p><strong>Speed up.</strong> <Term to="Drag_(physics)">Air resistance</Term> grows with the square of your speed: go twice as fast and the air pushes back four times as hard. At motorway speed it is the largest cost.</p>
+  <p><strong>Turn it cold, then slow down.</strong> A heater draws power every minute, so on a slow trip it takes a bigger share of the battery.</p>
+  <p><strong>Swap the heater.</strong> A resistive heater works like a toaster. A <Term to="Heat_pump">heat pump</Term> moves warmth in from outside, which uses less electricity. It helps most around freezing and less in deep cold.</p>
   <p class="small muted">
-    This is a simplified model with typical car figures: steady speed, a flat road, no wind and no rain. We checked it against a{' '}
+    Simplified: steady speed, flat road, no wind or rain. Checked against a{' '}
     <a href="https://insideevs.com/news/519345/bjorn-tesla-model3-lr-range/" target="_blank" rel="noopener">measured Tesla Model 3 road test</a> and{' '}
     winter data from <a href="https://www.geotab.com/blog/ev-heat-pump-range-efficiency/" target="_blank" rel="noopener">Geotab</a> and <a href="https://www.recurrentauto.com/research/winter-ev-range-loss" target="_blank" rel="noopener">Recurrent</a>. Expect real trips to differ.
   </p>
@@ -124,8 +125,8 @@ const cycles = [
   </div>
 
   <div class="rg-note">
-  <h3>EPA, WLTP and CLTC: why one car has three ranges</h3>
-  <p>A <Term to="Driving_cycle">test cycle</Term> is a fixed driving routine used to measure range. Each region uses its own, so compare cars only on the same one.</p>
+  <h3 id="range-tests">EPA, WLTP and CLTC: why one car has three ranges</h3>
+  <p>A <Term to="Driving_cycle">test cycle</Term> is a fixed driving routine for measuring range. Each region has its own, so compare cars only on the same one.</p>
   <table class="rg-table">
     <thead><tr><th scope="col">Test</th><th scope="col">Where and why it differs</th><th scope="col">Same car, roughly</th></tr></thead>
     <tbody>
@@ -139,9 +140,12 @@ const cycles = [
     </tbody>
   </table>
   <p class="small muted">
-    The distances show one car under each test. They are an example using a rough rule of thumb, not an official figure. The gap differs from car to car. A real pair:{' '}
+    These distances are a rule-of-thumb example, and the gap differs from car to car. A real pair:{' '}
     the <a href="https://en.wikipedia.org/wiki/BYD_Seal" target="_blank" rel="noopener">BYD Seal</a> with an 82.5 kWh battery and rear-wheel drive is rated{' '}
     <Distance km={700} /> on CLTC and <Distance km={570} /> on WLTP.
+  </p>
+  <p class="small muted">
+    To line cars up, the <a href="/cars/">Cars page</a> turns every official figure into one everyday estimate. EPA is the starting point, because it usually sits closest to real mixed driving. The estimate keeps EPA and Korean figures as they are, and takes ~{off('WLTP')}% off WLTP, {off('WLTC')}% off Japan's WLTC, {off('MIDC')}% off India's MIDC and {off('CLTC')}% off CLTC.
   </p>
   </div>
 </Lab>
@@ -151,14 +155,11 @@ const cycles = [
   h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
   h3 + p, .rg-table { margin-top: 0; }
   .rg-note + .rg-note { margin-top: var(--s-5); }
-  /* The movers are as wide as the road, so they would otherwise widen the page. */
   .rg-road { position: relative; padding-inline: 1.5rem; overflow: hidden; }
   .rg-lane { position: relative; height: 6rem; border-bottom: 0.75rem solid var(--line-strong); }
-  .rg-lane::after { content: ''; position: absolute; inset-inline: 0; bottom: -0.45rem; border-bottom: 2px dashed var(--raised); }
   .rg-mover { position: absolute; inset: 0; transform: translateX(var(--p)); pointer-events: none; z-index: 1; }
   .rg-mover :global(.rg-car) { position: absolute; left: 0; bottom: 0.3rem; width: 3.75rem; height: 1.4rem; margin-left: -1.875rem; color: var(--accent); --wheel-gap: var(--surface); }
   :global(.pic.rg-icon) { display: inline-block; width: 2rem; height: 0.75rem; margin-right: 0.4rem; color: var(--accent); --wheel-gap: var(--surface); }
-  /* The mild-day car is a dashed outline in the lane above yours. */
   .rg-mover :global(.rg-ghost) { bottom: 3rem; }
   :global(.pic.pic.rg-ghost) { color: var(--ink-2); opacity: 0.45; }
   .rg-ticks { position: relative; height: 1.6rem; font-size: var(--t-sm); color: var(--ink-2); font-variant-numeric: tabular-nums; }
@@ -191,7 +192,6 @@ const cycles = [
   .rg-controls { display: grid; gap: var(--s-5); }
   .rg-slider { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); align-items: start; }
   .rg-slider > :global(.icon) { margin-top: 0.2rem; }
-  /* "20 °C (68 °F)" does not fit beside its label at large text sizes. */
   .rg-slider :global(.slider-head) { flex-wrap: wrap; row-gap: 0; }
   .rg-slider :global(output) { margin-left: auto; }
   .rg-specs { list-style: none; margin: var(--s-2) 0 0; padding: 0; line-height: 1.45; }
@@ -209,7 +209,7 @@ const cycles = [
     .rg-table th, .rg-table td { border: 0; padding: 0; }
     .rg-table td:not(:last-child) { grid-column: 1 / -1; grid-row: 2; }
     .rg-table td:last-child { grid-column: 2; grid-row: 1; }
-    .rg-table td:last-child::before { content: 'about '; color: var(--ink-2); }
+    .rg-table td:last-child::before { content: '~'; color: var(--ink-2); }
   }
   :global(html[data-motion='full']) .rg-mover { transition: transform 0.35s var(--ease); }
 </style>

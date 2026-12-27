@@ -1,0 +1,49 @@
+---
+import CircleHelp from '@lucide/astro/icons/circle-question-mark';
+
+interface Props { id: string; about: string }
+const { id, about } = Astro.props;
+---
+<span class="tip" data-tip>
+  <button type="button" popovertarget={id} aria-label={`About ${about}`}><CircleHelp class="icon" aria-hidden="true" /></button>
+  <span class="panel" id={id} popover data-glass><slot /></span>
+</span>
+<script>
+  import { onOpen, placeBy } from '../lib/popover';
+  import { play } from '../lib/sfx';
+
+  for (const tip of document.querySelectorAll<HTMLElement>('[data-tip]')) {
+    const button = tip.querySelector('button')!;
+    const panel = tip.querySelector<HTMLElement>('[popover]')!;
+    const isOpen = () => panel.matches(':popover-open');
+    let pinned = false;
+    let closing = 0;
+
+    onOpen(panel, () => placeBy(button, panel));
+    panel.addEventListener('toggle', () => { if (!isOpen()) pinned = false; });
+    button.addEventListener('click', (e) => {
+      if (isOpen() && !pinned) e.preventDefault();
+      pinned = true;
+      play('tap');
+    });
+    tip.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(closing);
+      if (!isOpen()) panel.showPopover();
+    });
+    tip.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse' && !pinned) closing = window.setTimeout(() => { if (!pinned && isOpen()) panel.hidePopover(); }, 200);
+    });
+    addEventListener('scroll', () => { if (isOpen()) panel.hidePopover(); }, { passive: true });
+  }
+</script>
+<style>
+  .tip { display: inline-flex; }
+  button { position: relative; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--link); cursor: pointer; }
+  button::before { content: ''; position: absolute; inset: -0.5rem; }
+  button :global(.icon) { width: 1rem; height: 1rem; }
+  button:hover { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .panel { position: fixed; width: max-content; max-width: min(19rem, 100vw - 1rem); padding: 0.75rem 1rem; border: 0; border-radius: 1rem; color: var(--ink); font-size: var(--t-sm); font-weight: 400; line-height: 1.5; letter-spacing: normal; text-wrap: wrap; }
+  .panel:popover-open { display: grid; gap: var(--s-2); justify-items: start; }
+  :global(html:not([data-contrast='more'])) .panel { --glass-sheet: light-dark(rgb(246 251 248 / 0.94), rgb(27 30 28 / 0.94)); }
+</style>

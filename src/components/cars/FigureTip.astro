@@ -1,0 +1,19 @@
+---
+import Tip from '../Tip.astro';
+import BarKey from './BarKey.astro';
+import { FIGURES, PRICE_ORDER, type Figure } from './figures';
+
+interface Props { figure: Figure; id?: string; bars?: boolean }
+const { figure, id = `tip-${figure}`, bars = false } = Astro.props;
+const LINKS: Partial<Record<Figure, [string, string]>> = {
+  range: ['/learn/#range-tests', 'Range tests explained'],
+  charging: ['/charging/', 'Charging guide'],
+};
+const link = LINKS[figure];
+---
+<Tip id={id} about={FIGURES[figure].label.toLowerCase()}>
+  <span>{FIGURES[figure].text}</span>
+  {figure === 'price' && <span>{PRICE_ORDER}</span>}
+  {bars && <BarKey />}
+  {link && <a href={link[0]}>{link[1]}</a>}
+</Tip>

@@ -1,8 +1,11 @@
 ---
+import PageScene from '../../components/PageScene.astro';
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
 import { REGION_PIC } from '../../lib/pics';
 import Filters from '../../components/cars/Filters.astro';
+import FigureTip from '../../components/cars/FigureTip.astro';
+import SortButton from '../../components/cars/SortButton.astro';
 import RangeKey from '../../components/cars/RangeKey.astro';
 import Axis from '../../components/cars/Axis.astro';
 import BrandRow from '../../components/cars/BrandRow.astro';
@@ -17,30 +20,26 @@ const models = brands.flatMap((brand) => brand.models.map((model) => ({ brand, m
 const regions = REGIONS.filter((r) => brands.some((b) => b.region === r));
 const bodies = BODIES.filter((body) => models.some(({ model }) => model.body === body));
 ---
-<Base title="Electric cars | EVxplained" description="Electric car brands from around the world, including China, with range, charging, battery and price for each model.">
-  <div class="wrap page" data-cars data-view="brands">
-    {/* Picks the view before the lists paint and holds back a filtered list until it is ready, so a shared link does not flash the wrong cars. */}
+<Base title="Electric Cars | EVxplained" description="Electric car brands from around the world, including China, with range, charging, battery and price for each model.">
+  <PageScene title="Cars" lead="See who makes electric cars around the world, how far they go and how fast they charge." things={['body-hatchback', 'body-suv', 'body-pickup', 'body-sedan', 'body-mpv', 'body-wagon']} />
+  <div class="wrap page" data-cars data-view="models">
     <script is:inline>
       {
         const page = document.currentScript.parentElement;
         const query = new URLSearchParams(location.search);
-        if (query.get('view') === 'models') page.dataset.view = 'models';
-        if (['q', 'region', 'body', 'sort'].some((key) => query.get(key))) {
+        if (query.get('view') === 'brands') page.dataset.view = 'brands';
+        if (['q', 'region', 'body', 'sort', 'reversed'].some((key) => query.get(key))) {
           page.dataset.pending = '';
           setTimeout(() => { delete page.dataset.pending; }, 4000);
         }
       }
     </script>
-    <h1>Cars</h1>
-    <p class="lead">See who makes electric cars around the world, how far they go and how fast they charge.</p>
-    <Filters regions={regions} bodies={bodies} />
+    <Filters regions={regions} bodies={bodies} models={models.length} brands={brands.length} />
 
     <div class="summary">
       <p class="sr-only" role="status" id="cars-status"></p>
-      <p id="cars-count">{plural(models.length, 'model')} from {plural(brands.length, 'brand')}</p>
-      <p class="small muted" id="cars-note"></p>
-      <RangeKey />
-      <p class="small muted prices">Prices may vary by trim.</p>
+      <RangeKey sorts />
+      <Axis />
     </div>
     <div class="empty">
       <p id="cars-empty-text"></p>
@@ -48,27 +47,30 @@ const bodies = BODIES.filter((body) => models.some(({ model }) => model.body ===
     </div>
 
     <div class="brands-view">
-      <Axis />
       {regions.map((region) => (
         <section data-group>
-          <h2><Pic id={REGION_PIC[region]} />{region} <span class="small muted">{plural(brands.filter((b) => b.region === region).length, 'brand')}</span></h2>
+          <h2><Pic id={REGION_PIC[region]} />{region} <span class="small muted" data-brand-count>{plural(brands.filter((b) => b.region === region).length, 'brand')}</span></h2>
           <ul>{brands.filter((b) => b.region === region).map((brand) => <BrandRow brand={brand} />)}</ul>
         </section>
       ))}
-      <section id="cars-flat-block" hidden>
-        <h2 class="sr-only">Brands</h2>
-        <ul id="cars-flat"></ul>
-      </section>
     </div>
 
     <div class="models-view">
-      <h2 class="sr-only">All models</h2>
-      <div class="columns small muted" aria-hidden="true">
-        <span>Model</span>
-        <span><Pic id="spec-range" />Range</span>
-        <span class="figures"><span><Pic id="spec-battery" />Battery</span><span><Pic id="spec-charging" />Charging</span><span><Pic id="spec-accel" />Acceleration</span><span><Pic id="spec-price" />Price</span></span>
+      <h2 class="sr-only">All Models</h2>
+      <div class="table">
+      <div class="bands" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="columns small muted">
+        <span><SortButton sort="name" label="Brand / Model" /></span>
+        <span><SortButton sort="range" /><FigureTip figure="range" bars /></span>
+        <span class="figures">
+          <span><SortButton sort="battery" /><FigureTip figure="battery" /></span>
+          <span><SortButton sort="charge" /><FigureTip figure="charging" /></span>
+          <span><SortButton sort="accel" /><FigureTip figure="accel" /></span>
+          <span><SortButton sort="price" /><FigureTip figure="price" /></span>
+        </span>
       </div>
-      <ul id="cars-models">{models.map(({ brand, model }) => <ModelRow brand={brand} model={model} />)}</ul>
+      <ul id="cars-models">{models.map(({ brand, model }, i) => <ModelRow brand={brand} model={model} divider={i ? (models[i - 1]!.brand === brand ? 'model' : 'brand') : undefined} />)}</ul>
+      </div>
     </div>
   </div>
 </Base>
@@ -78,31 +80,36 @@ const bodies = BODIES.filter((body) => models.some(({ model }) => model.body ===
 </script>
 
 <style>
-  .page { padding-block: var(--s-6) 0; --model-cols: minmax(0, 17rem) minmax(0, 1fr) minmax(0, 28rem); --figure-cols: 0.9fr 0.9fr 1.1fr 1.2fr; }
-  h1 { margin-bottom: var(--s-2); font-size: var(--t-2xl); }
-  .lead { margin-bottom: var(--s-5); }
+  .page { padding-block: var(--s-5) 0; --brand-name: clamp(9rem, 15vw, 12rem); --brand-cols: 1.75rem var(--brand-name) 8.5rem minmax(0, 1fr) 1.25rem; }
   ul { list-style: none; margin: 0; padding: 0; }
   [data-pending] :is(.summary, .brands-view, .models-view) { visibility: hidden; }
-  .summary { margin-block: var(--s-4); }
-  .summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-4); }
-  .summary p { margin: 0; }
+  .summary { container-type: inline-size; margin-top: var(--s-5); }
   .summary :global(.key) { margin: 0; }
-  .summary :global(.key[open]) { flex-basis: 100%; }
-  .summary .prices { flex-basis: 100%; }
-  #cars-note:not(:empty) { order: 1; flex-basis: 100%; max-width: none; }
-  [role='status'] { font-weight: 500; }
+  .page[data-view='brands'] .summary :global(.key), .page[data-view='models'] .summary :global(.axis), .page[data-empty='true'] .summary :global(:is(.key, .axis)) { display: none; }
+  @container (min-width: 57rem) { .summary :global(.key) { display: none; } }
+  @media (min-width: 48rem) { .summary :global(.axis) { margin-left: calc(5.625rem + 2px + var(--brand-name) + 8.5rem); } }
   .empty { display: none; justify-items: start; gap: var(--s-4); padding-block: var(--s-6); }
   .empty p { margin: 0; overflow-wrap: anywhere; }
   .page[data-empty='true'] .empty { display: grid; }
   .page[data-empty='true'] :is(.brands-view, .models-view) { display: none; }
   .page[data-view='brands'] .models-view, .page[data-view='models'] .brands-view { display: none; }
-  .columns span { display: inline-flex; align-items: center; gap: 0.4rem; }
-  .brands-view h2 { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-6) 0 var(--s-2); font-size: var(--t-xl); }
-  /* Columns depend on room measured in the visitor's text size, so larger text falls back to stacked rows. */
+  .columns > span, .figures > span { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+  .columns > span:not(.figures), .figures > span { position: relative; }
+  .columns :global(.tip) { position: relative; z-index: 1; }
+  .brands-view h2 { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-5) 0 var(--s-2); font-size: var(--t-xl); }
   .models-view { container-type: inline-size; }
-  .columns { display: none; }
+  .columns, .bands { display: none; }
   @container (min-width: 57rem) {
-    .columns { display: grid; grid-template-columns: var(--model-cols); gap: var(--s-5); padding: var(--s-2); border-bottom: 1px solid var(--line-strong); }
-    .columns .figures { display: grid; grid-template-columns: var(--figure-cols); gap: var(--s-4); }
+    .table { --cols: minmax(0, 15rem) 10rem minmax(5.75rem, 1fr) minmax(6.75rem, 1fr) minmax(5.25rem, 0.7fr) minmax(6.6rem, 1fr); --gap: 1rem; position: relative; isolation: isolate; }
+    .columns, .bands { display: grid; grid-template-columns: var(--cols); gap: var(--gap); padding: var(--s-2); }
+    .columns { border-bottom: 1px solid var(--line-strong); }
+    .columns .figures { display: grid; grid-column: span 4; grid-template-columns: subgrid; gap: var(--gap); }
+    .bands { position: absolute; z-index: -1; inset: 0; padding-block: 0; }
+    .bands span { grid-column: 2; grid-row: 1; margin-inline: calc(var(--gap) / -2); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+    .bands span:nth-child(2) { grid-column: 4; }
+    .bands span:nth-child(3) { grid-column: 6; margin-right: calc(-1 * var(--s-2)); }
+  }
+  @container (min-width: 68rem) {
+    .table { --cols: minmax(0, 16rem) 16rem 1fr 1fr 0.8fr 1fr; --gap: 2rem; }
   }
 </style>

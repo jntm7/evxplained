@@ -1,81 +1,91 @@
-// Search, filter, sort and shareable-URL logic for /cars. No DOM access.
-export const SORTS = ['name', 'range', 'charge', 'accel'] as const;
+export const SORTS = ['name', 'range', 'battery', 'charge', 'accel', 'price'] as const;
 export type Sort = (typeof SORTS)[number];
 export type View = 'brands' | 'models';
 
-export interface State { view: View; q: string; region: string; body: string; sort: Sort }
+export interface State { view: View; q: string; region: string; body: string; sort: Sort;
+  reversed: boolean;
+}
 
-export const DEFAULTS: State = { view: 'brands', q: '', region: '', body: '', sort: 'name' };
+export const DEFAULTS: State = { view: 'models', q: '', region: '', body: '', sort: 'name', reversed: false };
 
 export interface Item {
   brandSlug: string;
   brand: string;
   model: string;
-  /** Normalised brand, model and country, built with searchText(). */
   text: string;
   region: string;
   body: string;
-  /** Estimated everyday range in km. */
   everyday: number;
-  /** Lower is quicker; see chargeKey() and accelKey(). */
+  battery: number;
   charge: number;
   accel: number;
+  price: number;
 }
 
-/** Lower case without accents, so "skoda" finds Škoda. */
 export const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-export const searchText = (brand: string, model: string, country: string) => fold(`${brand} ${model} ${country}`);
+const ALIASES: Record<string, string> = {
+  Volkswagen: 'VW',
+  Chevrolet: 'Chevy',
+  'United States': 'USA American North America',
+  Vietnam: 'Vietnamese Southeast Asia',
+  'United Kingdom': 'UK Britain British',
+  'South Korea': 'Korean',
+  Germany: 'German',
+  Japan: 'Japanese',
+  China: 'Chinese',
+  Sedan: 'Saloon',
+  Wagon: 'Estate',
+  MPV: 'Minivan',
+  Pickup: 'Truck',
+};
 
-/**
- * Makers quote different windows (10 to 80%, 30 to 80%), so times are scaled to 70 points.
- * Cars with no time rank after every car with one, by peak power.
- */
-export function chargeKey(time: { from: number; to: number; minutes: number } | null, peakKw: number | null) {
-  if (time) return Math.round(((time.minutes * 70) / (time.to - time.from)) * 100) / 100;
-  return peakKw ? 100_000 - peakKw : 1_000_000;
-}
+export const searchText = (brand: string, model: string, ...facts: string[]) =>
+  fold([brand, model, ...facts, ...[brand, ...facts].map((f) => ALIASES[f] ?? '')].join(' '));
 
-/** 0 to 60 mph (97 km/h) is a slightly shorter sprint than 0 to 100 km/h, so it is stretched to compare. */
 export function accelKey(accel: { seconds: number; to: '100 km/h' | '60 mph' } | null) {
-  if (!accel) return 1_000_000;
+  if (!accel) return 0;
   return accel.to === '60 mph' ? Math.round(accel.seconds * 104) / 100 : accel.seconds;
 }
 
 const plain = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, '');
 
-/** Spaces and punctuation are optional from the start of any word, so "ioniq5", "id4" and "etron" all work. */
 function hasWord(text: string, word: string) {
-  if (text.includes(word)) return true;
+  if (word.length > 2 && text.includes(word)) return true;
   const wanted = plain(word);
   if (!wanted) return false;
   const parts = text.split(/[^\p{L}\p{N}]+/u);
   return parts.some((_, i) => parts.slice(i).join('').startsWith(wanted));
 }
 
+export const searchWords = (q: string) => fold(q).split(/\s+/).filter(plain);
+
 export function matches(item: Item, { q, region, body }: State) {
   return (
     (!region || item.region === region) &&
     (!body || item.body === body) &&
-    fold(q).split(/\s+/).every((word) => hasWord(item.text, word))
+    searchWords(q).every((word) => hasWord(item.text, word))
   );
 }
 
 const byName = (a: Item, b: Item) => a.brand.localeCompare(b.brand, 'en') || a.model.localeCompare(b.model, 'en', { numeric: true });
 
-const ORDER: Record<Sort, (a: Item, b: Item) => number> = {
-  name: byName,
-  range: (a, b) => b.everyday - a.everyday,
-  charge: (a, b) => a.charge - b.charge,
-  accel: (a, b) => a.accel - b.accel,
+const FIGURE: Record<Exclude<Sort, 'name'>, (i: Item) => number> = {
+  range: (i) => i.everyday, battery: (i) => i.battery, charge: (i) => i.charge, accel: (i) => i.accel, price: (i) => i.price,
 };
 
-/** The models that match, in display order. */
-export function arrange<T extends Item>(items: readonly T[], state: State): T[] {
-  return items.filter((i) => matches(i, state)).sort((a, b) => ORDER[state.sort](a, b) || byName(a, b));
+function order({ sort, reversed }: State) {
+  const turn = reversed ? -1 : 1;
+  if (sort === 'name') return (a: Item, b: Item) => byName(a, b) * turn;
+  const figure = FIGURE[sort];
+  const best = sort === 'accel' || sort === 'price' ? turn : -turn;
+  return (a: Item, b: Item) => Number(!figure(a)) - Number(!figure(b)) || (figure(a) - figure(b)) * best || byName(a, b);
 }
 
-/** Matching models per brand. Brands come out in the order of their best model under the current sort. */
+export function arrange<T extends Item>(items: readonly T[], state: State): T[] {
+  return items.filter((i) => matches(i, state)).sort(order(state));
+}
+
 export function byBrand<T extends Item>(arranged: readonly T[]): Map<string, T[]> {
   const groups = new Map<string, T[]>();
   for (const item of arranged) {
@@ -86,29 +96,28 @@ export function byBrand<T extends Item>(arranged: readonly T[]): Map<string, T[]
   return groups;
 }
 
-/** Reads a query string, ignoring anything this page could not have written. */
 export function parseState(search: string, allowed: { regions: readonly string[]; bodies: readonly string[] }): State {
   const params = new URLSearchParams(search);
   const pick = <T extends string>(key: string, list: readonly T[], fallback: T) =>
     list.find((v) => v === params.get(key)) ?? fallback;
   return {
-    view: pick<View>('view', ['brands', 'models'], 'brands'),
+    view: pick<View>('view', ['models', 'brands'], DEFAULTS.view),
     q: (params.get('q') ?? '').slice(0, 80),
     region: pick('region', allowed.regions, ''),
     body: pick('body', allowed.bodies, ''),
     sort: pick<Sort>('sort', SORTS, 'name'),
+    reversed: params.get('reversed') === '1',
   };
 }
 
-/** The query string for a state, with defaults left out. Empty when nothing differs. */
 export function toQuery(state: State) {
   const params = new URLSearchParams();
   for (const key of ['view', 'q', 'region', 'body', 'sort'] as const) {
     if (state[key] !== DEFAULTS[key]) params.set(key, state[key]);
   }
+  if (state.reversed) params.set('reversed', '1');
   const query = params.toString();
   return query && `?${query}`;
 }
 
-/** How many controls hidden behind "Filters and sort" on a phone differ from their default. */
-export const activeCount = (state: State) => (['region', 'body', 'sort'] as const).filter((k) => state[k] !== DEFAULTS[k]).length;
+export const activeCount = (state: State) => (state.view === 'models' ? ['region', 'body', 'sort'] as const : ['region', 'body'] as const).filter((k) => state[k] !== DEFAULTS[k] || (k === 'sort' && state.reversed)).length;

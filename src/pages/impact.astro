@@ -1,0 +1,172 @@
+---
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import CircleMinus from '@lucide/astro/icons/circle-minus';
+import Gauge from '@lucide/astro/icons/gauge';
+import Recycle from '@lucide/astro/icons/recycle';
+import HousePlug from '@lucide/astro/icons/house-plug';
+import Leaf from '@lucide/astro/icons/leaf';
+import Zap from '@lucide/astro/icons/zap';
+import BatteryFull from '@lucide/astro/icons/battery-full';
+import Snowflake from '@lucide/astro/icons/snowflake';
+import Clock from '@lucide/astro/icons/clock';
+import Wind from '@lucide/astro/icons/wind';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Wallet from '@lucide/astro/icons/wallet';
+import Weight from '@lucide/astro/icons/weight';
+import PageScene from '../components/PageScene.astro';
+import Base from '../layouts/Base.astro';
+import Distance from '../components/Distance.astro';
+import Cite from '../components/Cite.astro';
+import Sources from '../components/Sources.astro';
+import CostCalc from '../components/CostCalc.astro';
+
+const sources = {
+  energy: ['US Department of Energy: where the energy goes in an electric car', 'https://www.fueleconomy.gov/feg/atv-ev.shtml'],
+  petrol: ['US Department of Energy: where the energy goes in a petrol car', 'https://www.fueleconomy.gov/feg/atv.shtml'],
+  emissions: ['ICCT: lifecycle emissions of cars in Europe, 2025', 'https://theicct.org/publication/electric-cars-life-cycle-analysis-emissions-europe-jul25/'],
+  health: ['Geotab: battery health study', 'https://www.geotab.com/press-release/ev-battery-health-degradation-fast-charging-study/'],
+  batteries: ['Recurrent: how long batteries last', 'https://www.recurrentauto.com/research/how-long-do-ev-batteries-last'],
+  charging: ['US Alternative Fuels Data Center: charging speeds', 'https://afdc.energy.gov/fuels/electricity-stations'],
+  winter: ['Recurrent: winter range', 'https://www.recurrentauto.com/research/winter-ev-range-loss'],
+  weather: ['AAA: range in heat and cold', 'https://newsroom.aaa.com/wp-content/uploads/2026/04/Fact-Sheet-EV-vs-Hybrid-Temperature-Range_.pdf'],
+} as const;
+type Source = keyof typeof sources;
+const cite = (key: Source) => Object.keys(sources).indexOf(key) + 1;
+interface Point { Icon: typeof Gauge; title: string; text: string; km?: number; from?: Source[] }
+const sides: { id: string; title: string; Mark: typeof Gauge; points: Point[] }[] = [
+  {
+    id: 'pros', title: 'Pros', Mark: CircleCheck,
+    points: [
+      { Icon: Gauge, title: 'Less energy is wasted', text: '~67% of the energy from the plug reaches the wheels. A petrol car manages ~25% at most.', from: ['energy', 'petrol'] },
+      { Icon: Recycle, title: 'Braking gives energy back', text: 'Slowing down recharges the battery. In city driving this adds back ~34% of the energy put in.', from: ['energy'] },
+      { Icon: HousePlug, title: 'You can fill up at home', text: 'With a wall charger the car charges while you sleep. A typical home unit adds roughly this much range each hour:', km: 40, from: ['charging'] },
+      { Icon: Zap, title: 'Quick and quiet', text: 'The motor pulls hard from a standstill, with no gears to change and much less noise.' },
+      { Icon: Leaf, title: 'No exhaust pipe', text: 'Nothing is burned where you drive. How clean it is overall depends on how your electricity is made.' },
+      { Icon: BatteryFull, title: 'Batteries last', text: 'A large study found they lose ~2.3% of their capacity a year on average.', from: ['health'] },
+    ],
+  },
+  {
+    id: 'cons', title: 'Cons', Mark: CircleMinus,
+    points: [
+      { Icon: Snowflake, title: 'Cold weather cuts range', text: 'At -7 °C (19 °F), tests found cars kept only 60 to 70% of their mild-weather range.', from: ['winter', 'weather'] },
+      { Icon: Clock, title: 'Charging takes longer', text: 'Fast chargers often need 15 to 40 minutes for a big top-up. An ordinary household socket can take 20 hours or more.', from: ['charging'] },
+      { Icon: Wind, title: 'Motorway speeds cost range', text: 'Air resistance climbs steeply with speed, so fast driving empties the battery much sooner.' },
+      { Icon: MapPin, title: 'Harder without home charging', text: 'Relying on public chargers takes more planning and usually costs more than charging at home.' },
+      { Icon: Wallet, title: 'Can cost more to buy', text: 'The gap with a similar petrol car depends on the model, the country and any incentives.' },
+      { Icon: Weight, title: 'The battery is heavy', text: 'A pack weighs several hundred kilograms, which the car has to carry everywhere.' },
+    ],
+  },
+];
+const stats: { value: string; text: string; from: Source[] }[] = [
+  { value: '67%', text: 'of the energy from the plug reaches the wheels, on average, against ~25% at most for petrol.', from: ['energy', 'petrol'] },
+  { value: '73%', text: 'lower lifetime emissions than a petrol car, for a mid-size car in Europe.', from: ['emissions'] },
+  { value: '2.3%', text: 'of battery capacity lost per year, on average.', from: ['health'] },
+  { value: 'Under 4%', text: 'of electric cars have had a battery replaced, not counting major recalls.', from: ['batteries'] },
+];
+const co2 = [
+  { name: 'Petrol car', g: 235, petrol: true },
+  { name: 'Electric car, EU electricity mix', g: 63 },
+  { name: 'Electric car, renewable electricity', g: 52 },
+];
+const myths: { q: string; a: string; from: Source[] }[] = [
+  { q: 'Will the battery need replacing soon?', a: 'Usually not. Capacity fades slowly, and warranties of ~8 years are common.', from: ['batteries'] },
+  { q: 'Is it dirtier because of the battery?', a: 'It starts with more emissions from manufacturing, then makes up the difference as it is driven.', from: ['emissions'] },
+  { q: 'Do they work in winter?', a: 'Yes, but range drops in the cold. A heat pump helps on chilly days.', from: ['winter'] },
+  { q: 'Does fast charging ruin the battery?', a: 'Heavy use of powerful chargers ages it faster, up to ~3% a year against 1.5% for mostly slow charging.', from: ['health'] },
+];
+---
+<Base title="The Impact of Going Electric | EVxplained" description="Running costs, lifetime emissions, pros and cons and common worries about electric cars, with sources.">
+  <PageScene title="Impact" lead="What going electric does to your costs and emissions, and where petrol still has the edge." things={sides.flatMap((side) => side.points.map((p) => p.Icon))} />
+  <div class="wrap page">
+
+    <ul class="stats">
+      {stats.map((t) => <li class="card reveal"><span class="big num">{t.value}</span><span>{t.text}{t.from.map((k) => <Cite n={cite(k)} />)}</span></li>)}
+    </ul>
+
+    <CostCalc />
+
+    <section class="co2 divide" aria-labelledby="co2-title">
+      <h2 id="co2-title">Emissions over a car’s whole life</h2>
+      <p class="lead">Building an electric car emits more at first. Driving it emits far less, and for a mid-size car in Europe that gap is made up after ~<span class="u-km">17,000 km</span><span class="u-mi">10,500 miles</span>.<Cite n={cite('emissions')} /></p>
+      <ul>
+        {co2.map((c) => (
+          <li>
+            <span>{c.name}</span>
+            <span class="track" aria-hidden="true"><span class:list={['grow', { petrol: c.petrol }]} style={`width:${(c.g / 235) * 100}%`}></span></span>
+            <strong class="num">{c.g} g per km</strong>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted">Lifecycle greenhouse gas emissions, as CO2 equivalent, for mid-size cars sold in the EU. Results differ by country and car size.<Cite n={cite('emissions')} /></p>
+    </section>
+
+    <h2 class="weigh divide">Pros and cons</h2>
+    <div class="sides">
+      {sides.map((side) => (
+        <section class={side.id} aria-labelledby={side.id}>
+          <h2 id={side.id}><side.Mark class="icon" aria-hidden="true" />{side.title}</h2>
+          <ul>
+            {side.points.map((p) => (
+              <li class="card">
+                <span class="badge"><p.Icon class="icon" aria-hidden="true" /></span>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}{p.km && <Fragment> <strong><Distance km={p.km} /></strong>.</Fragment>}{p.from?.map((k) => <Cite n={cite(k)} />)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <section class="worries divide" aria-labelledby="myth-title">
+      <h2 id="myth-title">Common worries, checked</h2>
+      <ul class="myths">
+        {myths.map((m) => <li class="card reveal"><h3>{m.q}</h3><p class="muted">{m.a}{m.from.map((k) => <Cite n={cite(k)} />)}</p></li>)}
+      </ul>
+    </section>
+    <p class="next"><a class="btn" href="/charging/">How charging works</a> <a class="btn btn-quiet" href="/cars/">Explore cars</a></p>
+    <h2 class="from divide">Sources</h2>
+    <Sources list={Object.values(sources)} />
+  </div>
+</Base>
+<style>
+  .page { padding-block: var(--s-6) 0; container-type: inline-size; }
+  .sides { display: grid; gap: var(--s-6) var(--s-5); margin-block: var(--s-5) 0; }
+  @media (min-width: 56rem) { .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sides h2 { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-xl); margin-bottom: var(--s-3); }
+  .pros h2 { color: var(--link); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .stats, .myths { display: grid; gap: var(--s-4); }
+  @container (min-width: 31rem) { .stats, .myths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container (min-width: 63rem) { .stats, .myths { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stats { margin-block: 0 var(--s-7); }
+  .stats li, .myths li { padding: var(--s-5); }
+  .big { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-2xl); line-height: 1.1; color: var(--link); margin-bottom: var(--s-2); }
+  .co2 { margin-block: var(--s-7); }
+  .co2, .weigh, .worries { padding-top: var(--s-7); }
+  .co2 h2, .weigh, #myth-title { font-size: var(--t-xl); margin-bottom: var(--s-3); }
+  .co2 ul { display: grid; gap: var(--s-3); margin-bottom: var(--s-3); }
+  .co2 li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-4); }
+  .track { grid-column: 1 / -1; height: 0.9rem; background: var(--surface); border-radius: 1rem; overflow: clip; }
+  .track span { display: block; height: 100%; background: var(--accent); border-radius: 1rem; }
+  .track .petrol { background: var(--loss); }
+  .myths h3 { margin-bottom: var(--s-2); }
+  .myths p { margin: 0; }
+  .worries { margin-top: var(--s-7); }
+  .next { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .sides ul { display: grid; gap: var(--s-3); }
+  li { min-width: 0; }
+  .sides li { display: flex; gap: var(--s-4); padding: var(--s-4); }
+  .badge { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--r-control); background: var(--surface); }
+  .sides li > div { min-width: 0; }
+  h3 { font-size: var(--t-md); margin-bottom: var(--s-1); }
+  .sides li p { margin: 0; color: var(--ink-2); }
+  .from { font-size: var(--t-lg); margin: var(--s-7) 0 var(--s-2); padding-top: var(--s-6); }
+  @supports (animation-timeline: view()) {
+    :global(html[data-motion='full']) .sides li { animation: weigh-in 1s linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+  .pros { --side: -1rem; }
+  .cons { --side: 1rem; }
+  @keyframes weigh-in { from { opacity: 0; transform: translateX(var(--side)); } }
+</style>
