@@ -3,11 +3,16 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/landing/Hero.astro';
 import Story from '../components/landing/Story.astro';
 import Market from '../components/landing/Market.astro';
-import LabList from '../components/landing/LabList.astro';
+import Trip from '../components/landing/Trip.astro';
 ---
-<Base title="EVxplained: how electric cars work" description="Follow the electricity through an electric car, try six interactive labs, and compare models from makers around the world.">
+<Base title="EVxplained: How Electric Cars Work" description="Follow the electricity through an electric car, try six interactive labs, and compare models from makers around the world.">
   <Hero />
   <Story />
-  <Market />
-  <LabList />
+  <div class="tail">
+    <Market />
+    <Trip />
+  </div>
 </Base>
+<style>
+  .tail { margin-bottom: calc(-1 * var(--s-8)); padding-bottom: var(--s-8); background: linear-gradient(var(--tint-regen), var(--tint-market) 45%, var(--ground)); }
+</style>

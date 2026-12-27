@@ -3,6 +3,9 @@ import CarShell from './CarShell.astro';
 import Wheel from './Wheel.astro';
 import Gauge from '@lucide/astro/icons/gauge';
 import CarFront from '@lucide/astro/icons/car-front';
+import { carsOf, getBrands } from '../../lib/cars';
+
+const brands = await getBrands();
 
 const turbines = [
   { x: 1130, y: 196, s: 0.7 },
@@ -35,10 +38,27 @@ const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
       <path class="wire thin" d="M-60 292Q0 330 60 276Q200 362 330 291Q450 360 560 321" />
     </svg>
     <svg class="layer near" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice">
-      <path class="ground" d="M0 492C260 474 480 480 800 480S1340 472 1600 486V560H0Z" />
-      <rect class="road" x="0" y="501" width="1600" height="37" />
-      <path class="dashes" d="M0 523H1600" />
-      <path class="cable-base" d="M560 289C578 300 592 314 598 334" />
+      <defs>
+        <linearGradient id="hero-top" class="top" x2="0" y2="1"><stop /><stop offset="1" /></linearGradient>
+        <linearGradient id="hero-under" class="under" x2="0" y2="1"><stop stop-opacity="0.35" /><stop offset="1" stop-opacity="0" /></linearGradient>
+        <linearGradient id="hero-fade" gradientUnits="userSpaceOnUse" x1="620" x2="800" y1="0" y2="0"><stop stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#fff" /></linearGradient>
+        <mask id="hero-mask" maskUnits="userSpaceOnUse" x="0" y="480" width="3400" height="110"><rect x="0" y="480" width="3400" height="110" fill="url(#hero-fade)" /></mask>
+        <linearGradient id="hero-land" class="land-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="490" y2="690"><stop /><stop offset="1" /></linearGradient>
+      </defs>
+      <g class="flat">
+        <path class="ground" d="M-1600 492H0C260 474 480 480 800 480S1340 472 1600 486H3400V2400H-1600Z" />
+        <g class="road">
+          <rect class="under" x="0" y="557" width="3400" height="22" />
+          <rect class="kerb" x="0" y="494" width="3400" height="4" />
+          <rect class="surface" x="0" y="498" width="3400" height="48" />
+          <path class="edge far-edge" d="M0 502H3400" />
+          <path class="edge" d="M0 542.5H3400" />
+          <rect class="side" x="0" y="546" width="3400" height="11" />
+          <path class="lip" d="M0 546.5H3400" />
+        </g>
+        <path class="cable-base" d="M560 289C578 300 592 314 598 334" />
+      </g>
+      <g class="rig">
       <g class="post">
         <path class="column" d="M580 508V346Q580 330 596 330H622Q638 330 638 346V508Z" />
         <path class="rim" d="M592 358Q592 346 604 346H614Q626 346 626 358V452Q626 470 609 470Q592 470 592 452Z" />
@@ -55,23 +75,24 @@ const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
       </g>
       <path class="lead-cable" d="M609 386C609 430 596 476 630 495C666 511 708 488 712 441" />
       <rect class="holster" x="600" y="366" width="18" height="24" rx="6" />
+      </g>
     </svg>
   </div>
   <div class="wrap words">
-    <h1 id="hero-title">How an electric car works, from plug to road</h1>
-    <p class="lead">Scroll to follow the electricity from the grid, through the battery and motor, to the wheels. Then watch some of it come back.</p>
+    <h1 id="hero-title">Electric vehicles, explained.</h1>
+    <p class="lead">See how power gets from the plug to the wheels, try six hands-on labs, and compare {carsOf(brands).length}&nbsp;cars from {brands.length}&nbsp;brands.</p>
     <div class="actions">
-      <a class="btn" href="/how-it-works/"><Gauge class="icon" aria-hidden="true" />Try the labs</a>
-      <a class="btn btn-quiet" href="/cars/"><CarFront class="icon" aria-hidden="true" />Explore cars</a>
+      <a class="btn btn-lg" href="/learn/"><Gauge class="icon" aria-hidden="true" />Try the labs</a>
+      <a class="btn btn-quiet btn-lg" href="/cars/"><CarFront class="icon" aria-hidden="true" />Explore cars</a>
     </div>
   </div>
 </section>
 <style>
-  .hero { position: relative; display: grid; min-height: calc(100svh - var(--bar) - var(--tabbar)); background: light-dark(#e3f4e9, #060606); overflow: clip; }
+  .hero { position: relative; display: grid; min-height: calc(100svh - var(--bar) - var(--tabbar)); background: linear-gradient(var(--sky) 45%, var(--tint-first)); overflow: clip; }
   .words { position: relative; z-index: 1; padding-block: clamp(2rem, 7vh, 5rem) clamp(17rem, 44vh, 24rem); }
-  h1 { max-width: 15ch; margin-bottom: var(--s-4); }
+  h1 { max-width: 15ch; margin-bottom: clamp(1.25rem, 3vh, 1.75rem); }
   .lead { max-width: 44ch; color: var(--ink); }
-  .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); margin-top: clamp(1.75rem, 4.5vh, 2.75rem); }
   .btn-quiet { background: var(--raised); }
   .scene, .layer { position: absolute; inset: auto 0 0; width: 100%; }
   .scene { height: clamp(18rem, 64vh, 38rem); }
@@ -81,9 +102,17 @@ const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
   .hill-far { fill: light-dark(#bfe3cc, #0e0f0e); }
   .hill-mid { fill: light-dark(#8ccaa5, #121413); }
   .pylons { fill: none; stroke: light-dark(#2c5942, #5c605e); stroke-width: 4; stroke-linejoin: round; }
-  .ground { fill: light-dark(var(--ground), #080908); }
-  .road { fill: light-dark(#3f5a4b, #1c1e1d); }
-  .dashes { stroke: light-dark(#eef7f1, #a1a5a3); stroke-width: 3; stroke-dasharray: 38 30; }
+  .ground { fill: light-dark(var(--tint-first), #080908); }
+  .top stop { stop-color: light-dark(#5b7667, #161817); }
+  .top stop + stop { stop-color: light-dark(#3b5447, #272a28); }
+  .surface { fill: url(#hero-top); }
+  .kerb { fill: light-dark(#d3ded7, #3a3e3c); }
+  .side { fill: light-dark(#22352b, #0b0c0b); }
+  .lip { stroke: light-dark(#7d9688, #5a5f5c); }
+  rect.under { fill: url(#hero-under); }
+  .under stop { stop-color: #06140c; }
+  .edge { stroke: light-dark(#eef7f1, #a1a5a3); stroke-width: 2; opacity: 0.7; }
+  .far-edge { stroke-width: 1; opacity: 0.45; }
   .column { fill: light-dark(#f7faf8, #0a0b0a); stroke: light-dark(#10291b, #dadbda); stroke-width: 2.5; stroke-linejoin: round; }
   .rim { fill: var(--hv); }
   .recess { fill: light-dark(#dbe5df, #131413); }
@@ -117,7 +146,30 @@ const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
     .words { padding-bottom: 17rem; }
     .scene { height: 19rem; }
     .words { --drift: 10%; }
+    .actions { column-gap: var(--s-3); }
     .actions .btn { padding-inline: 0.9rem; }
+  }
+  .land-fade stop { stop-color: light-dark(#a9d9bb, #151816); }
+  .land-fade stop + stop { stop-color: var(--tint-first); }
+  @media (min-width: 62rem) and (min-height: 36rem) {
+    .hero { --u: 0.0625vw; --v: min(var(--u), 0.9px); --foot: clamp(6rem, 17vh, 14rem); min-height: min(100svh - var(--bar), max(42rem, 66svh)); }
+    .scene { height: 35vw; bottom: calc(var(--foot) + 1.625rem - 155 * var(--u)); }
+    .layer { overflow: visible; }
+    .near { left: auto; right: calc(max(var(--gutter), (100% - var(--page)) / 2) - 48 * var(--v)); bottom: calc(155 * (var(--u) - var(--v))); width: calc(1600 * var(--v)); height: calc(560 * var(--v)); }
+    .words { align-self: end; padding-bottom: var(--foot); }
+    .lead { max-width: min(34ch, 40vw); }
+    .far, .mid { translate: 0 calc(-60 * var(--u)); }
+    .sun { transform: translateY(-60px); }
+    .pylons, .wire, .cable-base { display: none; }
+    .flat { transform: translateY(-117px); }
+    .ground { fill: url(#hero-land); }
+    .road { mask: url(#hero-mask); }
+    .rig { transform: translate(1570px, 400px) scale(1.42) translate(-1113px, -517px); }
+  }
+  @media (min-width: 62rem) and (max-width: 72rem) and (min-height: 36rem) { .actions { column-gap: var(--s-2); } .actions .btn { padding-inline: 0.9rem; font-size: var(--t-md); } }
+  @media (min-width: 110rem) and (min-height: 36rem) {
+    .far { translate: 0 calc(-20 * var(--u)); }
+    .sun { transform: none; }
   }
   @media (max-height: 32rem) {
     h1 { max-width: none; font-size: var(--t-xl); margin-bottom: var(--s-2); }

@@ -1,37 +1,51 @@
 ---
 import CarShell from './CarShell.astro';
 import Wheel from './Wheel.astro';
+import { arc, curve, type Point } from '../../lib/arc';
+import Watermark from './Watermark.astro';
+import LabIcon from '../LabIcon.astro';
+import type { LABS } from '../../lib/labs';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import AudioWaveform from '@lucide/astro/icons/audio-waveform';
 
 const steps = [
-  { title: 'Lift the body and there is not much underneath', text: 'A battery, some electronics, one motor. No engine, no exhaust, no fuel tank and usually no gears to change.', lab: null },
+  { title: 'Lift the body and there is not much underneath', text: 'A battery, some electronics, one motor. No engine, no exhaust, no fuel tank and usually no gears to change. With less in the way, more of the energy reaches the wheels.', lab: ['efficiency', 'Try the efficiency lab'] },
   { title: 'Electricity comes in through the charge port', text: 'A home socket or wall charger supplies alternating current (AC), but a battery only stores direct current (DC). A small on-board charger converts it. A fast charger does that job itself and feeds the battery directly.', lab: ['charging', 'Try the charging lab'] },
   { title: 'The battery stores it under the floor', text: 'The pack is a flat tray of cells, and it is the heaviest single part of the car. Keeping it low between the wheels helps the car sit flat through corners.', lab: ['battery', 'Try the battery lab'] },
-  { title: 'The inverter turns steady current into waves', text: 'A battery supplies steady direct current. The motor needs three alternating currents that rise and fall in turn. The inverter makes them by switching on and off thousands of times a second.', lab: ['motor', 'Try the motor lab'] },
+  { title: 'The inverter turns steady current into waves', text: 'A battery supplies steady direct current. The motor needs three alternating currents that rise and fall in turn. The inverter makes them by switching on and off thousands of times a second.', lab: ['motor', 'Try the inverter lab'], Icon: AudioWaveform },
   { title: 'The motor pulls the wheels round', text: 'Those three currents make a magnetic field that spins, and the rotor, the part that turns, chases it. It pulls hard from a standstill, so one fixed gear is enough.', lab: ['motor', 'Try the motor lab'] },
   { title: 'Slow down and the energy flows back', text: 'Lift your foot and the wheels drive the motor instead. It becomes a generator, slows the car and tops up the battery. Blue always marks this returning energy.', lab: ['regen', 'Try the braking lab'] },
-];
+] satisfies { title: string; text: string; lab: [(typeof LABS)[number]['id'], string]; Icon?: typeof ArrowRight }[];
+const marks = ['body', 'charging', 'battery', 'inverter', 'motor', 'regen'] as const;
+const cables = {
+  port: { d: 'M170 232C196 300 250 300 330 294H410', route: [...curve([170, 232], [196, 300], [250, 300], [330, 294]), [410, 294]] },
+  pack: { d: 'M486 294H520V316', route: [[486, 294], [520, 294], [520, 316]] },
+  supply: { d: 'M817 345H836V150H868', route: [[817, 345], [836, 345], [836, 150], [868, 150]] },
+  back: { d: 'M866 150H836V345H817', route: [[866, 150], [836, 150], [836, 345], [817, 345]] },
+} satisfies Record<string, { d: string; route: Point[] }>;
+const sparks = ({ route }: { route: Point[] }) => [arc(route, 9, 13, 7), arc(route, 3.5, 9, 23)];
 const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
 ---
 <section class="story" aria-label="Inside an electric car">
   <div class="wrap grid">
     <div class="stage" id="story-stage" data-step="all">
       <svg viewBox="40 -220 1120 650" role="img" aria-label="Side view of an electric car taken apart. From rear to front: a charge port, an on-board charger, a flat battery between the wheels, an inverter above the front axle, and a motor that drives the front wheels.">
-        <path class="ground" d="M40 403H1160" />
+        <path class="ground" d="M104 403H1096" />
         <g class="guides"><path d="M350 318V100M790 318V100M915 252V190" /></g>
         <g class="lift-pack"><g class="part pack" data-part="battery">
           <rect class="case" x="385" y="318" width="430" height="54" rx="9" />
           {modules.map((x) => <rect class="cell" x={x} y="327" width="28" height="36" rx="3" />)}
         </g></g>
         <g class="riser">
-        <path class="line" d="M170 232C196 300 250 300 330 294H410" data-part="charge" />
-        <path class="pulse" d="M170 232C196 300 250 300 330 294H410" data-part="charge" />
-        <path class="line" d="M486 294H520V318" data-part="charge" />
+        <g class="current" data-part="charge"><path class="halo" d={cables.port.d} /><path class="line" d={cables.port.d} />{sparks(cables.port).map((d, i) => <path class={i ? 'spark core' : 'spark'} d={d} />)}</g>
+        <g class="current" data-part="charge"><path class="halo" d={cables.pack.d} /><path class="line" d={cables.pack.d} />{sparks(cables.pack).map((d, i) => <path class={i ? 'spark core' : 'spark'} d={d} />)}</g>
         <g class="part" data-part="charge"><rect class="box" x="410" y="272" width="76" height="40" rx="7" /><path class="glyph" d="M422 292q7-14 14 0t14 0M456 288h18M456 296h18" /></g>
         <g class="part port" data-part="charge"><circle class="box" cx="168" cy="230" r="17" /><path class="glyph" d="M162 224v7M174 224v7M160 232h16v3a8 8 0 0 1-16 0z" /></g>
         </g>
-        <g class="riser"><path class="line" d="M815 345H836V150H868" data-part="supply" />
-        <path class="pulse" d="M815 345H836V150H868" data-part="supply" />
-        <path class="back" d="M868 150H836V345H815" data-part="regen" /></g>
+        <g class="riser">
+        <g class="current" data-part="supply"><path class="halo" d={cables.supply.d} /><path class="line" d={cables.supply.d} />{sparks(cables.supply).map((d, i) => <path class={i ? 'spark core' : 'spark'} d={d} />)}</g>
+        <g class="current back" data-part="regen"><path class="halo" d={cables.back.d} /><path class="line" d={cables.back.d} />{sparks(cables.back).map((d, i) => <path class={i ? 'spark core' : 'spark'} d={d} />)}</g>
+        </g>
         <g class="lift-drive"><g transform="translate(0 -16)">
           <g class="part" data-part="inverter"><rect class="box" x="868" y="144" width="94" height="42" rx="7" /><path class="glyph" d="M880 165h20M908 165q6-16 12 0t12 0t12 0" /></g>
           <path class="phases" d="M900 186V206M915 186V206M930 186V206" data-part="inverter" />
@@ -52,10 +66,11 @@ const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
     <ol class="steps">
       {steps.map((s, i) => (
         <li data-story-step={i}>
-          <div>
+          <div class="text">
+            <Watermark kind={marks[i]!} />
             <h2>{s.title}</h2>
             <p>{s.text}</p>
-            {s.lab && <a href={`/how-it-works/#${s.lab[0]}`}>{s.lab[1]}<span class="sr-only">: {s.title}</span></a>}
+            <a class="btn btn-lg" href={`/learn/#${s.lab[0]}`}>{s.Icon ? <s.Icon class="icon" aria-hidden="true" /> : <LabIcon id={s.lab[0]} />}{s.lab[1]}<span class="sr-only">: {s.title}</span><ArrowRight class="icon" aria-hidden="true" /></a>
           </div>
         </li>
       ))}
@@ -64,15 +79,30 @@ const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
 </section>
 <style>
   .story { view-timeline: --story block; padding-top: var(--s-7); }
+  .story {
+    --tint: var(--tint-first);
+    --run: linear-gradient(var(--tint-first) 10%, var(--tint-charging) 28%, var(--tint-battery) 44%, var(--tint-inverter) 60%, var(--tint-motor) 76%, var(--tint-regen) 92%);
+    background: var(--run);
+    overflow-x: clip;
+  }
+  .story:has([data-step='1']) { --tint: var(--tint-charging); }
+  .story:has([data-step='2']) { --tint: var(--tint-battery); }
+  .story:has([data-step='3']) { --tint: var(--tint-inverter); }
+  .story:has([data-step='4']) { --tint: var(--tint-motor); }
+  .story:has([data-step='5']) { --tint: var(--tint-regen); }
   .grid { display: grid; }
   .steps { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; align-items: center; min-height: 70svh; }
+  li { view-timeline: --step block; display: grid; align-items: center; min-height: 70svh; }
   h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }
-  li a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; scroll-margin-top: calc(52vw + 1rem); }
-  .stage { position: sticky; z-index: 2; top: var(--bar); align-self: start; background: var(--ground); padding-block: var(--s-3); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--s-3); border-bottom: 1px solid var(--line); }
+  .text { position: relative; isolation: isolate; }
+  html[data-motion='full'] li a :global(.icon:last-child) { transition: transform 0.25s var(--ease); }
+  @media (hover: hover) { html[data-motion='full'] li a:hover :global(.icon:last-child) { transform: translateX(3px); } }
+  li a { margin-top: var(--s-5); scroll-margin-top: calc(52vw + 1rem); }
+  .stage { position: sticky; z-index: 2; top: var(--bar); align-self: start; background: var(--tint); padding-block: var(--s-3); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--s-3); border-bottom: 1px solid var(--line); }
   @media (min-width: 60rem), (min-width: 36rem) and (max-height: 32rem) {
-    .grid { grid-template-columns: minmax(0, 2.3fr) minmax(17rem, 1fr); gap: var(--s-6); }
-    .stage { top: var(--bar); height: calc(100svh - var(--bar) - var(--tabbar)); max-height: 46rem; display: grid; align-items: center; border: 0; margin: 0; padding: 0; }
+    .grid { grid-template-columns: minmax(0, 2.3fr) minmax(17rem, 1fr); gap: var(--s-7); }
+    .stage svg { width: 95%; }
+    .stage { top: var(--bar); height: calc(100svh - var(--bar) - var(--tabbar)); max-height: 46rem; display: grid; align-items: center; border: 0; margin: 0; padding: 0; background: none; }
     li { min-height: 86svh; }
     li a { scroll-margin-top: 0; }
   }
@@ -84,6 +114,12 @@ const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
   @supports (animation-timeline: view()) {
     html[data-motion='full'] .stage { animation: stage-in 1s linear both; animation-timeline: --story; animation-range: entry 55% entry 100%; }
   }
+  @media (max-width: 59.99rem) and (min-height: 32.01rem) {
+    @supports (animation-timeline: view()) {
+      html[data-motion='full'] .stage { background: var(--run) 0 0 / 100% 1000%; animation: stage-in 1s linear both, stage-tint 1s linear both; animation-timeline: --story, --story; animation-range: entry 55% entry 100%, contain calc(0% - 4rem) exit calc(100% - 18rem); }
+    }
+  }
+  @keyframes stage-tint { from { background-position-y: 0%; } to { background-position-y: 100%; } }
   @keyframes stage-in { from { opacity: 0; translate: 0 3rem; } }
 
   @media (max-width: 35.99rem) and (max-height: 32rem) { .stage { position: static; } li a { scroll-margin-top: 0; } }
@@ -97,11 +133,13 @@ const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
   .coil { fill: none; stroke: light-dark(#a35a2b, #d0905f); stroke-width: 12; stroke-dasharray: 11 5.7; }
   .rotor { fill: light-dark(#cfdadf, #55707c); stroke: var(--ink); stroke-width: 3; transform-box: fill-box; transform-origin: center; }
   .shaft { stroke: var(--ink); stroke-width: 9; }
-  .line { fill: none; stroke: var(--hv); stroke-width: 10; stroke-linejoin: round; }
+  .current { --live: var(--hv); --hot: light-dark(#fff0c2, #fff4d6); fill: none; stroke-linejoin: round; }
+  .back { --live: var(--regen); --hot: light-dark(#d6ecff, #eaf5ff); opacity: 0; }
+  .halo { stroke: var(--live); stroke-width: 22; stroke-opacity: 0.16; }
+  .line { stroke: var(--live); stroke-width: 9; }
+  .spark { stroke: var(--live); stroke-width: 2.5; stroke-linejoin: miter; stroke-dasharray: 30 14 12 24; }
+  .core { stroke: var(--hot); stroke-width: 3; stroke-dasharray: 34 10 14 22; }
   .phases { stroke: var(--hv); stroke-width: 5; }
-  .pulse, .back { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 12 24; }
-  .pulse { stroke: light-dark(#fff1e4, #fff6ee); }
-  .back { stroke: var(--regen); stroke-width: 10; stroke-dasharray: 14 18; opacity: 0; }
   .labels { font: 500 24px var(--body); fill: var(--ink); }
   .labels .on-pack { paint-order: stroke; stroke: var(--raised); stroke-width: 9; stroke-linejoin: round; }
   @media (max-width: 79.99rem) { .labels { font-size: 30px; } }
@@ -125,15 +163,14 @@ const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
 
   html[data-motion='full'] [data-part] { transition: opacity 0.35s var(--ease); }
   html[data-motion='full'] .cell { transition: fill 0.35s; }
-  html[data-motion='full'] .stage:is([data-step='1'], [data-step='3']) .pulse { animation: flow 0.9s linear infinite; }
-  html[data-motion='full'] .stage[data-step='5'] .back { animation: flow-back 0.9s linear infinite; }
+  html[data-motion='full'] .stage:is([data-step='1'], [data-step='3']) .current:not(.back) .spark, html[data-motion='full'] .stage[data-step='5'] .back .spark { animation: flow 0.8s linear infinite; }
+  html[data-motion='full'] .stage .spark.core { animation-duration: 0.55s; }
   html[data-motion='full'] .stage:is([data-step='4'], [data-step='5']) .rotor,
   html[data-motion='full'] .stage:is([data-step='4'], [data-step='5']) :global(.spokes) { animation: turn var(--turn, 1.6s) linear infinite; }
-  html[data-motion='full'] .stage[data-offscreen] :is(.pulse, .back, .rotor), html[data-motion='full'] .stage[data-offscreen] :global(.spokes) { animation: none; }
+  html[data-motion='full'] .stage[data-offscreen] :is(.spark, .rotor), html[data-motion='full'] .stage[data-offscreen] :global(.spokes) { animation: none; }
   .stage[data-step='5'] { --turn: 3.2s; }
   .wheels :global(.spokes) { transform-box: fill-box; transform-origin: center; }
-  @keyframes flow { to { stroke-dashoffset: -36; } }
-  @keyframes flow-back { to { stroke-dashoffset: -32; } }
+  @keyframes flow { to { stroke-dashoffset: -80; } }
   @keyframes turn { to { transform: rotate(1turn); } }
 
   html[data-motion='full'] .lift { animation: lift 1s linear both; }
@@ -160,11 +197,11 @@ const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
 
   const io = new IntersectionObserver(
     (entries) => {
-      for (const e of entries) if (e.isIntersecting) stage.dataset.step = (e.target as HTMLElement).dataset.storyStep;
+      for (const e of entries) if (e.isIntersecting) stage.dataset.step = (e.target as HTMLElement).closest<HTMLElement>('[data-story-step]')!.dataset.storyStep;
     },
-    { rootMargin: '-62% 0px -37% 0px' },
+    { rootMargin: '-66% 0px -33% 0px' },
   );
-  story.querySelectorAll('[data-story-step]').forEach((s) => io.observe(s));
+  story.querySelectorAll('[data-story-step] .text').forEach((s) => io.observe(s));
   stage.dataset.step = '0';
 
   const awake = new IntersectionObserver((entries) => {
