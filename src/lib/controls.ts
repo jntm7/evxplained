@@ -1,4 +1,6 @@
+import { prefs } from './prefs';
 import { play } from './sfx';
+import { toKm, toUnit, type Units } from './units';
 
 export const $ = <T extends Element = HTMLElement>(id: string) => document.getElementById(id) as unknown as T;
 
@@ -16,6 +18,27 @@ export function bindSlider(id: string, onInput: (value: number) => string) {
   input.addEventListener('input', run);
   run();
   return { input, refresh: run };
+}
+
+interface Scale { min: number; max: number; step: number }
+
+export function rescale(input: HTMLInputElement, { min, max, step }: Scale, value: number) {
+  Object.assign(input, { min, max, step });
+  input.value = String(value);
+}
+
+export function bindDistance(id: string, miles: Scale, onInput: (km: number) => void) {
+  const input = $<HTMLInputElement>(id);
+  const scales = { km: { min: Number(input.min), max: Number(input.max), step: Number(input.step) }, mi: miles };
+  let units: Units = 'km';
+  const slider = bindSlider(id, (v) => { onInput(toKm(v, units)); return `${v.toLocaleString('en')} ${units}`; });
+  prefs.watch((p) => {
+    if (p.units === units) return;
+    const km = toKm(Number(input.value), units);
+    units = p.units;
+    rescale(input, scales[units], toUnit(km, units));
+    slider.refresh();
+  });
 }
 
 export function bindSegmented<T extends string>(name: string, onChange: (value: T) => void) {

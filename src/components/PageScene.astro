@@ -1,0 +1,100 @@
+---
+import type { AstroComponent } from '@lucide/astro';
+import Pic from './Pic.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  things: (string | AstroComponent)[];
+}
+const { title, lead, things } = Astro.props;
+const near = [
+  { x: 0, size: 0.9, phone: [0] }, { x: 16.5, size: 1.15 }, { x: 33, size: 0.8, phone: [33] }, { x: 50, size: 1.2 },
+  { x: 67, size: 0.9, phone: [67] }, { x: 83.5, size: 1.15 }, { x: 100, size: 0.85, phone: [100] },
+];
+const far = [
+  { x: 8, y: 0.76, size: 0.6 }, { x: 25, y: 0.76, size: 0.5, phone: [17, 0.8] }, { x: 42, y: 0.61, size: 0.6, phone: [50, 0.55] },
+  { x: 72, y: 0.88, size: 0.5 }, { x: 91, y: 0.79, size: 0.65, phone: [83, 0.85] },
+];
+const place = (list: { x: number; y?: number; size: number; phone?: number[] }[], from: number) => list.map((spot, i) => {
+  const thing = things[(from + i) % things.length];
+  return {
+    Icon: typeof thing === 'string' ? null : thing,
+    pic: typeof thing === 'string' && thing !== 'charger' ? thing : null,
+    kind: thing === 'charger' ? 'charger' : typeof thing === 'string' ? 'car' : 'sign',
+    roomy: !spot.phone,
+    style: `--x: ${spot.x}; --y: ${spot.y ?? 0}; --s: ${spot.size}; --px: ${spot.phone?.[0] ?? 0}; --py: ${spot.phone?.[1] ?? 0}`,
+  };
+});
+const layers = [
+  { name: 'far', spots: place(far, near.length) },
+  { name: 'mid', spots: place(near, 0) },
+];
+const post = 'M11 2H17A8 8 0 0 1 25 10V64H3V10A8 8 0 0 1 11 2ZM16 14L8 29H13L11.5 41L20 25H15Z';
+const hose = 'M25 17C39 17 39 54 25 51';
+---
+<div class="scene-head">
+  <div class="land" aria-hidden="true">
+    {layers.map(({ name, spots }) => (
+      <div class={name}>
+        {name === 'far'
+          ? <svg class="hill" viewBox="0 0 1600 130" preserveAspectRatio="none"><path d="M0 70C170 20 300 34 460 50C640 70 740 6 930 18C1130 30 1260 8 1420 18C1500 24 1560 36 1600 46V130H0Z" /></svg>
+          : <svg class="hill" viewBox="0 0 1600 90" preserveAspectRatio="none"><path d="M0 46C220 6 420 18 610 32C860 48 1010 0 1240 10C1400 16 1520 32 1600 38V90H0Z" /></svg>}
+        {spots.map(({ Icon, pic, kind, roomy, style }) => (
+          <div class:list={['thing', kind, { roomy }]} style={style}>
+            {Icon && <Icon />}
+            {pic && <Pic id={pic} />}
+            {kind === 'charger' && <svg viewBox="0 0 40 64"><path fill-rule="evenodd" d={post} /><path class="hose" d={hose} /></svg>}
+          </div>
+        ))}
+      </div>
+    ))}
+    <div class="road"></div>
+  </div>
+  <div class="wrap words">
+    <slot />
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+  </div>
+</div>
+<style>
+  .scene-head { position: relative; overflow: clip; container-type: inline-size; background: var(--sky); }
+  .words { position: relative; padding-block: var(--s-6) 7rem; }
+  h1 { font-size: var(--t-2xl); margin-bottom: var(--s-2); overflow-wrap: anywhere; }
+  .lead { max-width: 46ch; color: var(--ink); }
+
+  .land, .far, .mid { position: absolute; inset: 0; }
+  .land { --edge: max(var(--gutter), (100cqw - var(--page)) / 2); --hill: 5rem; --shape: light-dark(#ffffff, #454a47); }
+  .hill { position: absolute; inset: auto 0 0; width: 100%; }
+  .far .hill { height: 8rem; fill: light-dark(#bfe3cc, #101210); }
+  .mid .hill { height: var(--hill); fill: light-dark(#8ccaa5, #171a18); }
+  .road { position: absolute; inset: auto 0 0; height: 1.5rem; background: light-dark(#3f5a4b, #1c1e1d); }
+
+  .thing { --at: var(--x); position: absolute; left: calc(var(--edge) + var(--at) * (100cqw - 2 * var(--edge)) / 100); bottom: 1.4rem; height: calc(var(--s) * var(--tall)); width: max-content; translate: calc(var(--at) * -1%) 0; color: var(--shape); }
+  .thing :global(svg) { display: block; width: auto; max-width: none; height: 100%; }
+  .far .thing { bottom: calc(var(--y) * var(--hill)); opacity: 0.75; }
+  .charger { --tall: 2.9rem; fill: currentColor; }
+  .hose { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+  .car { --tall: 1.9rem; --wheel-gap: light-dark(#8ccaa5, #171a18); }
+  .car :global(svg) { aspect-ratio: 64 / 24; }
+  .far .car { --wheel-gap: light-dark(#bfe3cc, #101210); }
+  .sign { --tall: 2.5rem; --shape: light-dark(#ffffff, #5c625f); margin-bottom: 0.4rem; }
+
+  @media (max-width: 47.99rem) {
+    .words { padding-block: var(--s-5) 6rem; }
+    .land { --hill: 4rem; }
+    .far .hill { height: 6.5rem; }
+    .roomy { display: none; }
+    .thing { --at: var(--px); height: calc(var(--s) * var(--tall) * 0.85); }
+    .far .thing { bottom: calc(var(--py) * var(--hill)); }
+  }
+  @media (forced-colors: active) { .land { display: none; } .words { padding-bottom: var(--s-5); } }
+
+  @supports (animation-timeline: scroll()) {
+    html[data-motion='full'] :is(.far, .mid) { animation: sink 1s linear both; animation-timeline: scroll(root block); animation-range: 0 26rem; }
+  }
+  .far { --sink: 4.5rem; }
+  .mid { --sink: 2rem; }
+  .mid:has(.car) { --sink: 0rem; }
+  @keyframes sink { to { transform: translateY(var(--sink)); } }
+</style>

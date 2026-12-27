@@ -7,7 +7,7 @@ interface Props {
   name: string;
   legend: string;
   icon?: LucideIcon;
-  options: { value: string; label: string; icon?: LucideIcon; pic?: string }[];
+  options: { value: string; label: string; icon?: LucideIcon; pic?: string; count?: number }[];
   value: string;
   chips?: boolean;
 }
@@ -17,7 +17,7 @@ const { name, legend, icon: Icon, options, value, chips = false } = Astro.props;
   <legend>{Icon && <Icon class="icon" aria-hidden="true" />}{legend}</legend>
   <div class="segmented-row">
     {options.map((o) => (
-      <label data-value={o.value}><input type="radio" autocomplete="off" name={name} value={o.value} checked={o.value === value} />{o.icon && <o.icon class="icon" aria-hidden="true" />}{o.pic && <Pic id={o.pic} />}<span>{o.label}</span></label>
+      <label data-value={o.value}><input type="radio" autocomplete="off" name={name} value={o.value} checked={o.value === value} />{o.icon && <o.icon class="icon" aria-hidden="true" />}{o.pic && <Pic id={o.pic} />}<span>{o.label}{o.count !== undefined && <Fragment> (<span class="num" data-count>{o.count}</span>)</Fragment>}</span></label>
     ))}
   </div>
 </fieldset>

@@ -10,11 +10,12 @@ export interface Prefs {
 
 declare global {
   interface Window {
-    __prefs: { get(): Prefs; set(patch: Partial<Prefs>): void; reset(): void };
+    __prefs: { country: 'US' | 'UK' | ''; get(): Prefs; set(patch: Partial<Prefs>): void; reset(): void };
   }
 }
 
 export const prefs = {
+  country: () => window.__prefs.country,
   get: () => window.__prefs.get(),
   set: (patch: Partial<Prefs>) => window.__prefs.set(patch),
   reset: () => window.__prefs.reset(),

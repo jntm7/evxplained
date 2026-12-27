@@ -1,0 +1,16 @@
+---
+interface Props { list: readonly (readonly [name: string, url: string])[] }
+const { list } = Astro.props;
+---
+<ol class="small">
+  {list.map(([name, url], i) => <li id={`source-${i + 1}`}><a href={url} target="_blank" rel="noopener">{name}</a></li>)}
+</ol>
+<style>
+  ol { margin: 0; padding-left: 1.75rem; }
+  li { padding-left: var(--s-1); break-inside: avoid; border-radius: var(--r-control); }
+  li::marker { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  li:target { animation: found 3.5s ease-out; }
+  @keyframes found { 0%, 60% { background: color-mix(in srgb, var(--accent) 20%, transparent); } }
+  a { display: inline-block; padding-block: 0.35rem; }
+  @media (min-width: 48rem) { ol { columns: 2; column-gap: var(--s-7); } }
+</style>

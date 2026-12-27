@@ -1,0 +1,21 @@
+---
+interface Props { n: number }
+const { n } = Astro.props;
+---
+<sup data-cite><a href={`#source-${n}`} aria-label={`Source ${n}`}>{n}</a></sup>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-cite] a').forEach((a) => a.addEventListener('click', () => {
+    const source = document.querySelector<HTMLElement>(a.hash);
+    if (location.hash !== a.hash || !source) return;
+    source.style.animation = 'none';
+    source.getBoundingClientRect();
+    source.style.animation = '';
+  }));
+</script>
+<style>
+  sup { font-size: 0.75rem; font-weight: 500; line-height: 0; vertical-align: 0.5em; }
+  sup ~ sup::before { content: ','; }
+  a { position: relative; margin-left: 0.15rem; text-decoration: none; }
+  a::before { content: ''; position: absolute; inset: -0.75rem -0.5rem; }
+  a:hover { text-decoration: underline; }
+</style>
