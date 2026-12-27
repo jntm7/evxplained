@@ -2,8 +2,12 @@ import type { Model } from '../../data/schema';
 import { fold } from '../../lib/sim/filter.ts';
 import { distance, speed, toUnit, type Units } from '../../lib/units';
 
-export const AXIS_KM = 1000;
+const AXIS_KM = 1000;
 export const axisPct = (km: number) => `${Math.min((km / AXIS_KM) * 100, 100).toFixed(2)}%`;
+
+const DOTS_KM = { from: 100, to: 900 };
+export const dotPct = (km: number) =>
+  `${(((Math.min(Math.max(km, DOTS_KM.from), DOTS_KM.to) - DOTS_KM.from) / (DOTS_KM.to - DOTS_KM.from)) * 100).toFixed(2)}%`;
 
 export const anchor = (m: Pick<Model, 'name' | 'trim'>) =>
   fold(`${m.name} ${m.trim}`).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');

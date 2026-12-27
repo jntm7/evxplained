@@ -2,30 +2,36 @@
 import Pic from '../Pic.astro';
 import { bodyPic } from '../../lib/pics';
 import ModelFigures from './ModelFigures.astro';
+import RangeKey from './RangeKey.astro';
 import ErevTag from './ErevTag.astro';
 import type { Model } from '../../data/schema';
 import { anchor } from './format';
 
-interface Props { model: Model; home: string | null }
-const { model: m, home } = Astro.props;
+interface Props { model: Model; home: string | null; help?: boolean }
+const { model: m, home, help = false } = Astro.props;
 const id = anchor(m);
 const erev = m.powertrain === 'erev';
 const isHomeOnly = m.range.cycle === 'WLTC' || m.range.cycle === 'KR';
 ---
-<article id={id} aria-labelledby={`${id}-name`}>
+<article class="divide" id={id} aria-labelledby={`${id}-name`}>
   <header>
-    <h2 id={`${id}-name`}><Pic id={bodyPic(m.body)} />{m.name}</h2>
+    <div class="title"><h2 id={`${id}-name`}><Pic id={bodyPic(m.body)} />{m.name}</h2>{help && <RangeKey compact />}</div>
     <p class="muted">{m.home && m.home.trim !== m.trim ? `${m.trim} in Europe, ${m.home.trim} in ${home}` : m.trim}, {m.body}</p>
     {m.home?.name && <p class="small">Sold in {home} as {m.home.name}.</p>}
     {home && !m.home && <p class="small">{isHomeOnly ? `Sold in ${home} only.` : `Not sold in ${home}.`}</p>}
     {erev && <ErevTag />}
-    {erev && <p class="small">The wheels are always driven by the electric motor. A petrol engine drives a generator that makes electricity for the battery and motor, and never turns the wheels itself. The range here is on battery alone.</p>}
+    {erev && <p class="small">This is a plug-in hybrid with a range extender. The electric motor always drives the wheels. A petrol engine only makes electricity to recharge the battery. The range here is on battery alone.</p>}
   </header>
   <ModelFigures model={m} />
 </article>
 <style>
-  article { display: grid; gap: var(--s-4); padding-block: var(--s-6); border-top: 1px solid var(--line-strong); min-width: 0; }
+  article { display: grid; gap: var(--s-4); padding-block: var(--s-6); min-width: 0; }
   header { display: grid; gap: var(--s-2); justify-items: start; overflow-wrap: anywhere; }
   h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); font-size: var(--t-xl); }
+  .title { display: flex; align-items: center; gap: var(--s-1); }
   header p { margin: 0; }
+  @supports (animation-timeline: view()) {
+    :global(html[data-motion='full']) h2 :global(.pic) { animation: pull-up 1s var(--ease) both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  }
+  @keyframes pull-up { from { opacity: 0; transform: translateX(-1rem); } }
 </style>

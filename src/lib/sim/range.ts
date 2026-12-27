@@ -42,8 +42,6 @@ export function simulate({ kmh, celsius, heater, car }: Trip) {
   return { parts: { air, rolling, climate, drivetrain }, total, usableKwh, km: (usableKwh / total) * 100 };
 }
 
-export type Result = ReturnType<typeof simulate>;
-
 export const mildCase = (trip: Trip) => simulate({ ...trip, ...MILD });
 
 export const RULER_KM = 700;

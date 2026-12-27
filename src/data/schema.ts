@@ -1,7 +1,7 @@
 import { z } from 'astro/zod';
 
 export const CYCLES = ['EPA', 'WLTP', 'CLTC', 'MIDC', 'WLTC', 'KR'] as const;
-export const REGIONS = ['China', 'Europe', 'North America', 'South Korea', 'Japan', 'India', 'Southeast Asia'] as const;
+export const REGIONS = ['China', 'Europe', 'United States', 'South Korea', 'Japan', 'India', 'Vietnam'] as const;
 export const BODIES = ['City car', 'Hatchback', 'Sedan', 'SUV', 'Wagon', 'MPV', 'Pickup', 'Sports car'] as const;
 
 const versionFields = {
@@ -21,7 +21,7 @@ const versionFields = {
   drive: z.enum(['FWD', 'RWD', 'AWD']),
   seats: z.number().int().min(2).max(9),
   price: z.object({ amount: z.number().int().positive(), currency: z.string().length(3), market: z.string().min(2) }).nullable(),
-  source: z.url(),
+  source: z.url({ protocol: /^https$/ }),
   asOf: z.string().regex(/^20\d\d-(0[1-9]|1[0-2])$/),
   note: z.string().max(160).optional(),
 };
@@ -52,7 +52,7 @@ export const brandSchema = z
     parent: z.string().nullable(),
     soldIn: z.array(z.enum(['China', 'Europe', 'UK', 'North America', 'Asia-Pacific', 'India', 'Middle East', 'Latin America', 'Africa'])).min(1),
     summary: z.string().min(40).max(220),
-    site: z.url(),
+    site: z.url({ protocol: /^https$/ }),
     models: z.array(modelSchema).min(1).max(6),
   })
   .strict();

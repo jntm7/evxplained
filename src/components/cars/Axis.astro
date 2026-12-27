@@ -1,22 +1,28 @@
 ---
-import { axisPct } from './format';
+import FigureTip from './FigureTip.astro';
+import { dotPct } from './format';
 
-const km = [0, 250, 500, 750, 1000].map((v) => ({ text: v.toLocaleString('en'), left: axisPct(v) }));
-const mi = [0, 200, 400, 600].map((v) => ({ text: String(v), left: axisPct(v / 0.621371) }));
+const km = [100, 300, 500, 700, 900].map((v) => ({ text: String(v), left: dotPct(v) }));
+const mi = [100, 200, 300, 400, 500].map((v) => ({ text: String(v), left: dotPct(v / 0.621371) }));
 ---
-<div class="axis small muted num" aria-hidden="true">
-  <span class="title">Everyday range in <span class="u-km">km</span><span class="u-mi">miles</span></span>
-  <span class="scale u-km">{km.map((t) => <span style={`left:${t.left}`}>{t.text}</span>)}</span>
-  <span class="scale u-mi">{mi.map((t) => <span style={`left:${t.left}`}>{t.text}</span>)}</span>
+<div class="axis small">
+  <div class="top"><span class="name"><strong>Everyday range (<span class="u-km">km</span><span class="u-mi">miles</span>)</strong><FigureTip figure="range" id="tip-everyday" /></span><span class="dot-key muted"><span><i class="solid"></i>Electric</span><span><i></i>Hybrid</span></span></div>
+  <span class="scale num u-km" aria-hidden="true">{km.map((t) => <span style={`left:${t.left}`}>{t.text}</span>)}</span>
+  <span class="scale num u-mi" aria-hidden="true">{mi.map((t) => <span style={`left:${t.left}`}>{t.text}</span>)}</span>
 </div>
 <style>
-  .axis { display: grid; gap: var(--s-1) var(--s-5); padding: var(--s-2); border-bottom: 1px solid var(--line-strong); }
-  .scale { position: relative; height: 1.6em; }
+  .axis { min-width: 0; padding-inline: calc(1.625rem + 2px); }
+  .name { display: inline-flex; align-items: center; gap: var(--s-1); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-4); }
+  strong { font-weight: 600; }
+  .dot-key { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+  .dot-key span { display: inline-flex; align-items: center; gap: var(--s-2); }
+  i { width: 0.75rem; height: 0.75rem; border: 2.5px solid var(--accent); border-radius: 50%; }
+  .solid { background: var(--accent); }
+  .scale { position: relative; height: 2.1em; border-bottom: 2px solid var(--line-strong); color: var(--ink-2); }
   :global(:root[data-units='mi']) .scale.u-mi { display: block; }
   :global(:root:not([data-units='mi'])) .scale.u-km { display: block; }
-  .scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  .scale span:first-child { transform: none; }
-  .scale span:last-child { transform: translateX(-75%); }
-  .u-km span:last-child { transform: translateX(-100%); }
-  @media (min-width: 48rem) { .axis { grid-template-columns: calc(14.5rem + var(--s-4)) minmax(0, 1fr) calc(9.75rem + var(--s-4)); column-gap: var(--s-4); } }
+  .scale span { position: absolute; bottom: 0.4rem; transform: translateX(-50%); white-space: nowrap; line-height: 1.3; }
+  .scale span::after { content: ''; position: absolute; left: 50%; bottom: -0.4rem; width: 2px; height: 0.3rem; margin-left: -1px; background: var(--line-strong); }
+  @media (min-width: 48rem) { .axis { padding: 0 calc(3.875rem + 2px) 0 0.75rem; } }
 </style>

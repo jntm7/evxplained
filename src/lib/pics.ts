@@ -12,8 +12,8 @@ export function flagOf(country: string) {
 }
 
 export const REGION_PIC: Record<(typeof REGIONS)[number], string> = {
-  China: 'flag-cn', Europe: 'flag-eu', 'North America': 'flag-us', 'South Korea': 'flag-kr',
-  Japan: 'flag-jp', India: 'flag-in', 'Southeast Asia': 'map-southeast-asia',
+  China: 'flag-cn', Europe: 'flag-eu', 'United States': 'flag-us', 'South Korea': 'flag-kr',
+  Japan: 'flag-jp', India: 'flag-in', Vietnam: 'flag-vn',
 };
 
 const EUROPE = ['Germany', 'United Kingdom', 'France', 'Netherlands', 'Italy', 'Spain', 'Sweden', 'Norway'];

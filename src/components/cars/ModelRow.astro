@@ -2,14 +2,14 @@
 import Pic from '../Pic.astro';
 import RangeBar from './RangeBar.astro';
 import ErevTag from './ErevTag.astro';
-import { everydayKm, price, type BrandEntry } from '../../lib/cars';
+import { euros, everydayKm, price, type BrandEntry } from '../../lib/cars';
 import { bodyPic, flagOf } from '../../lib/pics';
-import { accelKey, chargeKey, searchText } from '../../lib/sim/filter';
+import { accelKey, searchText } from '../../lib/sim/filter';
 import type { Model } from '../../data/schema';
 import { anchor, fullName } from './format';
 
-interface Props { brand: BrandEntry; model: Model }
-const { brand, model: m } = Astro.props;
+interface Props { brand: BrandEntry; model: Model; divider?: 'brand' | 'model' }
+const { brand, model: m, divider } = Astro.props;
 const figures = [
   ['battery', 'Battery', `${m.battery.kwh} kWh`],
   ['charging', 'Peak charging', m.dcPeakKw === null ? null : `${m.dcPeakKw} kW`],
@@ -18,16 +18,19 @@ const figures = [
 ];
 ---
 <li
+  data-divider={divider}
   data-model-row={`${brand.slug}/${anchor(m)}`}
   data-brand-slug={brand.slug}
   data-brand={brand.name}
   data-model={m.name}
-  data-text={searchText(brand.name, m.name, brand.country)}
+  data-text={searchText(brand.name, m.name, brand.country, brand.region, m.body)}
   data-region={brand.region}
   data-body={m.body}
   data-everyday={everydayKm(m.range)}
-  data-charge={chargeKey(m.dcTime, m.dcPeakKw)}
+  data-battery={m.battery.kwh}
+  data-charge={m.dcPeakKw ?? 0}
   data-accel={accelKey(m.accel)}
+  data-price={euros(m.price)}
 >
   <div class="who">
     <Pic id={bodyPic(m.body)} />
@@ -38,7 +41,7 @@ const figures = [
       {m.powertrain === 'erev' && <ErevTag />}
     </div>
   </div>
-  <RangeBar range={m.range} erev={m.powertrain === 'erev'} />
+  <RangeBar range={m.range} />
   <dl>
     {figures.map(([icon, label, value]) => (
       <div class:list={{ none: !value }}><dt class={icon}><span>{label}</span></dt><dd class="num">{value ?? <Fragment><span aria-hidden="true">–</span><span class="sr-only">Not listed</span></Fragment>}</dd></div>
@@ -46,7 +49,9 @@ const figures = [
   </dl>
 </li>
 <style>
-  li { display: grid; gap: var(--s-3) var(--s-5); padding: var(--s-4) var(--s-2); border-bottom: 1px solid var(--line); }
+  li { display: grid; gap: var(--s-3) var(--s-5); padding: var(--s-5) var(--s-2); border-top: 1px solid transparent; }
+  li[data-divider='brand'] { border-color: var(--line); }
+  li[data-divider='model'] { border-color: color-mix(in srgb, var(--line) 45%, transparent); }
   .who { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3); align-items: center; overflow-wrap: anywhere; }
   h3 { font-size: var(--t-md); }
   h3 a { display: inline-block; padding-block: 0.4rem; margin-block: -0.4rem; color: var(--ink); text-decoration: none; }
@@ -66,8 +71,12 @@ const figures = [
   .none { color: var(--ink-2); }
   @container (max-width: 56.99rem) { dl > .none { display: none; } }
   @container (min-width: 57rem) {
-    li { grid-template-columns: var(--model-cols); align-items: center; padding-block: var(--s-3); }
-    dl { display: grid; grid-template-columns: var(--figure-cols); gap: var(--s-4); }
+    li { grid-template-columns: var(--cols); gap: var(--gap); align-items: center; padding-block: 0.875rem; }
+    li[data-divider='model'] { border-color: transparent; }
+    p { margin-top: 0; }
+    dl { display: grid; grid-column: span 4; grid-template-columns: subgrid; gap: inherit; }
+    dl > div { gap: 0; }
+    dd { white-space: nowrap; }
     dt::before { display: none; }
   }
   @media (forced-colors: active) { dt::before { forced-color-adjust: none; } }

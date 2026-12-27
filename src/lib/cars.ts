@@ -20,3 +20,12 @@ export const carsOf = (brands: BrandEntry[]): Car[] =>
 
 export const price = (p: NonNullable<Model['price']>) =>
   new Intl.NumberFormat('en', { style: 'currency', currency: p.currency, maximumFractionDigits: 0 }).format(p.amount);
+
+const PER_EURO: Record<string, number> = { EUR: 1, USD: 1.0695, GBP: 0.83718, CNY: 7.1433, JPY: 173.21, KRW: 1427.52, INR: 99.3505 };
+
+export function euros(p: Model['price']) {
+  if (!p) return 0;
+  const rate = PER_EURO[p.currency];
+  if (!rate) throw new Error(`Add a euro exchange rate for ${p.currency} in src/lib/cars.ts`);
+  return Math.round(p.amount / rate);
+}
