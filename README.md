@@ -4,22 +4,21 @@
   <img src="docs/readme-banner-light.png" alt="EVxplained: how electric cars work, from plug to road">
 </div>
 
-A static Astro site that explains how electric cars work: a car you take apart by scrolling, six interactive labs, a browser for 183 models from 47 brands, a charging guide and a "Why EVs?" page.
+A static Astro site that explains how electric cars work: a car you take apart by scrolling, six interactive labs, a browser for 183 models from 47 brands, a charging guide and an "Impact" page.
 
 Car specifications were checked in December 2026 and change often. Most have not been re-verified against their sources. The site is not affiliated with any car maker.
 
 | Page | Path |
 | --- | --- |
 | Home | `/` |
-| Learn | `/how-it-works/` |
+| Learn | `/learn/` |
 | Cars | `/cars/` |
 | Charging | `/charging/` |
-| Why EVs? | `/pros-cons/` |
+| Impact | `/impact/` |
 
 ## Run it
 
 Needs Node 22.18 or newer (the tests and data check run TypeScript directly).
-
 
 ```bash
 npm install
@@ -38,7 +37,7 @@ npm run dev
 
 | Path | Contents |
 | --- | --- |
-| `src/pages` | Landing page, labs, car browser, one page per brand, charging, Why EVs, 404 |
+| `src/pages` | Landing page, labs, car browser, one page per brand, charging, impact, 404 |
 | `src/components/landing` | Parallax hero, the car that comes apart on scroll, model plot |
 | `src/components/labs` | One file per lab |
 | `src/lib/sim` | Lab and filter calculations, with no DOM access |
