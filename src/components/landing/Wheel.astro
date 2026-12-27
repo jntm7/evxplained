@@ -1,6 +1,5 @@
 ---
 const { x } = Astro.props as { x: number };
-/* Five pairs of thin swept spokes. */
 const spokes = [0, 72, 144, 216, 288];
 ---
 <g transform={`translate(${x} 329.4)`}>
@@ -8,7 +7,6 @@ const spokes = [0, 72, 144, 216, 288];
   <circle r="36" class="disc" />
   <path class="caliper" d="M26-22A34 34 0 0 1 33 10" />
   <g class="spokes">
-    {/* Keeps the turning centre on the hub. */}
     <circle r="52" fill="none" />
     {spokes.map((a) => (
       <g transform={`rotate(${a})`}><path d="M-8-10C-14-26-19-40-20-49L-13-51C-9-38-4-26-1-13ZM3-13C8-28 14-41 22-48L28-43C19-35 12-24 10-8Z" /></g>

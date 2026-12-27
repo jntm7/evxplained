@@ -53,7 +53,6 @@ test('brands are ordered by their best matching model', () => {
 });
 
 test('charging compares across different charge windows', () => {
-  // 30 to 80% in 20 minutes is slower going than 10 to 80% in 25 minutes.
   assert.ok(chargeKey({ from: 10, to: 80, minutes: 25 }, 100) < chargeKey({ from: 30, to: 80, minutes: 20 }, 300));
   assert.ok(chargeKey({ from: 10, to: 80, minutes: 60 }, 50) < chargeKey(null, 500));
   assert.ok(chargeKey(null, 250) < chargeKey(null, 100));

@@ -151,14 +151,12 @@ const cycles = [
   h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
   h3 + p, .rg-table { margin-top: 0; }
   .rg-note + .rg-note { margin-top: var(--s-5); }
-  /* The movers are as wide as the road, so they would otherwise widen the page. */
   .rg-road { position: relative; padding-inline: 1.5rem; overflow: hidden; }
   .rg-lane { position: relative; height: 6rem; border-bottom: 0.75rem solid var(--line-strong); }
   .rg-lane::after { content: ''; position: absolute; inset-inline: 0; bottom: -0.45rem; border-bottom: 2px dashed var(--raised); }
   .rg-mover { position: absolute; inset: 0; transform: translateX(var(--p)); pointer-events: none; z-index: 1; }
   .rg-mover :global(.rg-car) { position: absolute; left: 0; bottom: 0.3rem; width: 3.75rem; height: 1.4rem; margin-left: -1.875rem; color: var(--accent); --wheel-gap: var(--surface); }
   :global(.pic.rg-icon) { display: inline-block; width: 2rem; height: 0.75rem; margin-right: 0.4rem; color: var(--accent); --wheel-gap: var(--surface); }
-  /* The mild-day car is a dashed outline in the lane above yours. */
   .rg-mover :global(.rg-ghost) { bottom: 3rem; }
   :global(.pic.pic.rg-ghost) { color: var(--ink-2); opacity: 0.45; }
   .rg-ticks { position: relative; height: 1.6rem; font-size: var(--t-sm); color: var(--ink-2); font-variant-numeric: tabular-nums; }
@@ -191,7 +189,6 @@ const cycles = [
   .rg-controls { display: grid; gap: var(--s-5); }
   .rg-slider { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); align-items: start; }
   .rg-slider > :global(.icon) { margin-top: 0.2rem; }
-  /* "20 °C (68 °F)" does not fit beside its label at large text sizes. */
   .rg-slider :global(.slider-head) { flex-wrap: wrap; row-gap: 0; }
   .rg-slider :global(output) { margin-left: auto; }
   .rg-specs { list-style: none; margin: var(--s-2) 0 0; padding: 0; line-height: 1.45; }

@@ -59,13 +59,11 @@ const current = (href: string) => (path === href ? 'page' : href !== '/' && path
   nav a { position: relative; }
   .face { position: relative; display: inline-flex; align-items: center; gap: inherit; }
   nav a[aria-current] { border-radius: var(--r-control) var(--r-control) 0 0; }
-  /* The highlight is its own box with its own transition name, so it glides to the next page's tab. */
   nav a[aria-current]::before { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); view-transition-name: nav-mark; }
   .quick { display: flex; }
   .quick button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--r-control); background: transparent; cursor: pointer; }
   .when-on, .quick [aria-pressed='true'] .when-off, .quick [aria-pressed='true'] .when-light, .when-dark { display: none; }
   .quick [aria-pressed='true'] .when-on, .quick [aria-pressed='true'] .when-dark { display: block; }
-  /* Tablets and sideways phones: the name stays for screen readers only, so the bar holds one row, as --bar assumes. */
   @media (min-width: 48rem) and (max-width: 66rem) {
     .bar { column-gap: var(--s-2); }
     .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -75,7 +73,6 @@ const current = (href: string) => (path === href ? 'page' : href !== '/' && path
     .face { flex-direction: column; gap: 0; line-height: 1.2; }
   }
   @media (forced-colors: active) { .skip { background: Canvas; color: LinkText; border: 2px solid LinkText; } nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; } }
-  /* Phones: the same nav becomes a segmented toggle at the bottom, inside thumb reach. */
   @media (max-width: 47.99rem) {
     nav { position: fixed; z-index: 50; inset: auto 0 0; margin: 0; padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
     nav ul { gap: 0.125rem; padding: 0.1875rem; background: var(--raised); border: 1px solid var(--line-strong); border-radius: 1.25rem; }
@@ -85,7 +82,6 @@ const current = (href: string) => (path === href ? 'page' : href !== '/' && path
     nav a[aria-current] { color: var(--on-accent); border-radius: 1.0625rem; }
     nav a[aria-current]::before { inset: 0; height: auto; border-radius: 1.0625rem; }
     .quick { margin-left: auto; }
-    /* position: sticky with a transform or filter would trap the fixed nav, so .bar uses neither. */
     .bar { view-transition-name: none; }
   }
 </style>

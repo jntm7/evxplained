@@ -56,8 +56,6 @@ const figures = [
   p :global(.flag) { width: 1.125rem; }
   dl { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; }
   dl > div { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
-  /* The icon stands for the label here. Screen readers still get the words. */
-  /* Lucide icons as masks: hundreds of rows draw much faster than with an SVG in each cell. */
   dt::before { content: ''; display: block; width: 1.125rem; height: 1.125rem; background: var(--ink-2); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
   .battery { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 10v4'/%3E %3Cpath d='M14 10v4'/%3E %3Cpath d='M22 14v-4'/%3E %3Cpath d='M6 10v4'/%3E %3Crect x='2' y='6' width='16' height='12' rx='2'/%3E%3C/svg%3E"); }
   .charging { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z'/%3E%3C/svg%3E"); }
@@ -66,7 +64,6 @@ const figures = [
   dt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   dd { margin: 0; overflow-wrap: anywhere; }
   .none { color: var(--ink-2); }
-  /* Without column headings a missing figure is only noise. */
   @container (max-width: 56.99rem) { dl > .none { display: none; } }
   @container (min-width: 57rem) {
     li { grid-template-columns: var(--model-cols); align-items: center; padding-block: var(--s-3); }

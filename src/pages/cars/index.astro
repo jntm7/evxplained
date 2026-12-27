@@ -19,7 +19,6 @@ const bodies = BODIES.filter((body) => models.some(({ model }) => model.body ===
 ---
 <Base title="Electric cars | EVxplained" description="Electric car brands from around the world, including China, with range, charging, battery and price for each model.">
   <div class="wrap page" data-cars data-view="brands">
-    {/* Picks the view before the lists paint and holds back a filtered list until it is ready, so a shared link does not flash the wrong cars. */}
     <script is:inline>
       {
         const page = document.currentScript.parentElement;
@@ -98,7 +97,6 @@ const bodies = BODIES.filter((body) => models.some(({ model }) => model.body ===
   .page[data-view='brands'] .models-view, .page[data-view='models'] .brands-view { display: none; }
   .columns span { display: inline-flex; align-items: center; gap: 0.4rem; }
   .brands-view h2 { display: flex; align-items: center; gap: var(--s-3); margin: var(--s-6) 0 var(--s-2); font-size: var(--t-xl); }
-  /* Columns depend on room measured in the visitor's text size, so larger text falls back to stacked rows. */
   .models-view { container-type: inline-size; }
   .columns { display: none; }
   @container (min-width: 57rem) {

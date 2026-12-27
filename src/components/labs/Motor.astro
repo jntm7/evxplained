@@ -12,7 +12,6 @@ import { speed } from '../../lib/units';
 const start = settled(0.25, 0.6);
 const view = frame(start);
 const PHASES = ['A', 'B', 'C'];
-/** Screen position at a radius, angle in degrees clockwise from the top. */
 const at = (deg: number, r: number) => ({
   x: +(r * Math.sin((deg * Math.PI) / 180)).toFixed(1),
   y: +(-r * Math.cos((deg * Math.PI) / 180)).toFixed(1),
@@ -77,7 +76,6 @@ const at = (deg: number, r: number) => ({
         <p class="m-key"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 19V3M4 9L10 3L16 9" /></svg>Arrow: the magnetic field made by the coils</p>
       </div>
     </div>
-    {/* Sits with the picture so both fit on a phone screen. */}
     <div class="m-pedal">
       <Slider id="motor-pedal" label="Accelerator pedal" min={0} max={100} value={25} text="25%" ends={['Released', 'Floored']} fill="var(--hv)" />
       <Segmented name="motor-dir" legend="Direction" value="forward" options={[{ value: 'forward', label: 'Forward' }, { value: 'reverse', label: 'Reverse' }]} />
@@ -187,7 +185,6 @@ const at = (deg: number, r: number) => ({
   .m-about { margin-bottom: var(--s-5); }
   .m-about h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
 
-  /* The centrepiece gets the full width, with its controls underneath. */
   @media (min-width: 60rem) {
     :global(#motor .bench) { grid-template-columns: minmax(0, 1fr); }
     :global(#motor .panel) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: var(--s-7); }
@@ -244,7 +241,6 @@ const at = (deg: number, r: number) => ({
   };
   let state: MotorState = settled(pedal, 0.6);
   let hearing = false;
-  /** True when the button turned site sound on, so stopping the hum turns it off again. */
   let borrowedSound = false;
   let heard = '';
   let textAt = 0;
@@ -263,7 +259,6 @@ const at = (deg: number, r: number) => ({
     hum.set(...level);
   }
 
-  /** The drawing updates every frame. The words only need to about 8 times a second. */
   function paint(now = false) {
     const view = frame(state);
     rotor.setAttribute('transform', `rotate(${view.rotorDeg.toFixed(1)})`);
@@ -307,7 +302,6 @@ const at = (deg: number, r: number) => ({
     }[flow]);
   }
 
-  /** With motion reduced there are no frames, so jump straight to where the motor would end up. */
   function still() {
     state = settled(target(), state.angle);
     paint(true);

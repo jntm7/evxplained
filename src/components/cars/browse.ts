@@ -1,4 +1,3 @@
-// Progressive enhancement for /cars: the lists are already in the page; this only hides and reorders them.
 import { $, announcer, bindSegmented } from '../../lib/controls';
 import { play } from '../../lib/sfx';
 import { DEFAULTS, activeCount, arrange, byBrand, parseState, toQuery, type Item, type Sort, type State, type View } from '../../lib/sim/filter';
@@ -46,7 +45,6 @@ const NOTES: Record<Sort, string> = {
   accel: 'Quickest first. 0 to 60 mph times are adjusted slightly to compare with 0 to 100 km/h.',
 };
 
-// Waits for a pause in typing, so a screen reader hears one count and not one per letter.
 const announce = announcer($('cars-status'));
 let ready = false;
 
@@ -65,7 +63,6 @@ function render() {
     const b = brands.get(slug)!;
     const total = Number(b.el.dataset.total);
     b.count.textContent = models.length === total ? plural(total, 'model') : `${models.length} of ${plural(total, 'model')}`;
-    // A search that hits some of a brand's models names them, and the row opens at the first one.
     const partial = state.q.trim() !== '' && models.length < total;
     b.matches.hidden = !partial;
     b.matches.textContent = partial ? models.map((m) => m.model).join(', ') : '';
@@ -98,7 +95,7 @@ function render() {
 
   const query = toQuery(state);
   history.replaceState(history.state, '', location.pathname + query);
-  try { sessionStorage.setItem('cars-query', query); } catch { /* storage blocked: the back link just goes to /cars */ }
+  try { sessionStorage.setItem('cars-query', query); } catch {}
 }
 
 function set(patch: Partial<State>) {
@@ -107,7 +104,6 @@ function set(patch: Partial<State>) {
   render();
 }
 
-// Keeps anything typed while the page was still loading.
 state.q = q.value || state.q;
 q.value = state.q;
 body.value = state.body;
@@ -129,7 +125,6 @@ $('cars-clear').addEventListener('click', () => {
   q.focus();
 });
 
-// Phones fold the extra filters away; wider screens always show them.
 const narrow = matchMedia('(max-width: 47.99rem)');
 const fold = () => { more.open = !narrow.matches; };
 narrow.addEventListener('change', fold);

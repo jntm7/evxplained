@@ -105,8 +105,6 @@ const MOST_REGEN = 34;
   .eff { min-width: 0; align-self: start; }
   h3 { font-size: var(--t-lg); margin-bottom: var(--s-2); }
   .eff-note + .eff-note { margin-top: var(--s-5); }
-  /* On a narrow screen the choices go above the grids, so a change is seen as it happens.
-     The stage holds nothing focusable, so reading and tab order stay the same. */
   @media (max-width: 59.99rem) { :global(#efficiency .panel) { order: -1; } }
   .eff-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: var(--s-6) var(--s-5); align-items: start; }
   .eff-car { min-width: 0; width: 100%; max-width: 24rem; justify-self: center; container-type: inline-size; }
@@ -117,8 +115,6 @@ const MOST_REGEN = 34;
   .eff :is([data-k='engine'], [data-k='charging']):is(.eff-grid > span, .eff-swatch) { background: repeating-linear-gradient(45deg, var(--loss) 0 2px, transparent 2px 5px); }
   .eff :is([data-k='drive'], [data-k='drivetrain']):is(.eff-grid > span, .eff-swatch) { background: repeating-linear-gradient(0deg, var(--loss) 0 2px, transparent 2px 5px); }
   .eff [data-k='other']:is(.eff-grid > span, .eff-swatch) { background: radial-gradient(circle, var(--loss) 1.5px, transparent 2px) 0 0 / 6px 6px; }
-  /* The script creates tags too, which scoped selectors would miss. */
-  /* Capped by the grid's width so a tag never outgrows its cell at large text sizes. */
   .eff :global(b) { font-size: min(0.8rem, 6cqi); line-height: 1; padding: 0.05em 0.15em; border-radius: 2px; background: var(--raised); color: var(--ink); }
   .eff-key { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-1); font-size: var(--t-sm); line-height: 1.4; }
   .eff-key li { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr) auto; gap: var(--s-2); align-items: center; }
@@ -126,7 +122,6 @@ const MOST_REGEN = 34;
   .eff-swatch { width: 1.35rem; }
   .eff-regen { margin-top: var(--s-4); border-top: 2px dashed var(--regen); padding-top: var(--s-3); }
   .eff-regen p { font-size: var(--t-sm); line-height: 1.45; margin-bottom: var(--s-3); }
-  /* Diamonds, so recovered units differ by shape as well as colour. */
   .eff .eff-extra > span { border: 0; background: var(--regen); border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
   .eff-tables { display: grid; gap: var(--s-5); margin-top: var(--s-6); }

@@ -8,8 +8,6 @@ export const SOURCES: Record<SourceId, { label: string; kind: 'ac' | 'dc'; kw: n
   dc350: { label: '350 kW DC', kind: 'dc', kw: 350 },
 };
 
-/** Battery level (%) against the most power the battery accepts (kW). Simplified, not one real car,
- * but shaped so 10 to 80% averages what InsideEVs measured: 102 kW (Tesla Model 3, 400 V) and 172 kW (Hyundai Ioniq 5, 800 V). */
 type Curve = [level: number, kw: number][];
 
 export const CARS: Record<CarId, { label: string; onboardKw: number; curve: Curve }> = {
@@ -25,7 +23,6 @@ export const CARS: Record<CarId, { label: string; onboardKw: number; curve: Curv
   },
 };
 
-/** Both cars get the same battery so that only the charging hardware differs. */
 export const PACK_KWH = 75;
 
 export function acceptedKw(car: CarId, level: number): number {
@@ -38,7 +35,6 @@ export function acceptedKw(car: CarId, level: number): number {
 
 export type Limit = 'source' | 'onboard' | 'battery';
 
-/** Power flowing at this battery level, and which part of the chain is holding it there. */
 export function chargePower(source: SourceId, car: CarId, level: number): { kw: number; limit: Limit } {
   if (level >= 100) return { kw: 0, limit: 'battery' };
   const { kind, kw } = SOURCES[source];
@@ -74,7 +70,6 @@ export function levelAfter(source: SourceId, car: CarId, from: number, minutes: 
 
 export const energyKwh = (from: number, to: number) => (PACK_KWH * (to - from)) / 100;
 
-/** Where a session ends. The lab does not start one from here upward. */
 export const TARGET = 80;
 
 export function duration(minutes: number): string {
@@ -87,7 +82,6 @@ export function duration(minutes: number): string {
 
 export const power = (kw: number) => `${kw < 10 ? Math.round(kw * 10) / 10 : Math.round(kw)} kW`;
 
-/** One sentence naming what holds the power down at this moment. */
 export function limitNote(source: SourceId, car: CarId, level: number): string {
   const { limit } = chargePower(source, car, level);
   const { kind, kw } = SOURCES[source];

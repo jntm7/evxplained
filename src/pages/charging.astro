@@ -31,7 +31,6 @@ const connectors = [
   { name: 'GB/T', where: 'China. Separate plugs for AC and DC.', shape: 'round', pins: round([[24, 28, 3], [40, 28, 3], [19, 42, 4], [32, 42, 4], [45, 42, 4], [25, 55, 5], [39, 55, 5]]) },
 ] as const;
 
-/* Public charging points at the end of 2025. Source: IEA Global EV Outlook 2026. */
 const places = [
   { flag: 'cn', name: 'China', points: 4_700_000, shown: 'Over 4.7 million', per: '10', text: 'About three quarters of the world’s growth in 2025. 2.2 million are fast or ultra-fast.' },
   { flag: 'us', name: 'United States', points: 235_000, shown: 'About 235,000', per: '33', text: 'Fast and ultra-fast points grew 30% to nearly 70,000.' },

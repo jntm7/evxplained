@@ -1,5 +1,4 @@
 ---
-// Labels for the shared 0 to 1000 km scale of the brand strips. Miles readers get round miles.
 import { axisPct } from './format';
 
 const km = [0, 250, 500, 750, 1000].map((v) => ({ text: v.toLocaleString('en'), left: axisPct(v) }));

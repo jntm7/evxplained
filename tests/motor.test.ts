@@ -10,7 +10,6 @@ const run = (s: MotorState, target: number, seconds: number, seen?: (s: MotorSta
   return s;
 };
 const rest: MotorState = { speed: 0, torque: 0, angle: 0 };
-/** Signed turn between two angles, the short way round. */
 const turn = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 const turns = (angles: number[]) => angles.slice(1).map((a, i) => turn(angles[i], a));
 const cycle = Array.from({ length: 37 }, (_, i) => (i * Math.PI) / 18);
@@ -40,7 +39,6 @@ test('pressing harder means a faster motor and faster alternating current', () =
   const hard = run(rest, 0.75, 10);
   assert.ok(rpm(hard.speed) > rpm(gentle.speed));
   assert.ok(acHz(hard.speed) > acHz(gentle.speed));
-  // Three magnet pole pairs: the current alternates three times for each turn of the motor.
   assert.equal(acHz(hard.speed), 3 * (rpm(hard.speed) / 60));
 });
 

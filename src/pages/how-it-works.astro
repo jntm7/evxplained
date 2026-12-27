@@ -58,12 +58,10 @@ import { LABS } from '../lib/labs';
   .node { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border: 3px solid var(--line-strong); border-radius: 50%; background: var(--raised); }
   .path a[aria-current] .node { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
-  /* Wide screens: the labs hang off one line, because they follow one path. */
   @media (min-width: 80rem) {
     .layout { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: var(--s-6); }
     header { grid-area: 1 / 2; }
     .content { grid-area: 2 / 2; }
-    /* Spans both rows so the list can stay beside every lab while it sticks. */
     .path { grid-area: 1 / 1 / span 2; position: sticky; top: var(--bar); align-self: start; padding-top: var(--s-7); }
     .path ol { display: block; margin: 0; }
     .path li { position: relative; padding-block: 0.4rem; }
@@ -71,7 +69,6 @@ import { LABS } from '../lib/labs';
   }
 </style>
 <script>
-  // Marks the lab that crosses the middle of the screen.
   const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.path a')].map((a) => [a.hash.slice(1), a]));
   const io = new IntersectionObserver(
     (entries) => {

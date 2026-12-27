@@ -21,7 +21,6 @@ export async function getStaticPaths() {
   const brands = await getBrands();
   return brands.map((brand, i) => ({
     params: { brand: brand.slug },
-    // The ends wrap round, so both links are there on every page.
     props: {
       brand,
       prev: brands.length > 1 ? brands[(i - 1 + brands.length) % brands.length] : null,
@@ -32,7 +31,6 @@ export async function getStaticPaths() {
 
 interface Props { brand: BrandEntry; prev: BrandEntry | null; next: BrandEntry | null }
 const { brand, prev, next } = Astro.props;
-// Set for brands with separate home-market figures.
 const home = brand.models.some((m) => m.home) ? brand.country : null;
 ---
 <Base title={`${brand.name} electric cars`} description={brand.summary}>
@@ -72,9 +70,8 @@ const home = brand.models.some((m) => m.home) ? brand.country : null;
 </Base>
 
 <script>
-  // Return to the list as the visitor left it: /cars saves its query string for this tab.
   let query = '';
-  try { query = sessionStorage.getItem('cars-query') ?? ''; } catch { /* storage blocked */ }
+  try { query = sessionStorage.getItem('cars-query') ?? ''; } catch {}
   if (query.startsWith('?')) {
     document.querySelectorAll<HTMLAnchorElement>('a[data-all-cars]').forEach((a) => { a.href = `/cars/${query}`; });
   }

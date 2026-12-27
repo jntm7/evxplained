@@ -7,7 +7,6 @@ import { anchor, sprintTarget } from './format';
 
 interface Props { models: Model[] }
 const { models } = Astro.props;
-// Brands with home-market figures get one row per market, so no value needs its own mark.
 const split = models.some((m) => m.home);
 ---
 <section class="compare">
@@ -58,9 +57,7 @@ const split = models.some((m) => m.home);
   </div>
 </section>
 <style>
-  /* The first cell of a second market row is not the model name, so it must not stick like one. */
   .spec-table tbody tr.next-market > :first-child { position: static; width: auto; min-width: 7.5rem; max-width: none; background: none; box-shadow: none; }
-  /* Positioned, so the hidden market names stay inside the scrolling table. */
   td { position: relative; }
   .compare { margin-block: var(--s-6); min-width: 0; }
   h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }

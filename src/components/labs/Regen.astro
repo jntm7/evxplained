@@ -27,7 +27,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
       <defs>
         <pattern id="regen-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="r-hatch-bg" /><rect width="3" height="6" class="r-hatch-fg" /></pattern>
       </defs>
-      {/* The landing page's car, scaled so its wheels sit on these two. */}
       <g transform="translate(-25.7 5) scale(0.3429)">
         <g transform={CAR_TRANSFORM}>
           <path class="r-body" d={CAR_BODY} />
@@ -220,7 +219,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
   let pedal: Pedal = 'hold';
   let battery: Battery = 'normal';
   let trip = false;
-  /** Shown in place of the stopped message, so a finished trip reports next to the car. */
   let outcome = '';
   let history: Drive[] = [];
   let ticks = 0;
@@ -252,7 +250,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
   function paintChart() {
     const x = (i: number) => 300 - (history.length - 1 - i) * 2;
     const line = history.map((h, i) => `${i ? 'L' : 'M'}${x(i)} ${(48 - (h.v / limitMs) * 44).toFixed(1)}`).join('');
-    // Each area starts on the zero line at y=42, runs along one edge and comes back along the other.
     const area = (top: (h: Drive) => number, bottom: (h: Drive) => number) =>
       history.length < 2
         ? ''
@@ -322,7 +319,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
       } else if (next !== pedal) setPedal(next);
     }
     const active = trip || drive.v > 0 || pedal === 'accelerate';
-    // One more step after stopping clears the power readings.
     if (!active && !drive.batteryKw && !drive.heatKw) return;
     drive = step(drive, pedal, battery);
     dirty = true;
@@ -341,7 +337,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
     }
     const moving = prefs.motionOk();
     if (moving && (drive.v > 0 || drive.batteryKw || drive.heatKw)) animate(dt);
-    // Words and chart update a few times a second, less often with motion reduced.
     const now = performance.now();
     if (dirty && now - painted >= (moving ? 125 : 250)) {
       paint();
@@ -367,7 +362,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
     battery = value;
     for (const key of Object.keys(NAMES)) $(`regen-note-${key}`).hidden = key !== value;
     if (!ready) return;
-    // A trip that changed battery half way would not be a fair comparison.
     if (trip) {
       interrupt();
       setPedal('hold');
@@ -384,7 +378,6 @@ const [normal, full, cold] = (['normal', 'full', 'cold'] as const).map((b) => Ma
     setPedal('accelerate');
     announce('City trip started. It lasts 20 seconds.');
     const box = stage.getBoundingClientRect();
-    // On small screens the button sits below the car, so bring the car back under the header.
     const header = document.querySelector('header')!.getBoundingClientRect().bottom;
     if (box.top < header || box.top > innerHeight / 2) stage.scrollIntoView({ block: 'start', behavior: prefs.motionOk() ? 'smooth' : 'auto' });
   });

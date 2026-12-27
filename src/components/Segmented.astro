@@ -9,7 +9,6 @@ interface Props {
   icon?: LucideIcon;
   options: { value: string; label: string; icon?: LucideIcon; pic?: string }[];
   value: string;
-  /** Separate chips for long lists that wrap or scroll, instead of one joined control. */
   chips?: boolean;
 }
 const { name, legend, icon: Icon, options, value, chips = false } = Astro.props;

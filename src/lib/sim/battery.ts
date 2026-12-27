@@ -5,7 +5,6 @@ export const CHEMISTRIES: Record<Chemistry, { packWhPerKg: number; cellVolts: nu
   NMC: { packWhPerKg: 170, cellVolts: 3.7, cellAh: 120, cycles: [1000, 2000] },
 };
 
-/** Typical everyday consumption, stated on the page. */
 export const KWH_PER_100KM = 18;
 export const KWH_PER_MODULE = 5;
 export const PACK_KWH = { min: 20, max: 120, step: 5 };

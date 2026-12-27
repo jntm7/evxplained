@@ -39,7 +39,6 @@ const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
       <rect class="road" x="0" y="501" width="1600" height="37" />
       <path class="dashes" d="M0 523H1600" />
       <path class="cable-base" d="M560 289C578 300 592 314 598 334" />
-      {/* A tall fast-charging post: a solid white column with a red-rimmed recess, without any maker's name. */}
       <g class="post">
         <path class="column" d="M580 508V346Q580 330 596 330H622Q638 330 638 346V508Z" />
         <path class="rim" d="M592 358Q592 346 604 346H614Q626 346 626 358V452Q626 470 609 470Q592 470 592 452Z" />
@@ -47,17 +46,14 @@ const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
         <path class="bolt" d="M612 477L602 492H609L606 503L617 487H610Z" />
       </g>
       <g transform="translate(640 344) scale(0.43)">
-        {/* Contact shadow and dark wheel wells, so the car sits on the road. */}
         <ellipse class="shadow" cx="600" cy="403" rx="490" ry="13" />
         <path class="well" d="M208 372A88 88 0 1 1 362 372ZM838 372A88 88 0 1 1 992 372Z" />
         <CarShell /><Wheel x={285} /><Wheel x={915} />
-        {/* Charge port at the inner tip of the tail lamp, cover left out so the connector shows. */}
         <ellipse class="pod" cx="198" cy="199" rx="15" ry="12" />
         <ellipse class="ring" cx="198" cy="199" rx="9" ry="7" />
         <path class="plug" d="M202 192H180Q164 194 160 212L158 228H173L176 216Q178 207 186 207H202Z" />
       </g>
       <path class="lead-cable" d="M609 386C609 430 596 476 630 495C666 511 708 488 712 441" />
-      {/* The holder the cable comes out of, drawn over its end. */}
       <rect class="holster" x="600" y="366" width="18" height="24" rx="6" />
     </svg>
   </div>
@@ -104,8 +100,6 @@ const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
   .ring { fill: none; stroke: #2fe07a; stroke-width: 5; filter: drop-shadow(0 0 6px #2fe07a); }
   .plug { fill: #24382d; stroke: #061009; stroke-width: 4; stroke-linejoin: round; }
 
-
-  /* Scroll parallax. Far layers sink as the page scrolls, so they appear to move less than near ones. */
   .far { --drift: 34%; }
   .mid { --drift: 17%; }
   .near { --drift: 0%; }
@@ -113,7 +107,6 @@ const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
   html[data-motion='full'] :is(.far, .mid, .words) { animation: drift 1s linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
   html[data-motion='full'].scroll-shim :is(.far, .mid, .words) { animation-play-state: paused; animation-delay: calc(var(--hero-p, 0) * -1s); }
   @keyframes drift { to { transform: translate3d(0, var(--drift), 0); } }
-  /* The scene and words fade away within the first half screen of scrolling. */
   @supports (animation-timeline: view()) {
     html[data-motion='full'] .scene { animation: leave 1s linear both; animation-timeline: scroll(root block); animation-range: 0 55vh; }
     html[data-motion='full'] .words { animation: drift 1s linear both, leave 1s linear both; animation-timeline: scroll(root block), scroll(root block); animation-range: 0 100vh, 10vh 65vh; }
@@ -126,7 +119,6 @@ const pylons = [{ x: 60, h: 250 }, { x: 330, h: 235 }, { x: 560, h: 205 }];
     .words { --drift: 10%; }
     .actions .btn { padding-inline: 0.9rem; }
   }
-  /* Phones held sideways. */
   @media (max-height: 32rem) {
     h1 { max-width: none; font-size: var(--t-xl); margin-bottom: var(--s-2); }
     .lead { max-width: none; font-size: var(--t-md); }

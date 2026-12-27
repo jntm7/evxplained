@@ -20,7 +20,6 @@ const levels = Array.from({ length: 101 }, (_, i) => i);
 const path = (f: (l: number) => number) => levels.map((l) => `${l ? 'L' : 'M'}${l} ${(100 - (f(l) / Y_MAX) * 100).toFixed(2)}`).join('');
 const offered = path((l) => chargePower(source, car, l).kw);
 
-/** A vertical wavy wire: alternating current. */
 const wave = (x: number, from: number, to: number) => {
   const half = 11;
   const count = Math.floor((to - from - 8) / half);
@@ -170,7 +169,6 @@ const dc = [{ d: wave(235, 40, 92), tip: 92 }, { d: 'M235 156L235 294', tip: 294
   let source: SourceId = 'wallbox';
   let car: CarId = 'v400';
   let level = Number(slider.value);
-  /** A session that is running or has just finished. Any control change drops it. */
   let session: { from: number; minutes: number; elapsed: number; running: boolean } | null = null;
   let ready = false;
 
@@ -245,7 +243,6 @@ const dc = [{ d: wave(235, 40, 92), tip: 92 }, { d: 'M235 156L235 294', tip: 294
 
   function changed(announce = true) {
     session = null;
-    // An interrupted session leaves a fraction of a percent behind what the slider shows.
     level = Number(slider.value);
     setRunning(false);
     render();

@@ -1,4 +1,3 @@
-// Usage: node scripts/check-data.ts [file.json ...]   (defaults to every brand file)
 import { readdirSync, readFileSync } from 'node:fs';
 import { brandSchema } from '../src/data/schema.ts';
 
@@ -20,14 +19,12 @@ for (const file of files) {
   }
   for (const m of parsed.data.models) {
     models++;
-    // Consumption outside this band usually means a mixed-up trim, cycle or unit.
     for (const v of [m, m.home]) {
       if (!v) continue;
       const per100 = (v.battery.kwh / v.range.km) * 100;
       if (per100 < 8.5 || per100 > 36) report(file, `${m.name}: ${per100.toFixed(1)} kWh/100 km is implausible, recheck trim, battery and range`);
     }
     if (m.dcTime && m.dcTime.to <= m.dcTime.from) report(file, `${m.name}: dcTime.to must exceed dcTime.from`);
-    // Home-market cycles go with their own currency, so a WLTP figure cannot slip into a yen or won entry.
     for (const v of [m, m.home]) {
       if (!v) continue;
       for (const h of HOMES) {

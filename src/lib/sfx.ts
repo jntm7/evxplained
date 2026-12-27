@@ -1,5 +1,3 @@
-// Every sound is synthesised, so there are no audio files to load. Nothing plays, and no
-// AudioContext exists, until the visitor has turned sound on.
 import { prefs } from './prefs';
 
 let ctx: AudioContext | undefined;
@@ -48,12 +46,10 @@ export function play(name: Sound) {
   }
 }
 
-/** A continuous motor whine. Call set() as speed changes and stop() when the motor rests. */
 export function motorHum() {
   let osc: OscillatorNode[] = [];
   let gain: GainNode | undefined;
   return {
-    /** speed and load both run from 0 to 1. */
     set(speed: number, load: number) {
       if (prefs.get().sound !== 'on') return this.stop();
       const ac = audio();

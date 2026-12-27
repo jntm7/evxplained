@@ -1,4 +1,3 @@
-// Inlined in <head> so saved settings apply before first paint. Typed access: lib/prefs.ts.
 (() => {
   const KEY = 'prefs';
   const root = document.documentElement;
@@ -24,12 +23,12 @@
     get: () => state,
     set(patch) {
       state = { ...state, ...patch };
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode: settings last for this page */ }
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
       apply();
     },
     reset() {
       state = { ...defaults };
-      try { localStorage.removeItem(KEY); } catch { /* as above */ }
+      try { localStorage.removeItem(KEY); } catch {}
       apply();
     },
   };
@@ -38,7 +37,6 @@
   sharp.addEventListener('change', apply);
   addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) sync(); });
   addEventListener('pageshow', (e) => { if (e.persisted) sync(); });
-  // Set before first paint: otherwise scroll animations play on a clock until components/landing/Story.astro takes over.
   if (!CSS.supports('animation-timeline: view()')) root.classList.add('scroll-shim');
   if (!('PageRevealEvent' in window)) root.classList.add('no-vt');
   apply();

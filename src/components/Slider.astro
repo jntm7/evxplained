@@ -6,11 +6,8 @@ interface Props {
   max: number;
   step?: number;
   value: number;
-  /** Text shown before the script runs, e.g. "60 kWh". */
   text: string;
-  /** Labels under the two ends of the track. */
   ends?: [string, string];
-  /** Fill colour; use var(--hv) or var(--regen) only when the slider controls that current. */
   fill?: string;
 }
 const { id, label, min, max, step = 1, value, text, ends, fill } = Astro.props;

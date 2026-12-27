@@ -50,14 +50,12 @@ const { regions, bodies } = Astro.props;
       </div>
     </div>
   </details>
-  {/* Folds before first paint on phones, so the list below does not jump. Without JavaScript it stays open. */}
   <script is:inline>
     if (matchMedia('(max-width: 47.99rem)').matches) document.getElementById('cars-more').open = false;
   </script>
 </div>
 <style>
   .controls { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: start; }
-  /* The boot script in <head> sets data-motion, so its absence means no script: hide what cannot work. */
   :global(html:not([data-motion])) .controls { display: none; }
   .field { position: relative; min-width: 0; }
   .field :global(.icon) { position: absolute; top: 50%; translate: 0 -50%; width: 1.125rem; height: 1.125rem; color: var(--ink-2); pointer-events: none; }
@@ -65,7 +63,6 @@ const { regions, bodies } = Astro.props;
   .field :global(.arrow) { right: 0.6rem; width: 1rem; }
   input, select, summary { width: 100%; min-width: 0; min-height: calc(var(--control) + 0.125rem); border: 1px solid var(--line-strong); border-radius: calc(var(--r-control) + 0.1875rem); background: var(--raised); font-size: var(--t-sm); }
   input, select { padding: 0.25rem 0.75rem 0.25rem 2.4rem; }
-  /* iOS zooms the page when a focused field has text under 16px. */
   @media (pointer: coarse) { input, select { font-size: max(1rem, 16px); } }
   select { appearance: none; padding-right: 2rem; text-overflow: ellipsis; cursor: pointer; }
   input::placeholder { color: var(--ink-2); opacity: 1; }
@@ -82,7 +79,6 @@ const { regions, bodies } = Astro.props;
   .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: var(--s-3); min-width: 0; }
   .regions { grid-column: 1 / -1; min-width: 0; }
   @media (max-width: 47.99rem) {
-    /* Flexible rows, so large text wraps the Filters button instead of pushing it off screen. */
     details { display: block; flex: 1 1 8rem; min-width: 0; }
     details[open] { flex-basis: 100%; }
     .more { padding-top: var(--s-3); }

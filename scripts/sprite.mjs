@@ -10,7 +10,6 @@ if(id==='europe')polys=polys.filter(p=>p[0].every(([x,y])=>y>34&&y<72&&x>-26));i
 polys=polys.sort((a,b)=>b[0].length-a[0].length).slice(0,id==='europe'?60:26).map(p=>[p[0]]);
 const g={type:'MultiPolygon',coordinates:polys};const pr=geoMercator().fitExtent([[1,1],[47,47]],g);
 const d=geoPath(pr).digits(1)(g);return `<symbol id="map-${id}" viewBox="0 0 48 48"><path fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round" d="${d}"/></symbol>`;});
-// Side views on one 64 by 24 grid, front to the right: [body, windows, wheel centres].
 const cars={
 'city-car':['M12 20v-6.5q0-1 .8-2.6L15.6 5q.7-1.8 3.200-1.800H31q6.500 0 11 7.300l6.200 1.400q3.800 1 3.800 4.600V20Z','M17.800 5.300q.3-.6 1.200-.6h5.200v5.800h-8.400ZM26 4.700h5q4 .2 7.400 5.800H26Z',[19.500,44.500]],
 hatchback:['M4.500 20v-6.500q0-1.800 1.600-3L11 5.400q1.200-1.500 4-1.700Q22 3.200 30 3.400q8 .3 14 7.200l4.500 .9q8.500 1.200 11 3.700 1.500 1.600 1.500 3.800v1Z','M13 6.300q1-1.1 3-1.200l8-.2v5.7H9.400ZM26 4.900q10-.1 15.500 5.7H26Z',[15,49.500]],

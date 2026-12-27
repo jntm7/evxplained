@@ -18,11 +18,9 @@ export const prefs = {
   get: () => window.__prefs.get(),
   set: (patch: Partial<Prefs>) => window.__prefs.set(patch),
   reset: () => window.__prefs.reset(),
-  /** Runs now and again on every settings change. */
   watch(fn: (p: Prefs) => void) {
     fn(window.__prefs.get());
     document.addEventListener('prefs', (e) => fn((e as CustomEvent<Prefs>).detail));
   },
-  /** The resolved value: covers both the site setting and the system preference. */
   motionOk: () => document.documentElement.dataset.motion === 'full',
 };
