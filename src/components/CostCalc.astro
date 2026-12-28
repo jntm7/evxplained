@@ -3,72 +3,82 @@ import Segmented from './Segmented.astro';
 import Slider from './Slider.astro';
 import { EV_KWH_PER_100KM, PETROL_L_PER_100KM, evCost, petrolCost } from '../lib/sim/cost';
 import { distance } from '../lib/units';
+import { RATES_MONTH, money } from '../lib/currency';
 
-const km = 15000, kwh = 0.25, litre = 1.6;
-const money = (n: number) => Math.round(n).toLocaleString('en');
+const km = 15000, kwh = 0.18, litre = 1.45;
+const whole = (n: number) => money(n, 'CAD', 0);
 ---
 <section class="cost" aria-labelledby="cost-title">
   <h2 id="cost-title">What would it cost you a year?</h2>
-  <p class="lead">Put in your own driving and local prices, in your own currency.</p>
+  <p class="lead">Put in your own driving and local prices. You can change the currency in settings.</p>
   <div class="bench">
     <div class="inputs">
       <Slider id="cost-km" label="Driving per year" min={5000} max={40000} step={1000} value={km} text={distance(km, 'km')} />
-      <Slider id="cost-kwh" label="Electricity price per kWh" min={0.05} max={0.8} step={0.01} value={kwh} text={kwh.toFixed(2)} />
-      <Slider id="cost-fuel" label="Petrol price per litre" min={0.5} max={3} step={0.05} value={litre} text={litre.toFixed(2)} />
+      <Slider id="cost-kwh" label="Electricity price per kWh" min={0.05} max={0.8} step={0.01} value={kwh} text={money(kwh, 'CAD')} />
+      <Slider id="cost-fuel" label="Petrol price per litre" min={0.5} max={3} step={0.05} value={litre} text={money(litre, 'CAD')} />
       <Segmented name="cost-volume" legend="Petrol is priced by the" value="litre" options={[{ value: 'litre', label: 'Litre' }, { value: 'gallon', label: 'US gallon' }]} />
     </div>
     <div class="out">
       <dl>
-        <div class="card"><dt>Electric</dt><dd class="num" id="cost-ev">{money(evCost(km, kwh))}</dd></div>
-        <div class="card"><dt>Petrol</dt><dd class="num" id="cost-petrol">{money(petrolCost(km, litre))}</dd></div>
+        <div class="card"><dt>Electric</dt><dd class="num" id="cost-ev">{whole(evCost(km, kwh))}</dd></div>
+        <div class="card"><dt>Petrol</dt><dd class="num" id="cost-petrol">{whole(petrolCost(km, litre))}</dd></div>
       </dl>
-      <p class="verdict" id="cost-verdict">The electric car saves ~{money(petrolCost(km, litre) - evCost(km, kwh))} a year.</p>
-      <p class="small muted">Assumes <span id="cost-assumes">{EV_KWH_PER_100KM} kWh per 100 km plus 10% charging losses, and {PETROL_L_PER_100KM} litres of petrol per 100 km</span>. Fuel and electricity only. Public fast charging often costs more than home electricity.</p>
+      <p class="verdict" id="cost-verdict">The electric car saves ~{whole(petrolCost(km, litre) - evCost(km, kwh))} a year.</p>
+      <p class="small muted">Assumes <span id="cost-assumes">{EV_KWH_PER_100KM} kWh per 100 km plus 10% charging losses, and {PETROL_L_PER_100KM} litres of petrol per 100 km</span>. Fuel and electricity only. Public fast charging often costs more than home electricity. Switching currency converts your prices at {RATES_MONTH} rates.</p>
     </div>
   </div>
   <p class="sr-only" id="cost-status" role="status"></p>
 </section>
 <style>
   .cost h2 { font-size: var(--t-xl); margin-bottom: var(--s-3); }
+  .bench, .inputs, .out { grid-template-columns: minmax(0, 1fr); }
   .bench { display: grid; gap: var(--s-5); padding: var(--s-5); background: var(--surface); border-radius: var(--r-bench); }
   @media (min-width: 52rem) { .bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
   .inputs { display: grid; gap: var(--s-4); min-width: 0; }
   .out { align-content: center; display: grid; gap: var(--s-3); min-width: 0; }
   dl { display: flex; flex-wrap: wrap; gap: var(--s-4); margin: 0; }
-  dl div { flex: 1 1 8rem; padding: var(--s-4); }
-  dd { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--t-2xl); line-height: 1.2; }
+  dl div { flex: 1 1 10rem; min-width: 0; container-type: inline-size; padding: var(--s-4); }
+  dd { margin: 0; font-family: var(--display); font-weight: 600; font-size: min(var(--t-2xl), 18cqi); line-height: 1.2; }
   .verdict { font-weight: 600; margin: 0; }
   .out p { margin: 0; }
 </style>
 <script>
-  import { $, announcer, bindDistance, bindSegmented, bindSlider, rescale } from '../lib/controls';
+  import { $, announcer, bindDistance, bindSegmented, bindSlider, paintSlider, rescale } from '../lib/controls';
+  import { convert, money, type Currency } from '../lib/currency';
   import { prefs } from '../lib/prefs';
   import { EV_KWH_PER_100KM, LITRES_PER_US_GALLON, PETROL_L_PER_100KM, evCost, mpg, petrolCost } from '../lib/sim/cost';
   import { consumption } from '../lib/units';
 
   type Volume = 'litre' | 'gallon';
   const LITRES = { litre: 1, gallon: LITRES_PER_US_GALLON };
-  const SCALES = { litre: { min: 0.5, max: 3, step: 0.05 }, gallon: { min: 2, max: 12, step: 0.1 } };
-  const money = (n: number) => Math.round(n).toLocaleString('en');
+  const SCALES = { kwh: { min: 0.05, max: 0.8, step: 0.01 }, litre: { min: 0.5, max: 3, step: 0.05 }, gallon: { min: 2, max: 12, step: 0.1 } };
+  const SIZE: Partial<Record<Currency, number>> = { CNY: 10, INR: 50, JPY: 200, KRW: 1000 };
+  const scale = (of: keyof typeof SCALES) => {
+    const { min, max, step } = SCALES[of], size = SIZE[currency] ?? 1;
+    return { min: min * size, max: max * size, step: step * size };
+  };
+  const whole = (n: number) => money(n, currency, 0);
   const say = announcer($('cost-status'));
+  const kwh = $<HTMLInputElement>('cost-kwh');
   const fuel = $<HTMLInputElement>('cost-fuel');
-  const v = { km: 15000, kwh: 0.25, fuel: 1.6 };
+  const v = { km: 15000, kwh: 0.18, fuel: 1.45 };
   let volume: Volume = 'litre';
+  let currency: Currency = 'CAD';
   let ready = false;
 
   function render() {
     const ev = evCost(v.km, v.kwh);
     const petrol = petrolCost(v.km, v.fuel / LITRES[volume]);
-    $('cost-ev').textContent = money(ev);
-    $('cost-petrol').textContent = money(petrol);
-    const text = Math.round(petrol - ev) >= 0 ? `The electric car saves ~${money(petrol - ev)} a year.` : `The petrol car is cheaper by ~${money(ev - petrol)} a year.`;
+    $('cost-ev').textContent = whole(ev);
+    $('cost-petrol').textContent = whole(petrol);
+    const text = Math.round(petrol - ev) >= 0 ? `The electric car saves ~${whole(petrol - ev)} a year.` : `The petrol car is cheaper by ~${whole(ev - petrol)} a year.`;
     $('cost-verdict').textContent = text;
     if (ready) say(text);
   }
 
   bindDistance('cost-km', { min: 3000, max: 25000, step: 500 }, (km) => { v.km = km; render(); });
-  const kwh = bindSlider('cost-kwh', (x) => { v.kwh = x; render(); return x.toFixed(2); });
-  const price = bindSlider('cost-fuel', (x) => { v.fuel = x; render(); return x.toFixed(2); });
+  bindSlider('cost-kwh', (x) => { v.kwh = x; render(); return money(x, currency); });
+  bindSlider('cost-fuel', (x) => { v.fuel = x; render(); return money(x, currency); });
 
   function assumptions() {
     $('cost-assumes').textContent = prefs.get().units === 'mi'
@@ -76,25 +86,34 @@ const money = (n: number) => Math.round(n).toLocaleString('en');
       : `${EV_KWH_PER_100KM} kWh per 100 km plus 10% charging losses, and ${PETROL_L_PER_100KM} litres of petrol per 100 km`;
   }
 
+  function repaint() {
+    rescale(kwh, scale('kwh'), v.kwh);
+    rescale(fuel, scale(volume), v.fuel);
+    paintSlider(kwh, money(v.kwh, currency));
+    paintSlider(fuel, money(v.fuel, currency));
+    render();
+  }
+
   function setVolume(next: Volume) {
     if (next !== volume) {
-      const perLitre = v.fuel / LITRES[volume];
+      v.fuel *= LITRES[next] / LITRES[volume];
       volume = next;
-      rescale(fuel, SCALES[next], perLitre * LITRES[next]);
       document.querySelector('label[for="cost-fuel"]')!.textContent = `Petrol price per ${next === 'gallon' ? 'US gallon' : 'litre'}`;
-      price.refresh();
+      repaint();
     }
     assumptions();
   }
 
-  if (prefs.country() === 'US' && prefs.get().units === 'mi') {
-    document.querySelector<HTMLInputElement>('input[name="cost-volume"][value="gallon"]')!.checked = true;
-    setVolume('gallon');
-    fuel.value = '3.2';
-    kwh.input.value = '0.18';
-    price.refresh();
-    kwh.refresh();
+  function setCurrency(next: Currency) {
+    if (next === currency) return;
+    const rate = convert(1, currency, next);
+    currency = next;
+    v.kwh *= rate;
+    v.fuel *= rate;
+    repaint();
   }
+
+  prefs.watch((p) => setCurrency(p.currency));
   bindSegmented<Volume>('cost-volume', setVolume);
   prefs.watch(assumptions);
   ready = true;

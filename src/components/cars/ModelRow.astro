@@ -2,6 +2,7 @@
 import Pic from '../Pic.astro';
 import RangeBar from './RangeBar.astro';
 import ErevTag from './ErevTag.astro';
+import Converted from './Converted.astro';
 import { euros, everydayKm, price, type BrandEntry } from '../../lib/cars';
 import { bodyPic, flagOf } from '../../lib/pics';
 import { accelKey, searchText } from '../../lib/sim/filter';
@@ -44,7 +45,7 @@ const figures = [
   <RangeBar range={m.range} />
   <dl>
     {figures.map(([icon, label, value]) => (
-      <div class:list={{ none: !value }}><dt class={icon}><span>{label}</span></dt><dd class="num">{value ?? <Fragment><span aria-hidden="true">–</span><span class="sr-only">Not listed</span></Fragment>}</dd></div>
+      <div class:list={{ none: !value }}><dt class={icon}><span>{label}</span></dt><dd class="num">{value ?? <Fragment><span aria-hidden="true">–</span><span class="sr-only">Not listed</span></Fragment>}{icon === 'price' && m.price && <Converted price={m.price} />}</dd></div>
     ))}
   </dl>
 </li>

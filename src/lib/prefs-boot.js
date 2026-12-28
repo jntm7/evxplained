@@ -3,12 +3,8 @@
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const sharp = matchMedia('(prefers-contrast: more)');
-  let zone = '';
-  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
-  const country = /^(US\/|Pacific\/Honolulu$|America\/(New_York|Detroit|Chicago|Menominee|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Metlakatla|Yakutat|Nome|Adak|Louisville|Indianapolis|(Indiana|Kentucky|North_Dakota)\/.+)$)/.test(zone) ? 'US'
-    : /^(Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)|GB)$/.test(zone) ? 'UK' : '';
   const defaults = {
-    theme: 'system', motion: 'system', contrast: 'system', text: '100', spacing: 'normal', sound: 'off', units: country ? 'mi' : 'km',
+    theme: 'system', motion: 'system', contrast: 'system', text: '100', spacing: 'normal', sound: 'off', units: 'km', currency: 'CAD',
   };
   let saved = {};
   const read = () => {
@@ -31,7 +27,6 @@
     document.dispatchEvent(new CustomEvent('prefs', { detail: state }));
   };
   window.__prefs = {
-    country,
     get: () => state,
     set(patch) {
       saved = { ...saved, ...patch, v: 2 };

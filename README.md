@@ -31,6 +31,7 @@ npm run dev
 | `npm run preview` | Serves the built site. |
 | `npm run check` | Type-checks Astro and TypeScript files. |
 | `npm run check:data` | Validates every brand file and flags implausible specs. |
+| `npm run rates` | Updates `src/data/rates.json` with the latest European Central Bank exchange rates. |
 | `npm test` | Tests the lab calculations and the car filter. |
 
 ## Layout
@@ -55,7 +56,7 @@ To rebuild `public/sprite.svg`, install `country-flag-icons world-atlas topojson
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which tests, builds and publishes to GitHub Pages. The site assumes it is served from the root of a domain, so set a custom domain under Settings, Pages.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which updates the exchange rates, tests, builds and publishes to GitHub Pages. It also runs on the 1st of each month to keep the rates fresh. If the update fails, the build uses the rates in the repository. The site assumes it is served from the root of a domain, so set a custom domain under Settings, Pages.
 
 ## Licence
 
