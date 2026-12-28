@@ -13,6 +13,12 @@ interface Props {
 const { title, description, listed = true } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const REPO = 'https://github.com/jntm7/evxplained';
+const ahead = {
+  prerender: [
+    { where: { selector_matches: '.tabs a:not([aria-current="page"])' }, eagerness: 'eager' },
+    { where: { and: [{ href_matches: '/*' }, { not: { selector_matches: '.tabs a, a[href^="#"]' } }] }, eagerness: 'moderate' },
+  ],
+};
 const image = new URL('/share.png', Astro.site);
 ---
 <!doctype html>
@@ -44,6 +50,7 @@ const image = new URL('/share.png', Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline set:html={boot} />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(ahead)} />
   </head>
   <body>
     <Header />

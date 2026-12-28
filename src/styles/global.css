@@ -171,10 +171,10 @@ html[data-motion='full'] .btn:active { scale: 0.97; }
 
 @view-transition { navigation: auto; }
 ::view-transition { background: linear-gradient(var(--sky) 0 0) top / 100% var(--bar) no-repeat var(--ground); }
-::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.4s; animation-timing-function: var(--ease); }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.25s; animation-timing-function: var(--ease); }
 ::view-transition-group(root), ::view-transition-group(title) { animation: none; }
-::view-transition-old(root), ::view-transition-old(title) { animation: turn-out 0.14s ease-in both; }
-::view-transition-new(root), ::view-transition-new(title) { animation: turn-in 0.36s var(--ease) 0.14s both; }
+::view-transition-old(root), ::view-transition-old(title) { animation: turn-out 0.07s ease-in both; }
+::view-transition-new(root), ::view-transition-new(title) { animation: turn-in 0.18s var(--ease) 0.05s both; }
 ::view-transition-old(scenery), ::view-transition-new(scenery) { height: 100%; object-fit: cover; object-position: bottom; }
 @keyframes turn-out { to { opacity: 0; } }
 @keyframes turn-in { from { opacity: 0; transform: translateY(0.75rem); } }
@@ -183,7 +183,7 @@ html[data-turning] .bar .tabs { view-transition-name: pill-menu; }
 html[data-turning] .bar .quick { view-transition-name: pill-controls; }
 html[data-turning='scene'] .scene-head { view-transition-name: scenery; }
 html[data-turning='scene'] .scene-head .words { view-transition-name: title; }
-::view-transition-group(nav-mark) { animation-duration: 0.45s; animation-timing-function: var(--spring); }
+::view-transition-group(nav-mark) { animation-duration: 0.3s; animation-timing-function: var(--spring); }
 html[data-motion='full'].no-vt main { animation: page-in 0.3s var(--ease); }
 @keyframes page-in { from { opacity: 0; } }
 html:not([data-motion='full'])::view-transition-group(*),

@@ -45,6 +45,7 @@
   calm.addEventListener('change', apply);
   sharp.addEventListener('change', apply);
   addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) sync(); });
+  document.addEventListener('prerenderingchange', sync);
   addEventListener('pageshow', (e) => { if (e.persisted) sync(); });
   if (!CSS.supports('animation-timeline: view()')) root.classList.add('scroll-shim');
   if (!('PageRevealEvent' in window)) root.classList.add('no-vt');
