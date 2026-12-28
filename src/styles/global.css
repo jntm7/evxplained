@@ -206,8 +206,8 @@ html:not([data-motion='full']) *, html:not([data-motion='full']) *::before, html
 @media print { :root { color-scheme: light; --tabbar: 0px; } }
 
 .slider { display: grid; gap: var(--s-1); }
-.slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
-.slider-head label { font-weight: 500; }
+.slider-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s-4); }
+.slider-head label { flex: 1 1 8rem; font-weight: 500; }
 .slider-head output { font-family: var(--display); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
 .slider-ends { display: flex; justify-content: space-between; font-size: var(--t-sm); color: var(--ink-2); }
 input[type='range'] {
@@ -284,7 +284,7 @@ html.on-dot :is([data-brand-row], .plot, .plot *) { cursor: pointer; }
 .spec-table thead th { vertical-align: bottom; border-bottom: 2px solid var(--line-strong); }
 .spec-table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); width: 9rem; min-width: 9rem; max-width: 9rem; overflow-wrap: anywhere; box-shadow: inset -1px 0 0 var(--line-strong); }
 .spec-table th a { color: var(--ink); }
-.spec-table span { display: block; color: var(--ink-2); font-weight: 400; }
+.spec-table span:not(.u-km, .u-mi) { display: block; color: var(--ink-2); font-weight: 400; }
 .spec-table i { font-style: normal; white-space: nowrap; }
 @media (max-width: 47.99rem) { .spec-table th, .spec-table td { padding-inline: var(--s-3); } .spec-table td, .spec-table thead th { min-width: 6.5rem; } .spec-table tr > :first-child { width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem; } }
 

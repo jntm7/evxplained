@@ -25,8 +25,8 @@ const rows = REGIONS.map((region) => {
   <div class="wrap">
     <div class="intro reveal">
       <div>
-        <div class="titled"><h2 id="market-title">{cars.length} electric cars from {brands.length} brands</h2><Tip id="tip-market" about="range">Range is our own estimate, because official tests in China, Europe and the US do not agree.</Tip></div>
-        <p class="lead">Each dot is one model, placed by how far it goes in everyday driving.</p>
+        <h2 id="market-title">{cars.length} electric cars from {brands.length} brands</h2>
+        <p class="lead">Each dot is one model, placed by our estimate of everyday driving <span class="tipped">range.<Tip id="tip-market" about="range">Range is our own estimate, because official tests in China, Europe and the US do not agree.</Tip></span></p>
       </div>
       <a class="btn btn-lg" href="/cars/">Explore all cars<ArrowRight class="icon" aria-hidden="true" /></a>
     </div>
@@ -52,7 +52,9 @@ const rows = REGIONS.map((region) => {
 </section>
 <style>
   .market { padding-block: var(--s-8); }
-  .titled { --title: var(--t-2xl); }
+  h2 { margin-bottom: var(--s-3); }
+  .tipped { white-space: nowrap; }
+  .tipped :global(.tip) { margin-left: var(--s-1); vertical-align: middle; }
   .intro { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--s-4) var(--s-6); }
   .intro p { margin: 0; }
   ul { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: var(--s-4); }

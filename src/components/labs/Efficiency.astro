@@ -124,7 +124,7 @@ const MOST_REGEN = 34;
   .eff-regen p { font-size: var(--t-sm); line-height: 1.45; margin-bottom: var(--s-3); }
   .eff .eff-extra > span { border: 0; background: var(--regen); border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
-  .eff-tables { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+  .eff-tables { overflow-x: auto; display: grid; gap: var(--s-5); margin-top: var(--s-6); }
   :global(:root[data-motion]) .eff[data-view='grid'] .eff-tables { display: none; }
   .eff[data-view='table'] .eff-grids { display: none; }
   .eff[data-view='table'] .eff-tables { margin-top: 0; }

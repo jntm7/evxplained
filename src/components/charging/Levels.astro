@@ -30,11 +30,13 @@ const km = 100;
   .bench { display: grid; gap: var(--s-4); padding: var(--s-5); background: var(--surface); border-radius: var(--r-bench); }
   .energy { margin: 0; }
   .all { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
-  .all li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-4); padding: var(--s-2) var(--s-3); border-radius: var(--r-control); }
-  .track { grid-column: 1 / -1; grid-row: 2; height: 0.6rem; background: var(--ground); border-radius: 1rem; overflow: hidden; }
+  .all li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4); padding: var(--s-2) var(--s-3); border-radius: var(--r-control); }
+  .all .small { display: inline-block; }
+  .all li > :first-child { flex: 1 1 8rem; min-width: 0; }
+  .track { order: 1; flex: 1 0 100%; height: 0.6rem; background: var(--ground); border-radius: 1rem; overflow: hidden; }
   .track span { display: block; height: 100%; min-width: 0.6rem; background: var(--hv); border-radius: 1rem; }
   :global(html[data-motion='full']) .track span { transition: width 0.3s var(--ease); }
-  @media (min-width: 52rem) { .all li { grid-template-columns: 17rem minmax(0, 1fr) 7rem; align-items: center; } .track { grid-column: 2; grid-row: 1; } .all strong { text-align: right; } }
+  @media (min-width: 52rem) { .all li { display: grid; grid-template-columns: 17rem minmax(0, 1fr) 7rem; align-items: center; } .track { grid-column: 2; grid-row: 1; } .all strong { text-align: right; } }
   @media (forced-colors: active) { .track, .track span { forced-color-adjust: none; } .track { background: Canvas; } .track span { background: CanvasText; } }
 </style>
 <script>

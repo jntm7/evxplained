@@ -22,7 +22,7 @@ const { regions, bodies, models, brands } = Astro.props;
   <div class="field search">
     <label class="sr-only" for="cars-q">Search brand, model or country</label>
     <Search class="icon lead-icon" aria-hidden="true" />
-    <input type="search" id="cars-q" placeholder="Search brand, model or country" autocomplete="off" spellcheck="false" enterkeyhint="search" />
+    <input type="search" id="cars-q" placeholder="Search cars" autocomplete="off" spellcheck="false" enterkeyhint="search" />
     <kbd id="cars-key" aria-hidden="true"></kbd>
   </div>
   <button class="toggle" type="button" id="cars-more" aria-expanded="false" aria-controls="cars-filters"><SlidersHorizontal class="icon" aria-hidden="true" />Filters<span class="badge num" id="cars-active" hidden></span></button>
