@@ -1,6 +1,7 @@
 ---
 import Mark from './Mark.astro';
 import RangeKey from './RangeKey.astro';
+import Converted from './Converted.astro';
 import Distance from '../Distance.astro';
 import { CYCLE_NAME, everydayKm, price } from '../../lib/cars';
 import type { Model } from '../../data/schema';
@@ -47,7 +48,7 @@ const split = models.some((m) => m.home);
                     <Fragment>{v.accel.seconds} s<span><i class="u-km">{sprintTarget(v.accel.to, 'km')}</i><i class="u-mi">{sprintTarget(v.accel.to, 'mi')}</i></span></Fragment>
                   )}
                 </td>
-                <td>{v.price === null ? 'Not listed' : <Fragment>{price(v.price)}<span>{v.price.market} price</span></Fragment>}</td>
+                <td>{v.price === null ? 'Not listed' : <Fragment>{price(v.price)}<Converted price={v.price} /><span>{v.price.market} price</span></Fragment>}</td>
               </tr>
             ))}
           </tbody>

@@ -110,13 +110,16 @@ const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
   @media (max-width: 59.99rem) and (min-height: 32.01rem) {
     li { align-items: start; min-height: 40svh; padding-top: var(--s-5); }
     li:first-child { min-height: 50svh; }
+    .story { clip-path: inset(0 0 -32rem); }
+    .stage { background: none; }
+    .stage::before { content: ''; position: absolute; z-index: -1; inset: calc(-6rem - var(--bar)) 0 0; background: var(--tint); }
   }
   @supports (animation-timeline: view()) {
     html[data-motion='full'] .stage { animation: stage-in 1s linear both; animation-timeline: --story; animation-range: entry 55% entry 100%; }
   }
   @media (max-width: 59.99rem) and (min-height: 32.01rem) {
     @supports (animation-timeline: view()) {
-      html[data-motion='full'] .stage { background: var(--run) 0 0 / 100% 1000%; animation: stage-in 1s linear both, stage-tint 1s linear both; animation-timeline: --story, --story; animation-range: entry 55% entry 100%, contain calc(0% - 4rem) exit calc(100% - 18rem); }
+      html[data-motion='full'] .stage::before { background: var(--run) 0 0 / 100% 600%; animation: stage-tint 1s linear both; animation-timeline: --story; animation-range: contain 6rem exit calc(100% - 18rem); }
     }
   }
   @keyframes stage-tint { from { background-position-y: 0%; } to { background-position-y: 100%; } }
@@ -195,11 +198,16 @@ const modules = Array.from({ length: 12 }, (_, i) => 397 + i * 34.4);
   const story = document.querySelector<HTMLElement>('.story')!;
   const stage = document.getElementById('story-stage')!;
 
+  const reached = new Set<number>();
   const io = new IntersectionObserver(
     (entries) => {
-      for (const e of entries) if (e.isIntersecting) stage.dataset.step = (e.target as HTMLElement).closest<HTMLElement>('[data-story-step]')!.dataset.storyStep;
+      for (const e of entries) {
+        const step = Number(e.target.closest<HTMLElement>('[data-story-step]')!.dataset.storyStep);
+        if (e.isIntersecting) reached.add(step); else reached.delete(step);
+      }
+      stage.dataset.step = String(Math.max(0, ...reached));
     },
-    { rootMargin: '-66% 0px -33% 0px' },
+    { rootMargin: '99999px 0px -33% 0px' },
   );
   story.querySelectorAll('[data-story-step] .text').forEach((s) => io.observe(s));
   stage.dataset.step = '0';

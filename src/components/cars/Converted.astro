@@ -1,0 +1,24 @@
+---
+import { converted } from '../../lib/currency';
+interface Props { price: { amount: number; currency: string } }
+const { amount, currency } = Astro.props.price;
+---
+<span class="converted" data-amount={amount} data-currency={currency}>{converted(amount, currency, 'CAD')}</span>
+<style>
+  .converted { display: block; color: var(--ink-2); font-size: var(--t-sm); }
+</style>
+<script>
+  import { converted } from '../../lib/currency';
+  import { prefs } from '../../lib/prefs';
+
+  const spans = document.querySelectorAll<HTMLElement>('.converted');
+  let shown = 'CAD';
+  prefs.watch(({ currency }) => {
+    if (currency === shown) return;
+    shown = currency;
+    spans.forEach((el) => {
+      el.hidden = el.dataset.currency === currency;
+      el.textContent = converted(Number(el.dataset.amount), el.dataset.currency!, currency);
+    });
+  });
+</script>

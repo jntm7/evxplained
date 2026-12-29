@@ -4,15 +4,17 @@ import Contrast from '@lucide/astro/icons/contrast';
 import Wind from '@lucide/astro/icons/wind';
 import ALargeSmall from '@lucide/astro/icons/a-large-small';
 import Ruler from '@lucide/astro/icons/ruler';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
 import LetterSpacing from '@lucide/astro/icons/move-horizontal';
 import Segmented from './Segmented.astro';
+import { CURRENCIES } from '../lib/currency';
 type LucideIcon = typeof RotateCcw;
 const groups = [
   { name: 'contrast', legend: 'Contrast', icon: Contrast, options: [['system', 'Auto'], ['normal', 'Normal'], ['more', 'High']] },
-  { name: 'motion', legend: 'Motion', icon: Wind, options: [['system', 'Auto'], ['full', 'Full'], ['reduce', 'Reduced']] },
-  { name: 'text', legend: 'Text size', icon: ALargeSmall, options: [['100', 'Standard'], ['115', 'Large'], ['130', 'Larger'], ['150', 'Largest']] },
-  { name: 'spacing', legend: 'Spacing', icon: LetterSpacing, options: [['normal', 'Normal'], ['relaxed', 'Relaxed']] },
-  { name: 'units', legend: 'Distance', icon: Ruler, options: [['km', 'Kilometres'], ['mi', 'Miles']] },
+  { name: 'motion', legend: 'Motion', icon: Wind, options: [['system', 'Auto'], ['full', 'Full'], ['reduce', 'Less']] },
+  { name: 'text', legend: 'Text', icon: ALargeSmall, options: [['100', 'Standard'], ['115', 'Large'], ['130', 'Larger'], ['150', 'Largest']] },
+  { name: 'spacing', legend: 'Spacing', icon: LetterSpacing, options: [['normal', 'Normal'], ['relaxed', 'Wide']] },
+  { name: 'units', legend: 'Units', icon: Ruler, options: [['km', 'km'], ['mi', 'mi']] },
 ] satisfies { name: string; legend: string; icon: LucideIcon; options: [string, string][] }[];
 ---
 <div id="settings" popover role="dialog" aria-labelledby="settings-title" data-glass>
@@ -24,11 +26,12 @@ const groups = [
     {groups.map((g) => (
       <Segmented name={`pref-${g.name}`} legend={g.legend} icon={g.icon} value={g.options[0][0]} options={g.options.map(([value, label]) => ({ value, label }))} />
     ))}
+    <label class="currency"><select id="pref-currency" aria-label="Currency" autocomplete="off">{CURRENCIES.map((c) => <option value={c}>{c}</option>)}</select><ChevronDown class="icon" aria-hidden="true" /></label>
   </div>
 </div>
 <style>
   #settings {
-    position: fixed; inset: calc(var(--bar) + 0.25rem) max(var(--gutter), (100vw - var(--page)) / 2) auto auto; width: max-content; max-width: calc(100vw - 1rem); max-height: calc(100dvh - var(--bar) - var(--tabbar) - 1rem); margin: 0; padding: 0;
+    position: fixed; inset: calc(var(--bar) + 0.25rem) max(var(--gutter), (100vw - var(--page)) / 2) auto auto; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); max-height: calc(100dvh - var(--bar) - var(--tabbar) - 1rem); margin: 0; padding: 0;
     border: 0; border-radius: 1.5rem; color: var(--ink); overflow: auto; overscroll-behavior: contain; transform-origin: calc(100% - 2rem) 0;
   }
   @supports (position-area: bottom) {
@@ -38,20 +41,26 @@ const groups = [
   html[data-motion='full'] #settings { transition: scale 0.4s var(--spring), opacity 0.15s, display 0.15s allow-discrete, overlay 0.15s allow-discrete; }
   html[data-motion='full'] #settings:not(:popover-open) { opacity: 0; scale: 0.85; }
   @starting-style { html[data-motion='full'] #settings:popover-open { opacity: 0; scale: 0.6; } }
-  .body { display: grid; gap: var(--s-2); padding: var(--s-3) 1.25rem 1.25rem; }
-  .body :global(.segmented) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-1) var(--s-3); }
-  .body :global(.segmented legend) { float: left; flex: 0 0 6rem; margin: 0; font-size: var(--t-sm); }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2); width: 18.5rem; max-width: 100%; padding: var(--s-2) var(--s-4) var(--s-4); }
+  .head, .body :global(.segmented:not(:has([name='pref-units']))) { grid-column: 1 / -1; }
+  .body :global(.segmented) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-1) var(--s-2); }
+  .body :global(.segmented legend) { float: left; flex: 0 0 5.4rem; margin: 0; font-size: var(--t-sm); }
   .body :global(.segmented legend .icon) { color: var(--ink-2); width: 1.125rem; height: 1.125rem; }
-  .body :global(.segmented-row) { flex: none; width: 15rem; max-width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  .body :global(.segmented label) { height: 1.875rem; padding: 0; }
+  .body :global(.segmented-row) { flex: 1 1 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(auto, 1fr); }
+  .body :global(.segmented label) { height: 1.625rem; padding: 0 0.4rem; }
   .body :global(input[name='pref-text'] ~ span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .body :global(label:has([name='pref-text']))::before { content: 'A'; font-weight: 600; line-height: 1; }
   .body :global(label:has([name='pref-text'])[data-value='115'])::before { font-size: 1.15em; }
   .body :global(label:has([name='pref-text'])[data-value='130'])::before { font-size: 1.3em; }
   .body :global(label:has([name='pref-text'])[data-value='150'])::before { font-size: 1.5em; }
   .body :global(.segmented label) { min-height: 0; }
-  @media (pointer: coarse), (max-width: 47.99rem) { .body :global(.segmented label) { height: 2.25rem; } }
-  @media (max-width: 47.99rem) { #settings { width: min(24.25rem, 100vw - 2 * var(--gutter)); } .body { padding-inline: var(--s-4); } .body :global(.segmented) { column-gap: var(--s-2); } .body :global(.segmented legend) { flex-basis: 5.6rem; } .body :global(.segmented-row) { flex: 1 1 12.5rem; width: auto; } }
+  @media (pointer: coarse), (max-width: 47.99rem) { .body :global(.segmented label) { height: 2rem; } }
+  .currency { position: relative; align-self: end; }
+  .currency select { appearance: none; height: 100%; min-height: calc(1.625rem + 0.375rem + 2px); padding: 0 1.75rem 0 0.75rem; border: 1px solid var(--line-strong); border-radius: 1.4rem; background: var(--glass-sheet); font-size: var(--t-sm); font-weight: 500; cursor: pointer; }
+  .currency select:hover { border-color: var(--ink); }
+  .currency option { background: var(--raised); color: var(--ink); }
+  .currency :global(.icon) { position: absolute; right: 0.6rem; top: calc(50% - 0.5rem); width: 1rem; height: 1rem; pointer-events: none; }
+  @media (pointer: coarse), (max-width: 47.99rem) { .currency select { min-height: calc(2rem + 0.375rem + 2px); font-size: max(var(--t-sm), 16px); } }
   .head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
   h2 { font-size: var(--t-md); }
   .head button { display: inline-flex; align-items: center; gap: 0.4rem; min-height: var(--control); margin-right: -0.6rem; padding: 0 0.6rem; border: 0; border-radius: 10rem; background: none; color: var(--link); font-size: var(--t-sm); font-weight: 500; cursor: pointer; }
@@ -66,6 +75,7 @@ const groups = [
   bendGlass();
 
   const panel = document.getElementById('settings')!;
+  const currency = document.getElementById('pref-currency') as HTMLSelectElement;
   const inputs = panel.querySelectorAll<HTMLInputElement>('input[type=radio]');
 
   panel.addEventListener('toggle', (e) => { if ((e as ToggleEvent).newState === 'open') play('tap'); });
@@ -75,6 +85,10 @@ const groups = [
       play('tap');
     }),
   );
+  currency.addEventListener('change', () => { prefs.set({ currency: currency.value as Prefs['currency'] }); play('tap'); });
   document.getElementById('settings-reset')!.addEventListener('click', () => { play('off'); prefs.reset(); });
-  prefs.watch((p) => inputs.forEach((i) => { i.checked = p[i.name.slice(5) as keyof Prefs] === i.value; }));
+  prefs.watch((p) => {
+    currency.value = p.currency;
+    inputs.forEach((i) => { i.checked = p[i.name.slice(5) as keyof Prefs] === i.value; });
+  });
 </script>

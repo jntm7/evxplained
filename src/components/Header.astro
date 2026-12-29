@@ -30,7 +30,7 @@ const current = (href: string) => (path === href ? 'page' : href !== '/' && path
   <nav aria-label="Main">
     <ul class="tabs" data-glass>
       {links.map(({ href, label, Icon }, i) => (
-        <li><a href={href} aria-current={current(href)}><span class="face" style={`view-transition-name: nav-face-${i}`}><Icon class="icon" aria-hidden="true" /><span>{label}</span></span></a></li>
+        <li><a href={href} data-astro-prefetch="load" aria-current={current(href)}><span class="face" style={`view-transition-name: nav-face-${i}`}><Icon class="icon" aria-hidden="true" /><span>{label}</span></span></a></li>
       ))}
     </ul>
   </nav>

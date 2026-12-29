@@ -1,3 +1,4 @@
+import { RATES_MONTH } from '../../lib/currency';
 import type { Sort } from '../../lib/sim/filter';
 
 export const FIGURES = {
@@ -8,7 +9,7 @@ export const FIGURES = {
   price: { label: 'Price', text: 'For one version, in its own market. May vary by trim.' },
 } as const;
 
-export const PRICE_ORDER = 'Sorted by value in euros (December 2026 rates).';
+export const PRICE_ORDER = `Converted and sorted at ${RATES_MONTH} exchange rates.`;
 
 export type Figure = keyof typeof FIGURES;
 

@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:data": "node scripts/check-data.ts",
+    "rates": "node scripts/update-rates.ts",
     "test": "node --test \"tests/*.test.ts\""
   },
   "dependencies": {

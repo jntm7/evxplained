@@ -171,10 +171,10 @@ html[data-motion='full'] .btn:active { scale: 0.97; }
 
 @view-transition { navigation: auto; }
 ::view-transition { background: linear-gradient(var(--sky) 0 0) top / 100% var(--bar) no-repeat var(--ground); }
-::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.4s; animation-timing-function: var(--ease); }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.25s; animation-timing-function: var(--ease); }
 ::view-transition-group(root), ::view-transition-group(title) { animation: none; }
-::view-transition-old(root), ::view-transition-old(title) { animation: turn-out 0.14s ease-in both; }
-::view-transition-new(root), ::view-transition-new(title) { animation: turn-in 0.36s var(--ease) 0.14s both; }
+::view-transition-old(root), ::view-transition-old(title) { animation: turn-out 0.07s ease-in both; }
+::view-transition-new(root), ::view-transition-new(title) { animation: turn-in 0.18s var(--ease) 0.05s both; }
 ::view-transition-old(scenery), ::view-transition-new(scenery) { height: 100%; object-fit: cover; object-position: bottom; }
 @keyframes turn-out { to { opacity: 0; } }
 @keyframes turn-in { from { opacity: 0; transform: translateY(0.75rem); } }
@@ -183,7 +183,7 @@ html[data-turning] .bar .tabs { view-transition-name: pill-menu; }
 html[data-turning] .bar .quick { view-transition-name: pill-controls; }
 html[data-turning='scene'] .scene-head { view-transition-name: scenery; }
 html[data-turning='scene'] .scene-head .words { view-transition-name: title; }
-::view-transition-group(nav-mark) { animation-duration: 0.45s; animation-timing-function: var(--spring); }
+::view-transition-group(nav-mark) { animation-duration: 0.3s; animation-timing-function: var(--spring); }
 html[data-motion='full'].no-vt main { animation: page-in 0.3s var(--ease); }
 @keyframes page-in { from { opacity: 0; } }
 html:not([data-motion='full'])::view-transition-group(*),
@@ -206,8 +206,8 @@ html:not([data-motion='full']) *, html:not([data-motion='full']) *::before, html
 @media print { :root { color-scheme: light; --tabbar: 0px; } }
 
 .slider { display: grid; gap: var(--s-1); }
-.slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
-.slider-head label { font-weight: 500; }
+.slider-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s-4); }
+.slider-head label { flex: 1 1 8rem; font-weight: 500; }
 .slider-head output { font-family: var(--display); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
 .slider-ends { display: flex; justify-content: space-between; font-size: var(--t-sm); color: var(--ink-2); }
 input[type='range'] {
@@ -284,7 +284,7 @@ html.on-dot :is([data-brand-row], .plot, .plot *) { cursor: pointer; }
 .spec-table thead th { vertical-align: bottom; border-bottom: 2px solid var(--line-strong); }
 .spec-table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); width: 9rem; min-width: 9rem; max-width: 9rem; overflow-wrap: anywhere; box-shadow: inset -1px 0 0 var(--line-strong); }
 .spec-table th a { color: var(--ink); }
-.spec-table span { display: block; color: var(--ink-2); font-weight: 400; }
+.spec-table span:not(.u-km, .u-mi) { display: block; color: var(--ink-2); font-weight: 400; }
 .spec-table i { font-style: normal; white-space: nowrap; }
 @media (max-width: 47.99rem) { .spec-table th, .spec-table td { padding-inline: var(--s-3); } .spec-table td, .spec-table thead th { min-width: 6.5rem; } .spec-table tr > :first-child { width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem; } }
 
